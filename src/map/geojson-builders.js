@@ -160,6 +160,16 @@ export function buildAllLayerGeoJSON(state) {
     region: a.region,
   })));
 
+  const flights = fc((l.flights || []).map((fl) => pt(fl.coords, {
+    id: fl.icao24,
+    type: 'flight',
+    name: fl.callsign || fl.icao24,
+    origin: fl.origin || 'Unknown',
+    altitude: fl.altitude_m ?? 0,
+    velocity: fl.velocity_ms ?? 0,
+    heading: fl.heading ?? 0,
+  })));
+
   const cables = fc((s.digital?.cables || []).map((c) => line(c.coords, {
     id: c.id,
     type: 'cable',
@@ -183,6 +193,6 @@ export function buildAllLayerGeoJSON(state) {
   return {
     dams, desalination, waterTransfers, quakes, eonet,
     solar, wind, pipelines, mining, industry,
-    ports, rail, airports, cables, cableNodes, hubs2030,
+    ports, rail, airports, flights, cables, cableNodes, hubs2030,
   };
 }

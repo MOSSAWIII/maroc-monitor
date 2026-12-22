@@ -100,14 +100,50 @@ function getChoroplethFillExpr() {
   return state.theme === 'dark' ? 'rgba(45, 212, 191, 0.05)' : 'rgba(11, 83, 97, 0.06)';
 }
 
+function registerPlaneIcon() {
+  if (!map || map.hasImage('plane-icon')) return;
+  const size = 28;
+  const c = document.createElement('canvas');
+  c.width = size;
+  c.height = size;
+  const ctx = c.getContext('2d');
+  ctx.translate(size / 2, size / 2);
+  ctx.fillStyle = '#FDE047';
+  ctx.strokeStyle = '#060D15';
+  ctx.lineWidth = 1.4;
+  ctx.beginPath();
+  ctx.moveTo(0, -10);
+  ctx.lineTo(2.5, -3);
+  ctx.lineTo(10, 1);
+  ctx.lineTo(10, 3.5);
+  ctx.lineTo(2.5, 2);
+  ctx.lineTo(2, 7.5);
+  ctx.lineTo(5, 9.5);
+  ctx.lineTo(5, 11);
+  ctx.lineTo(0, 9.5);
+  ctx.lineTo(-5, 11);
+  ctx.lineTo(-5, 9.5);
+  ctx.lineTo(-2, 7.5);
+  ctx.lineTo(-2.5, 2);
+  ctx.lineTo(-10, 3.5);
+  ctx.lineTo(-10, 1);
+  ctx.lineTo(-2.5, -3);
+  ctx.closePath();
+  ctx.fill();
+  ctx.stroke();
+  const imgData = ctx.getImageData(0, 0, size, size);
+  map.addImage('plane-icon', imgData, { pixelRatio: 2 });
+}
+
 function wireAllSourcesAndLayers() {
   if (!map || !state.staticData.regionsGeo) return;
+  registerPlaneIcon();
 
   const empty = { type: 'FeatureCollection', features: [] };
   const sources = [
     'admin', 'dams', 'desalination', 'waterTransfers', 'quakes', 'eonet',
     'solar', 'wind', 'pipelines', 'mining', 'industry',
-    'ports', 'rail', 'airports', 'cables', 'cableNodes', 'hubs2030',
+    'ports', 'rail', 'airports', 'flights', 'cables', 'cableNodes', 'hubs2030',
   ];
   sources.forEach((id) => {
     if (!map.getSource(id)) map.addSource(id, { type: 'geojson', data: empty });
@@ -361,6 +397,19 @@ function wireAllSourcesAndLayers() {
   });
 
   map.addLayer({
+    id: 'layer-flights',
+    type: 'symbol',
+    source: 'flights',
+    layout: {
+      'icon-image': 'plane-icon',
+      'icon-size': 0.95,
+      'icon-rotate': ['coalesce', ['get', 'heading'], 0],
+      'icon-rotation-alignment': 'map',
+      'icon-allow-overlap': true,
+    },
+  });
+
+  map.addLayer({
     id: 'layer-cableNodes',
     type: 'circle',
     source: 'cableNodes',
@@ -391,7 +440,7 @@ function wireAllSourcesAndLayers() {
 const INTERACTIVE_POINT_LAYERS = [
   'layer-dams', 'layer-desalination', 'layer-quakes', 'layer-eonet',
   'layer-solar', 'layer-wind', 'layer-mining', 'layer-industry',
-  'layer-ports', 'layer-airports', 'layer-cableNodes', 'layer-hubs2030',
+  'layer-ports', 'layer-airports', 'layer-flights', 'layer-cableNodes', 'layer-hubs2030',
 ];
 
 function bindInteractions() {
@@ -427,6 +476,7 @@ function bindInteractions() {
       if (p.type === 'port' && p.wave >= 0) sub = `Live Swell: ${Number(p.wave).toFixed(1)} m · ${p.role}`;
       if (p.type === 'solar' || p.type === 'wind') sub = `${p.mw} MW · ${p.status}`;
       if (p.type === 'desalination') sub = `${p.capacity}M m³/yr · ${p.status}`;
+      if (p.type === 'flight') sub = `${p.origin} · Alt ${p.altitude} m · ${Math.round((p.velocity || 0) * 3.6)} km/h`;
       popup.setLngLat(f.geometry.coordinates)
         .setHTML(`<strong>${escapeHtml(p.name)}</strong>${sub ? `<div style="font-size:11px;opacity:.8;margin-top:2px">${escapeHtml(sub)}</div>` : ''}`)
         .addTo(map);
@@ -501,6 +551,7 @@ export function syncLayerVisibility() {
     ports: ['layer-ports', 'layer-ports-pulse'],
     rail: ['layer-rail', 'layer-rail-planned', 'layer-rail-glow'],
     airports: ['layer-airports'],
+    flights: ['layer-flights'],
     cables: ['layer-cables', 'layer-cables-glow', 'layer-cableNodes'],
     hubs2030: ['layer-hubs2030'],
   };

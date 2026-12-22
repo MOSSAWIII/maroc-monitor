@@ -1,15 +1,22 @@
-import { state, setSelected } from '../state/store.js';
+import { state, setSelected, emit } from '../state/store.js';
 import { t, pickName, fmtNum } from '../i18n/index.js';
 import { flyToCoords } from '../map/engine.js';
 import { exportIntelCard } from './card-export.js';
+import { exportStrategicBriefMd } from './report-export.js';
+import { SOVEREIGNTY_CHAINS, TARGETS_2030 } from '../config/chains.js';
 import { escapeHtml, safeHttpsUrl } from '../utils/sanitize.js';
 
-let activeDossierTab = 'all'; // 'all' | 'alerts' | 'wire' | 'regions'
+let activeDossierTab = 'all'; // 'all' | 'alerts' | 'strategy' | 'wire' | 'regions'
 let regionSortBy = 'default'; // 'default' | 'temp' | 'dust' | 'pop'
+let compareRegionCode = '';
 
 export function initDossier() {
-  document.getElementById('btn-dossier-back')?.addEventListener('click', () => setSelected(null));
+  document.getElementById('btn-dossier-back')?.addEventListener('click', () => {
+    compareRegionCode = '';
+    setSelected(null);
+  });
   document.getElementById('btn-export-card')?.addEventListener('click', () => exportIntelCard());
+  document.getElementById('btn-export-md')?.addEventListener('click', () => exportStrategicBriefMd());
   renderDossier();
 }
 
@@ -96,6 +103,7 @@ function renderNationalView(body) {
 
   const showKpis = activeDossierTab === 'all';
   const showAlerts = activeDossierTab === 'all' || activeDossierTab === 'alerts';
+  const showStrategy = activeDossierTab === 'strategy';
   const showYoy = activeDossierTab === 'all' || activeDossierTab === 'alerts';
   const showWire = activeDossierTab === 'all' || activeDossierTab === 'wire';
   const showRegions = activeDossierTab === 'all' || activeDossierTab === 'regions';
@@ -103,10 +111,50 @@ function renderNationalView(body) {
   body.innerHTML = `
     <div class="dossier-tabs" role="tablist" aria-label="Dossier views">
       <button class="d-tab ${activeDossierTab === 'all' ? 'active' : ''}" type="button" data-dtab="all">Pulse</button>
+      <button class="d-tab ${activeDossierTab === 'strategy' ? 'active' : ''}" type="button" data-dtab="strategy">Strategy</button>
       <button class="d-tab ${activeDossierTab === 'alerts' ? 'active' : ''}" type="button" data-dtab="alerts">Alerts (${state.alerts.length})</button>
-      <button class="d-tab ${activeDossierTab === 'wire' ? 'active' : ''}" type="button" data-dtab="wire">Live Wire</button>
-      <button class="d-tab ${activeDossierTab === 'regions' ? 'active' : ''}" type="button" data-dtab="regions">12 Regions</button>
+      <button class="d-tab ${activeDossierTab === 'wire' ? 'active' : ''}" type="button" data-dtab="wire">Wire</button>
+      <button class="d-tab ${activeDossierTab === 'regions' ? 'active' : ''}" type="button" data-dtab="regions">12R</button>
     </div>
+
+    ${showStrategy ? `
+      <div>
+        <div class="sec-hdr"><span class="sec-title">5 SOVEREIGNTY CHAINS (SYSTEMIC)</span></div>
+        <div class="asset-list" id="chains-list">
+          ${SOVEREIGNTY_CHAINS.map((c, i) => `
+            <button class="alert-card info" type="button" data-chain-idx="${i}">
+              <div class="alert-top">
+                <span class="alert-badge">${escapeHtml(c.tag)}</span>
+                <span class="alert-src">${c.layers.length} layers</span>
+              </div>
+              <div class="alert-msg">${escapeHtml(pickName(c.name))}</div>
+              <div class="alert-meta">${escapeHtml(c.riskCheck(state))}</div>
+            </button>
+          `).join('')}
+        </div>
+      </div>
+
+      <div>
+        <div class="sec-hdr"><span class="sec-title">VISION 2030 TRAJECTORIES</span></div>
+        <div class="asset-list" id="targets-2030-list">
+          ${TARGETS_2030.map((tg) => {
+            const pct = Math.min(100, Math.round((tg.current / tg.target) * 100));
+            return `
+              <div class="kpi-card">
+                <div class="dam-gauge-wrap">
+                  <div class="dam-gauge-top">
+                    <span style="font-size:11.5px;font-weight:600">${escapeHtml(pickName(tg.label))}</span>
+                    <span class="tabular" style="font-family:var(--mono);font-size:11px;color:${tg.color}">${tg.current} / ${tg.target} ${tg.unit}</span>
+                  </div>
+                  <div class="dam-gauge-track"><div class="dam-gauge-fill" style="width:${pct}%;background:${tg.color}"></div></div>
+                  <div class="kpi-sub">${escapeHtml(tg.note)} (${pct}%)</div>
+                </div>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      </div>
+    ` : ''}
 
     ${showKpis ? `
     <div>
@@ -239,6 +287,19 @@ function renderNationalView(body) {
     });
   });
 
+  body.querySelectorAll('[data-chain-idx]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const chain = SOVEREIGNTY_CHAINS[Number(btn.dataset.chainIdx)];
+      if (!chain) return;
+      state.activeLayers = new Set(chain.layers);
+      state.choropleth = chain.choropleth;
+      emit('layers');
+      emit('choropleth');
+      flyToCoords(chain.center, chain.zoom, chain.pitch);
+      setSelected({ type: 'chain', id: chain.id, name: pickName(chain.name), coords: chain.center, props: chain });
+    });
+  });
+
   body.querySelectorAll('[data-yoy-dam]').forEach((btn) => {
     btn.addEventListener('click', () => {
       const d = damsWithYoy[Number(btn.dataset.yoyDam)];
@@ -294,6 +355,19 @@ function renderEntityView(body, sel) {
       <div class="kpi-card"><div class="kpi-lbl">Live Wave Height</div><div class="kpi-val tabular">${typeof m?.wave_height === 'number' ? `${m.wave_height.toFixed(1)} m` : '—'}</div><div class="kpi-sub">Open-Meteo Marine</div></div>
       <div class="kpi-card"><div class="kpi-lbl">Sea Surface Temp</div><div class="kpi-val tabular">${typeof m?.sea_surface_temperature === 'number' ? `${m.sea_surface_temperature.toFixed(1)}°C` : '—'}</div><div class="kpi-sub">${escapeHtml(sel.props.role || '')}</div></div>
     `;
+  } else if (sel.type === 'flight' && sel.props) {
+    heroCards = `
+      <div class="kpi-card"><div class="kpi-lbl">Origin Country</div><div class="kpi-val" style="font-size:15px">${escapeHtml(sel.props.origin || '—')}</div><div class="kpi-sub">OpenSky Live Airspace</div></div>
+      <div class="kpi-card"><div class="kpi-lbl">Altitude / Speed</div><div class="kpi-val tabular">${Math.round(sel.props.altitude || 0)} m</div><div class="kpi-sub">${Math.round((sel.props.velocity || 0) * 3.6)} km/h · HDG ${sel.props.heading ?? 0}°</div></div>
+    `;
+  } else if (sel.type === 'chain' && sel.props) {
+    heroCards = `
+      <div class="kpi-card" style="grid-column:1 / -1">
+        <div class="kpi-lbl">${escapeHtml(sel.props.tag)}</div>
+        <div style="font-size:12px;color:var(--ink-2);line-height:1.45;margin-top:4px">${escapeHtml(pickName(sel.props.summary))}</div>
+        <div class="kpi-sub" style="margin-top:8px;color:var(--accent)">Live Check: ${escapeHtml(sel.props.riskCheck(state))}</div>
+      </div>
+    `;
   } else if (sel.type === 'quake' && sel.props) {
     heroCards = `
       <div class="kpi-card"><div class="kpi-lbl">Magnitude</div><div class="kpi-val tabular">M${Number(sel.props.mag).toFixed(1)}</div><div class="kpi-sub">USGS Seismic CDN</div></div>
@@ -320,15 +394,55 @@ function renderEntityView(body, sel) {
   const basinId = sel.props?.basin || regionBasin?.id || null;
   const floodDaily = basinId ? state.live.flood?.[basinId] : null;
 
+  const otherRegions = (state.staticData.regionsMeta || []).filter((r) => r.code !== regCode);
+  const cmpMeta = compareRegionCode ? (state.staticData.regionsMeta || []).find((r) => r.code === compareRegionCode) : null;
+  const cmpW = cmpMeta ? state.live.weather?.[cmpMeta.code] : null;
+  const cmpD = cmpMeta ? state.live.dust?.[cmpMeta.code] : null;
+  const cmpDams = cmpMeta ? (state.live.dams || []).filter((x) => x.region === cmpMeta.code).length : 0;
+
+  const cmpHtml = regMeta ? `
+    <div>
+      <div class="sec-hdr">
+        <span class="sec-title">1v1 TERRITORIAL COMPARATOR</span>
+      </div>
+      <select id="compare-select" class="fp-select" aria-label="Compare region with another region">
+        <option value="">Compare ${escapeHtml(pickName(regMeta.name))} with...</option>
+        ${otherRegions.map((r) => `<option value="${r.code}" ${r.code === compareRegionCode ? 'selected' : ''}>${escapeHtml(pickName(r.name))}</option>`).join('')}
+      </select>
+      ${cmpMeta ? `
+        <table class="cmp-tbl tabular" id="compare-table">
+          <thead><tr><th>Metric</th><th>${escapeHtml(pickName(regMeta.capital))}</th><th>${escapeHtml(pickName(cmpMeta.capital))}</th></tr></thead>
+          <tbody>
+            <tr><td>Pop. 2024</td><td>${(regMeta.population / 1e6).toFixed(2)}M</td><td>${(cmpMeta.population / 1e6).toFixed(2)}M</td></tr>
+            <tr><td>GDP Share</td><td>${regMeta.gdp_share_pct}%</td><td>${cmpMeta.gdp_share_pct}%</td></tr>
+            <tr><td>Density</td><td>${regMeta.density}/km²</td><td>${cmpMeta.density}/km²</td></tr>
+            <tr><td>Live Temp</td><td>${w ? `${w.temperature_2m.toFixed(1)}°C` : '—'}</td><td>${cmpW ? `${cmpW.temperature_2m.toFixed(1)}°C` : '—'}</td></tr>
+            <tr><td>Saharan Dust</td><td>${d ? `${Math.round(d.dust)} µg` : '—'}</td><td>${cmpD ? `${Math.round(cmpD.dust)} µg` : '—'}</td></tr>
+            <tr><td>Live Dams</td><td>${regionDams.length}</td><td>${cmpDams}</td></tr>
+          </tbody>
+        </table>
+      ` : ''}
+    </div>
+  ` : '';
+
   body.innerHTML = `
     <div class="kpi-grid">${heroCards}</div>
+
+    ${sel.type === 'chain' && sel.props?.nodes?.length ? `
+      <div>
+        <div class="sec-hdr"><span class="sec-title">CRITICAL CHAIN NODES</span></div>
+        <div class="briefing-metrics">${sel.props.nodes.map((n) => `<span class="bm-pill">${escapeHtml(n)}</span>`).join('')}</div>
+      </div>
+    ` : ''}
 
     ${regMeta?.pillars?.length ? `
       <div>
         <div class="sec-hdr"><span class="sec-title">${t('sec.pillars')}</span></div>
-        <div class="briefing-metrics">${regMeta.pillars.map((p) => `<span class="bm-pill">${p}</span>`).join('')}</div>
+        <div class="briefing-metrics">${regMeta.pillars.map((p) => `<span class="bm-pill">${escapeHtml(p)}</span>`).join('')}</div>
       </div>
     ` : ''}
+
+    ${cmpHtml}
 
     ${daily?.temperature_2m_max?.length ? `
       <div>
@@ -365,6 +479,11 @@ function renderEntityView(body, sel) {
   if (floodDaily?.river_discharge?.length) {
     renderSparklineSvg(document.getElementById('dossier-flood-spark'), floodDaily.river_discharge, floodDaily.time, '', '#38BDF8');
   }
+
+  document.getElementById('compare-select')?.addEventListener('change', (e) => {
+    compareRegionCode = e.target.value;
+    renderDossier();
+  });
 
   body.querySelectorAll('[data-asset-i]').forEach((btn) => {
     btn.addEventListener('click', () => {

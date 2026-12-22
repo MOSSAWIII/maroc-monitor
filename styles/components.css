@@ -750,6 +750,33 @@
 .delta-up { color: var(--emerald); font-family: var(--mono); font-weight: 600; }
 .delta-dn { color: var(--danger); font-family: var(--mono); font-weight: 600; }
 
+/* 1v1 TERRITORIAL COMPARATOR TABLE */
+.cmp-tbl {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 8px;
+  font-size: 11px;
+  background: var(--surface-card);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+.cmp-tbl th, .cmp-tbl td {
+  padding: 6px 8px;
+  text-align: start;
+  border-bottom: 1px solid var(--border-soft);
+}
+.cmp-tbl th {
+  font-family: var(--mono);
+  font-size: 9.5px;
+  text-transform: uppercase;
+  color: var(--ink-3);
+  background: var(--surface-2);
+}
+.cmp-tbl td:nth-child(2) { font-family: var(--mono); color: var(--accent); font-weight: 600; }
+.cmp-tbl td:nth-child(3) { font-family: var(--mono); color: var(--signal); font-weight: 600; }
+.cmp-tbl tr:last-child td { border-bottom: none; }
+
 @media (max-width: 900px) {
   .map-legend { display: none !important; }
 }

@@ -123,6 +123,15 @@ export const LAYER_DEFS = [
     label: { en: '10 ONDA Intl Airports', fr: '10 Aéroports Internationaux ONDA', ar: '10 مطارات دولية' },
   },
   {
+    id: 'flights',
+    group: 'maritime',
+    lenses: ['maritime'],
+    geom: 'point',
+    color: '#FDE047',
+    live: true,
+    label: { en: 'Live Airspace (OpenSky)', fr: 'Espace Aérien Live (OpenSky)', ar: 'المجال الجوي المباشر' },
+  },
+  {
     id: 'cables',
     group: 'maritime',
     lenses: ['maritime'],
@@ -158,7 +167,7 @@ export const LENS_CONFIG = {
   maritime: {
     defaultChoropleth: 'none',
     defaultAdmin: 'regions',
-    layers: ['ports', 'rail', 'airports', 'cables'],
+    layers: ['ports', 'rail', 'airports', 'flights', 'cables'],
   },
   territorial: {
     defaultChoropleth: 'population',

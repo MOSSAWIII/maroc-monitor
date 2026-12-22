@@ -79,14 +79,14 @@ test.describe('Suite 13: Rapid-Fire Chaos & Race Conditions (S121–S130)', () =
     await expect(page.locator('#briefing-step')).toHaveText('03 / 06');
   });
 
-  test('S129: Toggling all 15 layers ON then switching lens resets cleanly to the new lens defaults', async ({ page }) => {
+  test('S129: Toggling all 16 layers ON then switching lens resets cleanly to the new lens defaults', async ({ page }) => {
     await gotoReady(page);
     const rows = page.locator('#layers-list .layer-row:not(.on)');
     const count = await rows.count();
     for (let i = 0; i < count; i++) await page.locator('#layers-list .layer-row:not(.on)').first().click();
-    await expect(page.locator('#active-layers-badge')).toHaveText('15');
+    await expect(page.locator('#active-layers-badge')).toHaveText('16');
     await page.click('.lens-btn[data-lens="maritime"]');
-    await expect(page.locator('#active-layers-badge')).toHaveText('4');
+    await expect(page.locator('#active-layers-badge')).toHaveText('5');
   });
 
   test('S130: Switching language while a Region Dossier is open updates Region title and labels immediately', async ({ page }) => {

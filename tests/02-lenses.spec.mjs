@@ -16,11 +16,11 @@ test.describe('Suite 02: Operational Lenses & Editorial Sync (S11–S20)', () =>
     await expect(page.locator('#lens-title')).toContainText('OCP Phosphates');
   });
 
-  test('S13: Switching to Maritime & Digital lens activates its 4 corridor layers', async ({ page }) => {
+  test('S13: Switching to Maritime & Digital lens activates its 5 corridor layers (incl. Live Airspace)', async ({ page }) => {
     await gotoReady(page);
     await page.click('.lens-btn[data-lens="maritime"]');
     await expect(page.locator('.lens-btn[data-lens="maritime"]')).toHaveClass(/active/);
-    await expect(page.locator('#active-layers-badge')).toHaveText('4');
+    await expect(page.locator('#active-layers-badge')).toHaveText('5');
   });
 
   test('S14: Maritime lens updates editorial header to Gibraltar & Subsea Fiber', async ({ page }) => {

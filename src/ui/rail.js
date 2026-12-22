@@ -22,6 +22,7 @@ function getLayerCount(id) {
     case 'ports': return (s.maritime?.ports?.length || 0) + 1;
     case 'rail': return (s.maritime?.rail?.length || 0) + (s.maritime?.expressway?.length || 0);
     case 'airports': return s.maritime?.airports?.length || 0;
+    case 'flights': return l.flights?.length || 0;
     case 'cables': return (s.digital?.cables?.length || 0) + (s.digital?.landings?.length || 0);
     case 'hubs2030': return s.hubs2030?.length || 0;
     default: return 0;
