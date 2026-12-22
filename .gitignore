@@ -1,0 +1,13 @@
+# Local agent skills & workspace tooling
+.agents/
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+*.swp
+.vscode/
+
+# Dependencies & local env
+node_modules/
+.env
+.env.local
