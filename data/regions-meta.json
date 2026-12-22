@@ -1,0 +1,163 @@
+{
+  "regions": [
+    {
+      "code": "MA-01",
+      "name": { "fr": "Tanger-Tétouan-Al Hoceima", "en": "Tangier-Tetouan-Al Hoceima", "ar": "طنجة-تطوان-الحسيمة" },
+      "capital": { "fr": "Tanger", "en": "Tangier", "ar": "طنجة" },
+      "coords": [-5.834, 35.7595],
+      "population": 4030222,
+      "area_km2": 17262,
+      "density": 233.5,
+      "gdp_share_pct": 10.6,
+      "pillars": ["Tanger Med Hub", "Automotive (Renault)", "Al Boraq HSR", "Strait of Gibraltar"]
+    },
+    {
+      "code": "MA-02",
+      "name": { "fr": "L'Oriental", "en": "Oriental", "ar": "الشرق" },
+      "capital": { "fr": "Oujda", "en": "Oujda", "ar": "وجدة" },
+      "coords": [-1.9086, 34.6814],
+      "population": 2294665,
+      "area_km2": 90127,
+      "density": 25.5,
+      "gdp_share_pct": 5.1,
+      "pillars": ["Nador West Med", "Medusa Subsea Cable", "Moulouya Basin", "Eastern Energy Corridor"]
+    },
+    {
+      "code": "MA-03",
+      "name": { "fr": "Fès-Meknès", "en": "Fez-Meknes", "ar": "فاس-مكناس" },
+      "capital": { "fr": "Fès", "en": "Fez", "ar": "فاس" },
+      "coords": [-5.0003, 34.0331],
+      "population": 4467911,
+      "area_km2": 40075,
+      "density": 111.5,
+      "gdp_share_pct": 8.4,
+      "pillars": ["Sebou Hydraulic Heartland", "Agribusiness", "Taza Wind", "Fez 2030 Hub"]
+    },
+    {
+      "code": "MA-04",
+      "name": { "fr": "Rabat-Salé-Kénitra", "en": "Rabat-Sale-Kenitra", "ar": "الرباط-سلا-القنيطرة" },
+      "capital": { "fr": "Rabat", "en": "Rabat", "ar": "الرباط" },
+      "coords": [-6.8498, 34.0209],
+      "population": 5132639,
+      "area_km2": 18194,
+      "density": 282.1,
+      "gdp_share_pct": 15.9,
+      "pillars": ["Administrative Capital", "Kenitra AFZ (Stellantis)", "Autoroute de l'Eau", "Technopolis"]
+    },
+    {
+      "code": "MA-05",
+      "name": { "fr": "Béni Mellal-Khénifra", "en": "Beni Mellal-Khenifra", "ar": "بني ملال-خنيفرة" },
+      "capital": { "fr": "Béni Mellal", "en": "Beni Mellal", "ar": "بني ملال" },
+      "coords": [-6.3498, 32.3373],
+      "population": 2525801,
+      "area_km2": 28374,
+      "density": 89.0,
+      "gdp_share_pct": 6.1,
+      "pillars": ["OCP Khouribga Phosphates", "Oum Er-Rbia Dams", "Bin El Ouidane Hydro", "Tadla Agriculture"]
+    },
+    {
+      "code": "MA-06",
+      "name": { "fr": "Casablanca-Settat", "en": "Casablanca-Settat", "ar": "الدار البيضاء-سطات" },
+      "capital": { "fr": "Casablanca", "en": "Casablanca", "ar": "الدار البيضاء" },
+      "coords": [-7.5898, 33.5731],
+      "population": 7688967,
+      "area_km2": 19448,
+      "density": 395.4,
+      "gdp_share_pct": 32.2,
+      "pillars": ["Casablanca Finance City", "Jorf Lasfar OCP", "300M m3 Desalination", "Grand Stade Hassan II"]
+    },
+    {
+      "code": "MA-07",
+      "name": { "fr": "Marrakech-Safi", "en": "Marrakech-Safi", "ar": "مراكش-آسفي" },
+      "capital": { "fr": "Marrakech", "en": "Marrakech", "ar": "مراكش" },
+      "coords": [-7.9811, 31.6295],
+      "population": 4892393,
+      "area_km2": 39167,
+      "density": 124.9,
+      "gdp_share_pct": 8.6,
+      "pillars": ["UM6P Benguerir / Toubkal AI", "Safi Port & Desalination", "High Atlas Seismic Zone", "Tourism & 2030 HSR"]
+    },
+    {
+      "code": "MA-08",
+      "name": { "fr": "Drâa-Tafilalet", "en": "Draa-Tafilalet", "ar": "درعة-تافيلالت" },
+      "capital": { "fr": "Errachidia", "en": "Errachidia", "ar": "الرشيدية" },
+      "coords": [-4.4288, 31.9314],
+      "population": 1655623,
+      "area_km2": 88836,
+      "density": 18.6,
+      "gdp_share_pct": 2.9,
+      "pillars": ["Noor Ouarzazate 580 MW", "Noor Midelt", "Oasis & Ziz-Draa Basins", "Saharan Dust Corridor"]
+    },
+    {
+      "code": "MA-09",
+      "name": { "fr": "Souss-Massa", "en": "Souss-Massa", "ar": "سوس-ماسة" },
+      "capital": { "fr": "Agadir", "en": "Agadir", "ar": "أكادير" },
+      "coords": [-9.5981, 30.4278],
+      "population": 3020431,
+      "area_km2": 53789,
+      "density": 56.2,
+      "gdp_share_pct": 6.6,
+      "pillars": ["Chtouka Desalination", "Agadir Port & Agro-Export", "Tiznit-Dakhla Gateway", "2030 Host Hub"]
+    },
+    {
+      "code": "MA-10",
+      "name": { "fr": "Guelmim-Oued Noun", "en": "Guelmim-Oued Noun", "ar": "كلميم-واد نون" },
+      "capital": { "fr": "Guelmim", "en": "Guelmim", "ar": "كلميم" },
+      "coords": [-10.0574, 28.9870],
+      "population": 448685,
+      "area_km2": 46108,
+      "density": 9.7,
+      "gdp_share_pct": 1.3,
+      "pillars": ["Green Hydrogen Zone", "Tan-Tan Port", "Atlantic Expressway", "Wind & Solar Potential"]
+    },
+    {
+      "code": "MA-11",
+      "name": { "fr": "Laâyoune-Sakia El Hamra", "en": "Laayoune-Sakia El Hamra", "ar": "العيون-الساقية الحمراء" },
+      "capital": { "fr": "Laâyoune", "en": "Laayoune", "ar": "العيون" },
+      "coords": [-13.2033, 27.1536],
+      "population": 451028,
+      "area_km2": 140018,
+      "density": 3.2,
+      "gdp_share_pct": 1.7,
+      "pillars": ["Tarfaya 301 MW Wind", "OCP Boucraa Phosphates", "Noor Laayoune", "Laayoune Port & Desal"]
+    },
+    {
+      "code": "MA-12",
+      "name": { "fr": "Dakhla-Oued Ed-Dahab", "en": "Dakhla-Oued Ed-Dahab", "ar": "الداخلة-وادي الذهب" },
+      "capital": { "fr": "Dakhla", "en": "Dakhla", "ar": "الداخلة" },
+      "coords": [-15.9580, 23.6848],
+      "population": 219965,
+      "area_km2": 130898,
+      "density": 1.7,
+      "gdp_share_pct": 0.6,
+      "pillars": ["Dakhla Atlantic Port", "Wind-Powered Desalination", "West Africa Subsea Gateway", "Green Hydrogen Hub"]
+    }
+  ],
+  "damCoords": {
+    "al-wahda": { "coords": [-5.206, 34.599], "fr": "Al Wahda", "en": "Al Wahda", "ar": "الوحدة", "region": "MA-03" },
+    "al-massira": { "coords": [-7.638, 32.471], "fr": "Al Massira", "en": "Al Massira", "ar": "المسيرة", "region": "MA-06" },
+    "bin-el-ouidane": { "coords": [-6.464, 32.106], "fr": "Bin El Ouidane", "en": "Bin El Ouidane", "ar": "بين الويدان", "region": "MA-05" },
+    "idriss-i": { "coords": [-4.756, 34.149], "fr": "Idriss I", "en": "Idriss I", "ar": "إدريس الأول", "region": "MA-03" },
+    "oued-el-makhazine": { "coords": [-5.822, 34.935], "fr": "Oued El Makhazine", "en": "Oued El Makhazine", "ar": "وادي المخازن", "region": "MA-01" },
+    "sidi-mohamed-ben-abdellah": { "coords": [-6.757, 33.941], "fr": "Sidi Mohamed Ben Abdellah", "en": "Sidi Mohamed Ben Abdellah", "ar": "سيدي محمد بن عبد الله", "region": "MA-04" },
+    "ahmed-el-hansali": { "coords": [-5.887, 32.725], "fr": "Ahmed El Hansali", "en": "Ahmed El Hansali", "ar": "أحمد الحنصالي", "region": "MA-05" },
+    "dar-khrofa": { "coords": [-5.775, 35.249], "fr": "Dar Khrofa", "en": "Dar Khrofa", "ar": "دار خروفة", "region": "MA-01" },
+    "tiddas": { "coords": [-6.290, 33.548], "fr": "Tiddas", "en": "Tiddas", "ar": "تيداس", "region": "MA-04" },
+    "mansour-eddahbi": { "coords": [-6.765, 30.922], "fr": "Mansour Eddahbi", "en": "Mansour Eddahbi", "ar": "منصور الذهبي", "region": "MA-08" },
+    "hassan-ii": { "coords": [-4.633, 32.790], "fr": "Hassan II", "en": "Hassan II", "ar": "الحسن الثاني", "region": "MA-08" },
+    "hassan-addakhil": { "coords": [-4.452, 31.997], "fr": "Hassan Addakhil", "en": "Hassan Addakhil", "ar": "حسن الداخل", "region": "MA-08" },
+    "asfalou": { "coords": [-4.160, 34.622], "fr": "Asfalou", "en": "Asfalou", "ar": "أسفالو", "region": "MA-03" },
+    "youssef-ben-tachfine": { "coords": [-9.493, 29.845], "fr": "Youssef Ben Tachfine", "en": "Youssef Ben Tachfine", "ar": "يوسف بن تاشفين", "region": "MA-09" },
+    "charif-al-idrissi": { "coords": [-5.412, 35.420], "fr": "Charif Al Idrissi", "en": "Charif Al Idrissi", "ar": "الشريف الإدريسي", "region": "MA-01" },
+    "mohammed-v": { "coords": [-2.936, 34.666], "fr": "Mohammed V", "en": "Mohammed V", "ar": "محمد الخامس", "region": "MA-02" },
+    "moulay-abdellah": { "coords": [-9.698, 30.616], "fr": "Moulay Abdellah", "en": "Moulay Abdellah", "ar": "مولاي عبد الله", "region": "MA-09" },
+    "abdelmoumen": { "coords": [-9.205, 30.684], "fr": "Abdelmoumen", "en": "Abdelmoumen", "ar": "عبد المومن", "region": "MA-09" },
+    "kaddoussa": { "coords": [-3.671, 31.930], "fr": "Kaddoussa", "en": "Kaddoussa", "ar": "قدوسة", "region": "MA-08" },
+    "sultan-moulay-ali-cherif": { "coords": [-5.902, 31.195], "fr": "Sultan Moulay Ali Chérif", "en": "Sultan Moulay Ali Cherif", "ar": "السلطان مولاي علي الشريف", "region": "MA-08" },
+    "lalla-takerkoust": { "coords": [-8.128, 31.358], "fr": "Lalla Takerkoust", "en": "Lalla Takerkoust", "ar": "للا تاكركوست", "region": "MA-07" },
+    "yacoub-el-mansour": { "coords": [-8.067, 31.264], "fr": "Yacoub El Mansour", "en": "Yacoub El Mansour", "ar": "يعقوب المنصور", "region": "MA-07" },
+    "bge-my-abdrhmane": { "coords": [-9.556, 31.425], "fr": "Moulay Abderrahmane", "en": "Moulay Abderrahmane", "ar": "مولاي عبد الرحمن", "region": "MA-07" },
+    "abou-el-abess-sebti": { "coords": [-8.867, 31.345], "fr": "Abou El Abess Sebti", "en": "Abou El Abess Sebti", "ar": "أبو العباس السبتي", "region": "MA-07" },
+    "sd-mohamed-ben-slimane-el-jazouli": { "coords": [-8.815, 31.710], "fr": "Sidi Mohamed Ben Slimane El Jazouli", "en": "Sidi Mohamed Ben Slimane El Jazouli", "ar": "سيدي محمد بن سليمان الجزولي", "region": "MA-07" }
+  }
+}

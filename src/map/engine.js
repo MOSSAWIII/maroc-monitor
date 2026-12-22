@@ -1,0 +1,450 @@
+import { state, setSelected } from '../state/store.js';
+import { buildEnrichedAdminGeo, buildAllLayerGeoJSON } from './geojson-builders.js';
+
+const BASEMAPS = {
+  dark: 'https://basemaps.cartocdn.com/gl/dark-matter-gl-style/style.json',
+  light: 'https://basemaps.cartocdn.com/gl/positron-gl-style/style.json',
+};
+
+export const MOROCCO_DEFAULT_VIEW = {
+  center: [-7.9, 29.8],
+  zoom: 4.9,
+  pitch: 0,
+  bearing: 0,
+};
+
+let map = null;
+let popup = null;
+let hoveredAdminId = null;
+let currentBasemapTheme = null;
+let layersWired = false;
+
+export function getMap() {
+  return map;
+}
+
+export function initMap(initialView = MOROCCO_DEFAULT_VIEW) {
+  currentBasemapTheme = state.theme;
+  map = new maplibregl.Map({
+    container: 'map',
+    style: BASEMAPS[state.theme] || BASEMAPS.dark,
+    center: initialView.center || MOROCCO_DEFAULT_VIEW.center,
+    zoom: initialView.zoom || MOROCCO_DEFAULT_VIEW.zoom,
+    pitch: initialView.pitch || 0,
+    bearing: initialView.bearing || 0,
+    minZoom: 3.5,
+    maxZoom: 14,
+    attributionControl: true,
+  });
+
+  map.addControl(new maplibregl.NavigationControl({ showCompass: true }), 'bottom-left');
+  popup = new maplibregl.Popup({ closeButton: false, closeOnClick: false, maxWidth: '260px' });
+
+  map.on('style.load', () => {
+    layersWired = false;
+    wireAllSourcesAndLayers();
+    syncMapData();
+    syncLayerVisibility();
+  });
+
+  return map;
+}
+
+export function resetCamera() {
+  if (!map) return;
+  map.flyTo({ ...MOROCCO_DEFAULT_VIEW, duration: 1100 });
+}
+
+export function flyToCoords(coords, zoom = 7.4, pitch = 25) {
+  if (!map || !coords) return;
+  map.flyTo({ center: coords, zoom, pitch, duration: 1200 });
+}
+
+export function syncThemeBasemap() {
+  if (!map || currentBasemapTheme === state.theme) return;
+  currentBasemapTheme = state.theme;
+  map.setStyle(BASEMAPS[state.theme] || BASEMAPS.dark);
+}
+
+function getChoroplethFillExpr() {
+  const m = state.choropleth;
+  if (m === 'temp') {
+    return [
+      'case', ['==', ['get', 'temp'], null], 'rgba(45,212,191,0.04)',
+      ['interpolate', ['linear'], ['get', 'temp'],
+        10, '#1D4ED8', 18, '#0D9488', 25, '#D97706', 33, '#EA580C', 42, '#DC2626']
+    ];
+  }
+  if (m === 'dust') {
+    return [
+      'case', ['==', ['get', 'dust'], null], 'rgba(45,212,191,0.04)',
+      ['interpolate', ['linear'], ['get', 'dust'],
+        0, 'rgba(15,118,110,0.12)', 25, 'rgba(217,119,6,0.28)', 80, 'rgba(234,88,12,0.48)', 180, 'rgba(220,38,38,0.65)']
+    ];
+  }
+  if (m === 'population') {
+    return [
+      'interpolate', ['linear'], ['coalesce', ['get', 'population'], 0],
+      200000, '#0F2942', 1500000, '#0F5269', 4000000, '#0D9488', 7700000, '#2DD4BF'
+    ];
+  }
+  if (m === 'density') {
+    return [
+      'interpolate', ['linear'], ['coalesce', ['get', 'density'], 0],
+      2, '#0F2942', 50, '#1D4ED8', 150, '#0D9488', 400, '#F59E0B'
+    ];
+  }
+  return state.theme === 'dark' ? 'rgba(45, 212, 191, 0.05)' : 'rgba(11, 83, 97, 0.06)';
+}
+
+function wireAllSourcesAndLayers() {
+  if (!map || !state.staticData.regionsGeo) return;
+
+  const empty = { type: 'FeatureCollection', features: [] };
+  const sources = [
+    'admin', 'dams', 'desalination', 'waterTransfers', 'quakes', 'eonet',
+    'solar', 'wind', 'pipelines', 'mining', 'industry',
+    'ports', 'rail', 'airports', 'cables', 'cableNodes', 'hubs2030',
+  ];
+  sources.forEach((id) => {
+    if (!map.getSource(id)) map.addSource(id, { type: 'geojson', data: empty });
+  });
+
+  // Insert admin fill below basemap place labels for clean cartography
+  const firstSymbol = map.getStyle().layers.find((l) => l.type === 'symbol')?.id;
+
+  map.addLayer({
+    id: 'admin-fill',
+    type: 'fill',
+    source: 'admin',
+    paint: {
+      'fill-color': getChoroplethFillExpr(),
+      'fill-opacity': ['case', ['boolean', ['feature-state', 'hover'], false], 0.55, 0.34],
+    },
+  }, firstSymbol);
+
+  map.addLayer({
+    id: 'admin-line',
+    type: 'line',
+    source: 'admin',
+    paint: {
+      'line-color': state.theme === 'dark' ? 'rgba(45, 212, 191, 0.42)' : 'rgba(11, 83, 97, 0.48)',
+      'line-width': ['case', ['boolean', ['feature-state', 'hover'], false], 2.2, 1],
+    },
+  }, firstSymbol);
+
+  // LINE LAYERS
+  map.addLayer({
+    id: 'layer-waterTransfers',
+    type: 'line',
+    source: 'waterTransfers',
+    paint: { 'line-color': '#0EA5E9', 'line-width': 3, 'line-dasharray': [2, 1.5] },
+  });
+
+  map.addLayer({
+    id: 'layer-pipelines',
+    type: 'line',
+    source: 'pipelines',
+    paint: {
+      'line-color': ['match', ['get', 'kind'], 'slurry', '#C084FC', '#F59E0B'],
+      'line-width': 2.8,
+      'line-dasharray': [3, 1.5],
+    },
+  });
+
+  map.addLayer({
+    id: 'layer-rail',
+    type: 'line',
+    source: 'rail',
+    paint: {
+      'line-color': ['match', ['get', 'kind'], 'hsr', '#F43F5E', 'expressway', '#38BDF8', '#FB7185'],
+      'line-width': ['match', ['get', 'kind'], 'hsr', 3.2, 2.2],
+      'line-dasharray': ['match', ['get', 'kind'], 'planned', ['literal', [2, 2]], ['literal', [1, 0]]],
+    },
+  });
+
+  map.addLayer({
+    id: 'layer-cables',
+    type: 'line',
+    source: 'cables',
+    paint: { 'line-color': '#A78BFA', 'line-width': 2.2, 'line-opacity': 0.85, 'line-dasharray': [4, 2] },
+  });
+
+  // POINT LAYERS
+  map.addLayer({
+    id: 'layer-dams',
+    type: 'circle',
+    source: 'dams',
+    paint: {
+      'circle-radius': ['interpolate', ['linear'], ['coalesce', ['get', 'volume'], 50], 10, 5.5, 500, 8.5, 2500, 12],
+      'circle-color': [
+        'step', ['coalesce', ['get', 'fill'], -1],
+        '#64748B', 0, '#EF4444', 25, '#F59E0B', 50, '#2DD4BF'
+      ],
+      'circle-stroke-color': '#09131D',
+      'circle-stroke-width': 1.5,
+      'circle-opacity': 0.92,
+    },
+  });
+
+  map.addLayer({
+    id: 'layer-desalination',
+    type: 'circle',
+    source: 'desalination',
+    paint: {
+      'circle-radius': ['interpolate', ['linear'], ['coalesce', ['get', 'capacity'], 20], 10, 6, 300, 11],
+      'circle-color': '#06B6D4',
+      'circle-stroke-color': '#ECFEFF',
+      'circle-stroke-width': 1.8,
+    },
+  });
+
+  map.addLayer({
+    id: 'layer-quakes',
+    type: 'circle',
+    source: 'quakes',
+    paint: {
+      'circle-radius': ['interpolate', ['linear'], ['coalesce', ['get', 'mag'], 2.5], 2.5, 6, 4, 11, 5.5, 18],
+      'circle-color': 'rgba(248, 113, 113, 0.35)',
+      'circle-stroke-color': '#F87171',
+      'circle-stroke-width': 2,
+    },
+  });
+
+  map.addLayer({
+    id: 'layer-eonet',
+    type: 'circle',
+    source: 'eonet',
+    paint: {
+      'circle-radius': 8,
+      'circle-color': 'rgba(251, 146, 60, 0.4)',
+      'circle-stroke-color': '#FB923C',
+      'circle-stroke-width': 2,
+    },
+  });
+
+  map.addLayer({
+    id: 'layer-solar',
+    type: 'circle',
+    source: 'solar',
+    paint: {
+      'circle-radius': ['interpolate', ['linear'], ['coalesce', ['get', 'mw'], 50], 20, 6, 800, 12],
+      'circle-color': '#FBBF24',
+      'circle-stroke-color': '#09131D',
+      'circle-stroke-width': 1.5,
+    },
+  });
+
+  map.addLayer({
+    id: 'layer-wind',
+    type: 'circle',
+    source: 'wind',
+    paint: {
+      'circle-radius': ['interpolate', ['linear'], ['coalesce', ['get', 'mw'], 100], 100, 6, 400, 10],
+      'circle-color': '#34D399',
+      'circle-stroke-color': '#09131D',
+      'circle-stroke-width': 1.5,
+    },
+  });
+
+  map.addLayer({
+    id: 'layer-mining',
+    type: 'circle',
+    source: 'mining',
+    paint: {
+      'circle-radius': 7.5,
+      'circle-color': '#C084FC',
+      'circle-stroke-color': '#09131D',
+      'circle-stroke-width': 1.5,
+    },
+  });
+
+  map.addLayer({
+    id: 'layer-industry',
+    type: 'circle',
+    source: 'industry',
+    paint: {
+      'circle-radius': 7.5,
+      'circle-color': '#818CF8',
+      'circle-stroke-color': '#EEF2FF',
+      'circle-stroke-width': 1.5,
+    },
+  });
+
+  map.addLayer({
+    id: 'layer-ports',
+    type: 'circle',
+    source: 'ports',
+    paint: {
+      'circle-radius': ['case', ['==', ['get', 'type'], 'chokepoint'], 11, 7.5],
+      'circle-color': [
+        'case',
+        ['>=', ['coalesce', ['get', 'wave'], 0], 2.5], '#F59E0B',
+        '#22D3EE'
+      ],
+      'circle-stroke-color': '#09131D',
+      'circle-stroke-width': 1.8,
+    },
+  });
+
+  map.addLayer({
+    id: 'layer-airports',
+    type: 'circle',
+    source: 'airports',
+    paint: {
+      'circle-radius': 5.5,
+      'circle-color': '#E2E8F0',
+      'circle-stroke-color': '#0F172A',
+      'circle-stroke-width': 1.5,
+    },
+  });
+
+  map.addLayer({
+    id: 'layer-cableNodes',
+    type: 'circle',
+    source: 'cableNodes',
+    paint: {
+      'circle-radius': 7,
+      'circle-color': '#A78BFA',
+      'circle-stroke-color': '#F5F3FF',
+      'circle-stroke-width': 1.6,
+    },
+  });
+
+  map.addLayer({
+    id: 'layer-hubs2030',
+    type: 'circle',
+    source: 'hubs2030',
+    paint: {
+      'circle-radius': 8.5,
+      'circle-color': '#10B981',
+      'circle-stroke-color': '#ECFDF5',
+      'circle-stroke-width': 1.8,
+    },
+  });
+
+  bindInteractions();
+  layersWired = true;
+}
+
+const INTERACTIVE_POINT_LAYERS = [
+  'layer-dams', 'layer-desalination', 'layer-quakes', 'layer-eonet',
+  'layer-solar', 'layer-wind', 'layer-mining', 'layer-industry',
+  'layer-ports', 'layer-airports', 'layer-cableNodes', 'layer-hubs2030',
+];
+
+function bindInteractions() {
+  // Hover on admin polygons
+  map.on('mousemove', 'admin-fill', (e) => {
+    if (!e.features?.length) return;
+    const f = e.features[0];
+    if (hoveredAdminId !== null) map.setFeatureState({ source: 'admin', id: hoveredAdminId }, { hover: false });
+    hoveredAdminId = f.id;
+    map.setFeatureState({ source: 'admin', id: hoveredAdminId }, { hover: true });
+    map.getCanvas().style.cursor = 'pointer';
+  });
+
+  map.on('mouseleave', 'admin-fill', () => {
+    if (hoveredAdminId !== null) map.setFeatureState({ source: 'admin', id: hoveredAdminId }, { hover: false });
+    hoveredAdminId = null;
+    map.getCanvas().style.cursor = '';
+  });
+
+  // Hover popups on point layers
+  INTERACTIVE_POINT_LAYERS.forEach((layerId) => {
+    map.on('mouseenter', layerId, (e) => {
+      map.getCanvas().style.cursor = 'pointer';
+      const f = e.features?.[0];
+      if (!f) return;
+      const p = f.properties;
+      let sub = p.status || p.role || p.sector || p.sub || '';
+      if (p.type === 'dam' && p.fill >= 0) sub = `Fill: ${Math.round(p.fill)}% · ${p.volume} Mm³ (${p.basin})`;
+      if (p.type === 'quake') sub = `Magnitude M${Number(p.mag).toFixed(1)} · Depth ${Math.round(p.depth)} km`;
+      if (p.type === 'port' && p.wave >= 0) sub = `Live Swell: ${Number(p.wave).toFixed(1)} m · ${p.role}`;
+      if (p.type === 'solar' || p.type === 'wind') sub = `${p.mw} MW · ${p.status}`;
+      if (p.type === 'desalination') sub = `${p.capacity}M m³/yr · ${p.status}`;
+      popup.setLngLat(f.geometry.coordinates)
+        .setHTML(`<strong>${p.name}</strong>${sub ? `<div style="font-size:11px;opacity:.8;margin-top:2px">${sub}</div>` : ''}`)
+        .addTo(map);
+    });
+    map.on('mouseleave', layerId, () => {
+      map.getCanvas().style.cursor = '';
+      popup.remove();
+    });
+  });
+
+  // Unified click handler (points take priority over polygons)
+  map.on('click', (e) => {
+    const ptHits = map.queryRenderedFeatures(e.point, { layers: INTERACTIVE_POINT_LAYERS.filter((id) => map.getLayer(id)) });
+    if (ptHits.length) {
+      const f = ptHits[0];
+      const p = f.properties;
+      setSelected({
+        type: p.type,
+        id: p.id,
+        name: p.name,
+        regionCode: p.region || null,
+        coords: f.geometry.coordinates,
+        props: p,
+      });
+      return;
+    }
+    const adminHits = map.queryRenderedFeatures(e.point, { layers: ['admin-fill'] });
+    if (adminHits.length) {
+      const f = adminHits[0];
+      const p = f.properties;
+      setSelected({
+        type: state.adminLevel === 'provinces' ? 'province' : 'region',
+        id: p.code,
+        name: state.lang === 'ar' ? (p.name_ar || p.name_fr) : p.name_fr,
+        regionCode: p.regCode,
+        coords: [e.lngLat.lng, e.lngLat.lat],
+        props: p,
+      });
+    }
+  });
+}
+
+export function syncMapData() {
+  if (!map || !layersWired) return;
+  const adminSrc = map.getSource('admin');
+  if (adminSrc) adminSrc.setData(buildEnrichedAdminGeo(state, state.adminLevel));
+
+  const datasets = buildAllLayerGeoJSON(state);
+  Object.entries(datasets).forEach(([key, geo]) => {
+    const src = map.getSource(key);
+    if (src) src.setData(geo);
+  });
+
+  if (map.getLayer('admin-fill')) {
+    map.setPaintProperty('admin-fill', 'fill-color', getChoroplethFillExpr());
+  }
+}
+
+export function syncLayerVisibility() {
+  if (!map || !layersWired) return;
+  const mapping = {
+    dams: ['layer-dams'],
+    desalination: ['layer-desalination'],
+    waterTransfers: ['layer-waterTransfers'],
+    quakes: ['layer-quakes'],
+    eonet: ['layer-eonet'],
+    solar: ['layer-solar'],
+    wind: ['layer-wind'],
+    pipelines: ['layer-pipelines'],
+    mining: ['layer-mining'],
+    industry: ['layer-industry'],
+    ports: ['layer-ports'],
+    rail: ['layer-rail'],
+    airports: ['layer-airports'],
+    cables: ['layer-cables', 'layer-cableNodes'],
+    hubs2030: ['layer-hubs2030'],
+  };
+
+  Object.entries(mapping).forEach(([layerKey, mapIds]) => {
+    const vis = state.activeLayers.has(layerKey) ? 'visible' : 'none';
+    mapIds.forEach((mid) => {
+      if (map.getLayer(mid)) map.setLayoutProperty(mid, 'visibility', vis);
+    });
+  });
+}

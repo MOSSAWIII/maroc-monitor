@@ -1,0 +1,168 @@
+// Single Source of Truth for all Strategic & Live Map Layers
+export const LAYER_DEFS = [
+  // LENS 1: WATER, CLIMATE & HAZARDS
+  {
+    id: 'dams',
+    group: 'water',
+    lenses: ['water'],
+    geom: 'point',
+    color: '#38BDF8',
+    live: true,
+    label: { en: 'Live Dams (MoroccoAPI)', fr: 'Barrages Live (MoroccoAPI)', ar: 'السدود المباشرة' },
+  },
+  {
+    id: 'desalination',
+    group: 'water',
+    lenses: ['water'],
+    geom: 'point',
+    color: '#2DD4BF',
+    live: false,
+    label: { en: 'Desalination Mega-Plants', fr: 'Stations de Dessalement', ar: 'محطات تحلية المياه' },
+  },
+  {
+    id: 'waterTransfers',
+    group: 'water',
+    lenses: ['water'],
+    geom: 'line',
+    color: '#0EA5E9',
+    live: false,
+    label: { en: "Autoroute de l'Eau Transfers", fr: "Autoroute de l'Eau (Transferts)", ar: 'الطريق السيار للماء' },
+  },
+  {
+    id: 'quakes',
+    group: 'water',
+    lenses: ['water'],
+    geom: 'point',
+    color: '#F87171',
+    live: true,
+    label: { en: 'Live Earthquakes (USGS)', fr: 'Séismes Live (USGS)', ar: 'الزلازل المباشرة' },
+  },
+  {
+    id: 'eonet',
+    group: 'water',
+    lenses: ['water'],
+    geom: 'point',
+    color: '#FB923C',
+    live: true,
+    label: { en: 'Wildfires & Hazards (NASA)', fr: 'Feux & Aléas (NASA EONET)', ar: 'الحرائق والمخاطر (ناسا)' },
+  },
+
+  // LENS 2: ENERGY, MINING & INDUSTRY
+  {
+    id: 'solar',
+    group: 'energy',
+    lenses: ['energy'],
+    geom: 'point',
+    color: '#FBBF24',
+    live: false,
+    label: { en: 'Noor Solar Complexes', fr: 'Complexes Solaires Noor', ar: 'المركبات الشمسية نور' },
+  },
+  {
+    id: 'wind',
+    group: 'energy',
+    lenses: ['energy'],
+    geom: 'point',
+    color: '#34D399',
+    live: false,
+    label: { en: 'Major Wind Farms', fr: 'Parcs Éoliens Majeurs', ar: 'المحطات الريحية الكبرى' },
+  },
+  {
+    id: 'pipelines',
+    group: 'energy',
+    lenses: ['energy'],
+    geom: 'line',
+    color: '#F59E0B',
+    live: false,
+    label: { en: 'GME Gas & 400kV Grid / OCP Slurry', fr: 'GME, Interconnexion 400kV & Slurry', ar: 'الأنابيب والربط الكهربائي' },
+  },
+  {
+    id: 'mining',
+    group: 'energy',
+    lenses: ['energy'],
+    geom: 'point',
+    color: '#C084FC',
+    live: false,
+    label: { en: 'OCP Phosphate Mines & H2 Zones', fr: 'Mines OCP & Zones H2 Vert', ar: 'مناجم الفوسفاط والهيدروجين' },
+  },
+  {
+    id: 'industry',
+    group: 'energy',
+    lenses: ['energy'],
+    geom: 'point',
+    color: '#818CF8',
+    live: false,
+    label: { en: 'Industrial, Auto, Aero & CFC Hubs', fr: 'Pôles Auto, Aéro, CFC & UM6P', ar: 'الأقطاب الصناعية والمالية' },
+  },
+
+  // LENS 3: MARITIME, TRANSPORT & DIGITAL
+  {
+    id: 'ports',
+    group: 'maritime',
+    lenses: ['maritime'],
+    geom: 'point',
+    color: '#22D3EE',
+    live: true,
+    label: { en: '10 Strategic Ports & Live Swell', fr: '10 Ports Stratégiques & Houle Live', ar: '10 موانئ استراتيجية وحالة البحر' },
+  },
+  {
+    id: 'rail',
+    group: 'maritime',
+    lenses: ['maritime', 'territorial'],
+    geom: 'line',
+    color: '#F43F5E',
+    live: false,
+    label: { en: 'Al Boraq HSR & Tiznit–Dakhla', fr: 'LGV Al Boraq & Voie Tiznit–Dakhla', ar: 'البراق والطريق السريع تزنيت-الداخلة' },
+  },
+  {
+    id: 'airports',
+    group: 'maritime',
+    lenses: ['maritime'],
+    geom: 'point',
+    color: '#E2E8F0',
+    live: false,
+    label: { en: '10 ONDA Intl Airports', fr: '10 Aéroports Internationaux ONDA', ar: '10 مطارات دولية' },
+  },
+  {
+    id: 'cables',
+    group: 'maritime',
+    lenses: ['maritime'],
+    geom: 'line',
+    color: '#A78BFA',
+    live: false,
+    label: { en: 'Subsea Fiber Cables & Toubkal HPC', fr: 'Câbles Sous-Marins & Toubkal HPC', ar: 'الكابلات البحرية وتوبقال' },
+  },
+
+  // LENS 4: TERRITORIAL & 2030
+  {
+    id: 'hubs2030',
+    group: 'territorial',
+    lenses: ['territorial'],
+    geom: 'point',
+    color: '#10B981',
+    live: false,
+    label: { en: 'Vision 2030 & World Cup Hubs', fr: 'Pôles Vision 2030 & Mondial', ar: 'أقطاب رؤية 2030 والمونديال' },
+  },
+];
+
+export const LENS_CONFIG = {
+  water: {
+    defaultChoropleth: 'dust',
+    defaultAdmin: 'regions',
+    layers: ['dams', 'desalination', 'waterTransfers', 'quakes', 'eonet'],
+  },
+  energy: {
+    defaultChoropleth: 'none',
+    defaultAdmin: 'regions',
+    layers: ['solar', 'wind', 'pipelines', 'mining', 'industry'],
+  },
+  maritime: {
+    defaultChoropleth: 'none',
+    defaultAdmin: 'regions',
+    layers: ['ports', 'rail', 'airports', 'cables'],
+  },
+  territorial: {
+    defaultChoropleth: 'population',
+    defaultAdmin: 'provinces',
+    layers: ['hubs2030', 'rail'],
+  },
+};

@@ -1,0 +1,187 @@
+import { pickName } from '../i18n/index.js';
+
+function pt(coords, props) {
+  return { type: 'Feature', geometry: { type: 'Point', coordinates: coords }, properties: props };
+}
+
+function line(coords, props) {
+  return { type: 'Feature', geometry: { type: 'LineString', coordinates: coords }, properties: props };
+}
+
+function fc(features) {
+  return { type: 'FeatureCollection', features };
+}
+
+export function buildEnrichedAdminGeo(state, level = 'regions') {
+  const src = level === 'provinces' ? state.staticData.provincesGeo : state.staticData.regionsGeo;
+  if (!src) return fc([]);
+  const metaMap = new Map((state.staticData.regionsMeta || []).map((r) => [r.code, r]));
+
+  return fc(
+    src.features.map((f) => {
+      const code = f.properties.code || '';
+      const regCode = code.slice(0, 5); // MA-01 from MA-01 or MA-01-051
+      const regMeta = metaMap.get(regCode);
+      const w = state.live.weather?.[regCode];
+      const d = state.live.dust?.[regCode];
+      return {
+        ...f,
+        properties: {
+          ...f.properties,
+          regCode,
+          population: regMeta?.population ?? 0,
+          density: regMeta?.density ?? 0,
+          temp: w?.temperature_2m ?? null,
+          dust: d?.dust ?? null,
+        },
+      };
+    })
+  );
+}
+
+export function buildAllLayerGeoJSON(state) {
+  const s = state.staticData;
+  const l = state.live;
+
+  const dams = fc((l.dams || []).map((d) => pt(d.coords, {
+    id: d.id,
+    type: 'dam',
+    name: pickName(d.name),
+    fill: d.fill ?? -1,
+    volume: d.volume ?? 0,
+    basin: d.basin,
+    date: d.date,
+    region: d.region,
+  })));
+
+  const desalination = fc((s.water?.desalination || []).map((p) => pt(p.coords, {
+    id: p.id,
+    type: 'desalination',
+    name: pickName(p.name),
+    capacity: p.capacity_m3_yr,
+    status: p.status,
+    region: p.region,
+  })));
+
+  const waterTransfers = fc((s.water?.waterTransfers || []).map((t) => line(t.coords, {
+    id: t.id,
+    type: 'waterTransfer',
+    name: pickName(t.name),
+    status: t.status,
+  })));
+
+  const quakes = fc((l.quakes || []).map((q) => pt(q.coords, {
+    id: q.id,
+    type: 'quake',
+    name: q.place || 'Seismic Event',
+    mag: q.mag ?? 2.5,
+    depth: q.depth ?? 10,
+    time: q.time,
+  })));
+
+  const eonet = fc((l.eonet || []).map((ev) => pt(ev.coords, {
+    id: ev.id,
+    type: 'eonet',
+    name: ev.title,
+    category: ev.category,
+    date: ev.date,
+  })));
+
+  const solar = fc((s.energy?.solar || []).map((p) => pt(p.coords, {
+    id: p.id,
+    type: 'solar',
+    name: pickName(p.name),
+    mw: p.capacity_mw,
+    status: p.status,
+    region: p.region,
+  })));
+
+  const wind = fc((s.energy?.wind || []).map((p) => pt(p.coords, {
+    id: p.id,
+    type: 'wind',
+    name: pickName(p.name),
+    mw: p.capacity_mw,
+    status: p.status,
+    region: p.region,
+  })));
+
+  const pipelines = fc([
+    ...(s.energy?.pipelines || []).map((p) => line(p.coords, { id: p.id, type: 'pipeline', name: pickName(p.name), status: p.status, kind: 'energy' })),
+    ...(s.industry?.slurryPipeline || []).map((p) => line(p.coords, { id: p.id, type: 'pipeline', name: pickName(p.name), status: p.status, kind: 'slurry' })),
+  ]);
+
+  const mining = fc([
+    ...(s.industry?.mining || []).map((m) => pt(m.coords, { id: m.id, type: 'mining', name: pickName(m.name), sub: m.type, region: m.region })),
+    ...(s.energy?.hydrogenZones || []).map((h) => pt(h.coords, { id: h.id, type: 'hydrogen', name: pickName(h.name), sub: h.note, region: h.region })),
+  ]);
+
+  const industry = fc((s.industry?.hubs || []).map((h) => pt(h.coords, {
+    id: h.id,
+    type: 'industry',
+    name: pickName(h.name),
+    sector: h.sector,
+    region: h.region,
+  })));
+
+  const ports = fc([
+    ...(s.maritime?.ports || []).map((p) => {
+      const m = l.marine?.[p.id];
+      return pt(p.coords, {
+        id: p.id,
+        type: 'port',
+        name: pickName(p.name),
+        role: p.role,
+        wave: m?.wave_height ?? -1,
+        sst: m?.sea_surface_temperature ?? null,
+        region: p.region,
+      });
+    }),
+    ...(s.maritime?.chokepoint ? [pt(s.maritime.chokepoint.coords, {
+      id: s.maritime.chokepoint.id,
+      type: 'chokepoint',
+      name: pickName(s.maritime.chokepoint.name),
+      role: s.maritime.chokepoint.note,
+      wave: l.marine?.['port-tangermed']?.wave_height ?? -1,
+      region: 'MA-01',
+    })] : []),
+  ]);
+
+  const rail = fc([
+    ...(s.maritime?.rail || []).map((r) => line(r.coords, { id: r.id, type: 'rail', name: pickName(r.name), status: r.status, kind: r.id === 'hsr-alboraq' ? 'hsr' : 'planned' })),
+    ...(s.maritime?.expressway || []).map((e) => line(e.coords, { id: e.id, type: 'expressway', name: pickName(e.name), status: e.status, kind: 'expressway' })),
+  ]);
+
+  const airports = fc((s.maritime?.airports || []).map((a) => pt(a.coords, {
+    id: a.id,
+    type: 'airport',
+    code: a.id,
+    name: pickName(a.name),
+    region: a.region,
+  })));
+
+  const cables = fc((s.digital?.cables || []).map((c) => line(c.coords, {
+    id: c.id,
+    type: 'cable',
+    name: pickName(c.name),
+  })));
+
+  const cableNodes = fc([
+    ...(s.digital?.landings || []).map((c) => pt(c.coords, { id: c.id, type: 'landing', name: pickName(c.name), sub: c.cables.join(', '), region: c.region })),
+    ...(s.digital?.compute || []).map((c) => pt(c.coords, { id: c.id, type: 'compute', name: pickName(c.name), sub: c.note, region: c.region })),
+  ]);
+
+  const hubs2030 = fc((s.hubs2030 || []).map((h) => pt(h.coords, {
+    id: h.id,
+    type: 'hub2030',
+    name: pickName(h.name),
+    capacity: h.capacity,
+    status: h.status,
+    region: h.region,
+  })));
+
+  return {
+    dams, desalination, waterTransfers, quakes, eonet,
+    solar, wind, pipelines, mining, industry,
+    ports, rail, airports, cables, cableNodes, hubs2030,
+  };
+}

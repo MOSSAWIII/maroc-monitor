@@ -1,0 +1,115 @@
+{
+  "desalination": [
+    {
+      "id": "desal-casa",
+      "name": { "fr": "Dessalement de Casablanca", "en": "Casablanca Mega-Desalination", "ar": "محطة تحلية الدار البيضاء" },
+      "coords": [-7.942, 33.475],
+      "capacity_m3_yr": 300,
+      "status": "Under Construction (Phase 1: 200M m3/yr)",
+      "power": "100% Renewable (Wind/Solar PPA)",
+      "region": "MA-06",
+      "note": "Largest seawater desalination plant in Africa — drinking water + irrigation for Casablanca-Settat."
+    },
+    {
+      "id": "desal-chtouka",
+      "name": { "fr": "Dessalement Chtouka (Agadir)", "en": "Chtouka-Agadir Desalination", "ar": "محطة تحلية شتوكة (أكادير)" },
+      "coords": [-9.645, 30.167],
+      "capacity_m3_yr": 100,
+      "status": "Operational (Expanding to 146M m3/yr)",
+      "power": "Grid + Solar",
+      "region": "MA-09",
+      "note": "Flagship dual drinking-water & greenhouse-irrigation SWRO plant securing Souss-Massa exports."
+    },
+    {
+      "id": "desal-jorf",
+      "name": { "fr": "Dessalement Jorf Lasfar (OCP)", "en": "Jorf Lasfar Desalination (OCP)", "ar": "محطة تحلية الجرف الأصفر" },
+      "coords": [-8.634, 33.112],
+      "capacity_m3_yr": 110,
+      "status": "Operational (OCP Green Water)",
+      "power": "100% Renewable",
+      "region": "MA-06",
+      "note": "Supplies El Jadida, South Casablanca, and OCP industrial operations."
+    },
+    {
+      "id": "desal-safi",
+      "name": { "fr": "Dessalement de Safi (OCP)", "en": "Safi Desalination (OCP)", "ar": "محطة تحلية آسفي" },
+      "coords": [-9.252, 32.225],
+      "capacity_m3_yr": 60,
+      "status": "Operational (Expanding)",
+      "power": "100% Renewable",
+      "region": "MA-07",
+      "note": "Secures Safi industrial hub and potable water supply for Marrakech-Safi."
+    },
+    {
+      "id": "desal-dakhla",
+      "name": { "fr": "Dessalement Éolien de Dakhla", "en": "Dakhla Wind-Powered Desalination", "ar": "محطة تحلية الداخلة الريحية" },
+      "coords": [-15.920, 23.770],
+      "capacity_m3_yr": 37,
+      "status": "Under Construction",
+      "power": "Dedicated 60 MW Wind Farm",
+      "region": "MA-12",
+      "note": "Irrigates 5,200 ha of high-value agriculture and supplies Dakhla city."
+    },
+    {
+      "id": "desal-laayoune",
+      "name": { "fr": "Dessalement de Laâyoune", "en": "Laayoune Desalination", "ar": "محطة تحلية العيون" },
+      "coords": [-13.410, 27.095],
+      "capacity_m3_yr": 20,
+      "status": "Operational",
+      "power": "Grid + Wind",
+      "region": "MA-11",
+      "note": "Core potable water backbone for Laayoune-Sakia El Hamra."
+    },
+    {
+      "id": "desal-alhoceima",
+      "name": { "fr": "Dessalement d'Al Hoceima", "en": "Al Hoceima Desalination", "ar": "محطة تحلية الحسيمة" },
+      "coords": [-3.875, 35.225],
+      "capacity_m3_yr": 6.3,
+      "status": "Operational",
+      "power": "Grid",
+      "region": "MA-01",
+      "note": "Mediterranean potable supply for the Rif coast."
+    },
+    {
+      "id": "desal-nador",
+      "name": { "fr": "Dessalement de Nador (Oriental)", "en": "Nador-Oriental Desalination", "ar": "محطة تحلية الناظور" },
+      "coords": [-2.940, 35.210],
+      "capacity_m3_yr": 250,
+      "status": "Planned / Tendered",
+      "power": "Renewable PPA",
+      "region": "MA-02",
+      "note": "Major Oriental mega-station serving Nador West Med, Oujda, and Lower Moulouya."
+    }
+  ],
+  "waterTransfers": [
+    {
+      "id": "transfer-sebou-bouregreg",
+      "name": { "fr": "Autoroute de l'Eau (Sebou → Bouregreg)", "en": "Water Highway (Sebou → Bouregreg)", "ar": "الطريق السيار للماء (سبو ← أبي رقراق)" },
+      "status": "Operational (67 km · 15 m3/s)",
+      "coords": [[-6.585, 34.265], [-6.650, 34.120], [-6.757, 33.941]]
+    },
+    {
+      "id": "transfer-bouregreg-casa",
+      "name": { "fr": "Interconnexion Bouregreg → Casablanca Nord", "en": "Bouregreg → North Casablanca Link", "ar": "ربط أبي رقراق ← شمال الدار البيضاء" },
+      "status": "Operational",
+      "coords": [[-6.757, 33.941], [-7.120, 33.780], [-7.510, 33.600]]
+    },
+    {
+      "id": "transfer-loukkos-sebou",
+      "name": { "fr": "Projet Transfert Oued Laou / Loukkos → Sebou", "en": "Planned Loukkos → Sebou Transfer", "ar": "مشروع تحويل اللوكوس ← سبو" },
+      "status": "Planned (National Water Plan 2020-2027)",
+      "coords": [[-5.822, 34.935], [-5.580, 34.720], [-5.206, 34.599]]
+    }
+  ],
+  "basins": [
+    { "id": "sebou", "name": { "fr": "Bassin du Sebou", "en": "Sebou Basin", "ar": "حوض سبو" }, "coords": [-5.80, 34.35], "region": "MA-03" },
+    { "id": "loukkos", "name": { "fr": "Bassin du Loukkos", "en": "Loukkos Basin", "ar": "حوض اللوكوس" }, "coords": [-5.75, 35.15], "region": "MA-01" },
+    { "id": "bouregreg", "name": { "fr": "Bassin Bouregreg-Chaouia", "en": "Bouregreg-Chaouia Basin", "ar": "حوض أبي رقراق-الشاوية" }, "coords": [-6.65, 33.85], "region": "MA-04" },
+    { "id": "oum-er-rbia", "name": { "fr": "Bassin Oum Er-Rbia", "en": "Oum Er-Rbia Basin", "ar": "حوض أم الربيع" }, "coords": [-7.10, 32.55], "region": "MA-05" },
+    { "id": "moulouya", "name": { "fr": "Bassin de la Moulouya", "en": "Moulouya Basin", "ar": "حوض ملوية" }, "coords": [-3.05, 34.55], "region": "MA-02" },
+    { "id": "tensift", "name": { "fr": "Bassin du Tensift", "en": "Tensift Basin", "ar": "حوض تانسيفت" }, "coords": [-8.25, 31.65], "region": "MA-07" },
+    { "id": "souss-massa", "name": { "fr": "Bassin Souss-Massa", "en": "Souss-Massa Basin", "ar": "حوض سوس-ماسة" }, "coords": [-9.15, 30.40], "region": "MA-09" },
+    { "id": "draa-oued-noun", "name": { "fr": "Bassin Drâa-Oued Noun", "en": "Draa-Oued Noun Basin", "ar": "حوض درعة-واد نون" }, "coords": [-6.70, 30.80], "region": "MA-08" },
+    { "id": "guir-ziz-gheris", "name": { "fr": "Bassin Guir-Ziz-Rhéris", "en": "Guir-Ziz-Gheris Basin", "ar": "حوض كير-زيز-غريس" }, "coords": [-4.40, 31.85], "region": "MA-08" }
+  ]
+}

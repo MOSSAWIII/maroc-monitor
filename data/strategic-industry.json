@@ -1,0 +1,97 @@
+{
+  "mining": [
+    {
+      "id": "ocp-khouribga",
+      "name": { "fr": "Bassin Phosphatier de Khouribga (OCP)", "en": "OCP Khouribga Phosphate Basin", "ar": "حوض خريبكة للفوسفاط" },
+      "coords": [-6.906, 32.881],
+      "type": "Phosphate Mine (World's Largest Reserve)",
+      "region": "MA-05"
+    },
+    {
+      "id": "ocp-benguerir",
+      "name": { "fr": "Mine de Benguerir (OCP Gantour)", "en": "OCP Benguerir Phosphate Mine", "ar": "منجم بن جرير للفوسفاط" },
+      "coords": [-7.953, 32.236],
+      "type": "Phosphate Mine",
+      "region": "MA-07"
+    },
+    {
+      "id": "ocp-youssoufia",
+      "name": { "fr": "Mine de Youssoufia (OCP)", "en": "OCP Youssoufia Phosphate Mine", "ar": "منجم اليوسفية للفوسفاط" },
+      "coords": [-8.529, 32.246],
+      "type": "Phosphate Mine",
+      "region": "MA-07"
+    },
+    {
+      "id": "ocp-boucraa",
+      "name": { "fr": "Phosboucraa (OCP Laâyoune)", "en": "OCP Phosboucraa Mine", "ar": "منجم فوسفاط بوكراع" },
+      "coords": [-12.845, 26.320],
+      "type": "Phosphate Mine (100 km Conveyor to Laayoune Port)",
+      "region": "MA-11"
+    }
+  ],
+  "slurryPipeline": [
+    {
+      "id": "ocp-slurry",
+      "name": { "fr": "Slurry Pipeline OCP (Khouribga → Jorf Lasfar · 187 km)", "en": "OCP Slurry Pipeline (Khouribga → Jorf Lasfar · 187 km)", "ar": "أنبوب نقل الفوسفاط (خريبكة ← الجرف الأصفر)" },
+      "status": "Operational (38 Mt/yr · Gravity-fed)",
+      "coords": [[-6.906, 32.881], [-7.550, 32.970], [-8.180, 33.040], [-8.634, 33.112]]
+    },
+    {
+      "id": "ocp-boucraa-conveyor",
+      "name": { "fr": "Convoyeur Phosboucraa → Port de Laâyoune (100 km)", "en": "Phosboucraa → Laayoune Conveyor (100 km)", "ar": "الحزام الناقل بوكراع ← ميناء العيون" },
+      "status": "Operational (World's longest conveyor belt)",
+      "coords": [[-12.845, 26.320], [-13.150, 26.750], [-13.420, 27.080]]
+    }
+  ],
+  "hubs": [
+    {
+      "id": "hub-tangier-auto",
+      "name": { "fr": "Tangier Automotive City & Usine Renault Melloussa", "en": "Tangier Automotive City (Renault)", "ar": "مدينة طنجة للسيارات (رونو)" },
+      "coords": [-5.665, 35.702],
+      "sector": "Automotive",
+      "region": "MA-01"
+    },
+    {
+      "id": "hub-kenitra-afz",
+      "name": { "fr": "Atlantic Free Zone Kénitra (Stellantis & Batteries)", "en": "Kenitra Atlantic Free Zone (Stellantis)", "ar": "المنطقة الحرة القنيطرة (ستيلانتيس)" },
+      "coords": [-6.475, 34.335],
+      "sector": "Automotive & EV Batteries",
+      "region": "MA-04"
+    },
+    {
+      "id": "hub-midparc",
+      "name": { "fr": "Midparc Nouaceur (Écosystème Aéronautique)", "en": "Midparc Casablanca Aerospace Hub", "ar": "قطب صناعة الطيران النواصر" },
+      "coords": [-7.588, 33.368],
+      "sector": "Aerospace (Boeing / Airbus / Safran)",
+      "region": "MA-06"
+    },
+    {
+      "id": "hub-cfc",
+      "name": { "fr": "Casablanca Finance City (CFC)", "en": "Casablanca Finance City (CFC)", "ar": "القطب المالي للدار البيضاء" },
+      "coords": [-7.665, 33.558],
+      "sector": "Africa's #1 Financial Center",
+      "region": "MA-06"
+    },
+    {
+      "id": "hub-jorf-chem",
+      "name": { "fr": "Plateforme Chimique Jorf Lasfar (OCP)", "en": "Jorf Lasfar Fertilizer Hub (OCP)", "ar": "المنصة الكيميائية الجرف الأصفر" },
+      "coords": [-8.625, 33.120],
+      "sector": "Global Fertilizer & Green Ammonia",
+      "region": "MA-06"
+    },
+    {
+      "id": "hub-technopolis",
+      "name": { "fr": "Rabat Technopolis (Tech & Outsourcing)", "en": "Rabat Technopolis", "ar": "تكنوبوليس الرباط" },
+      "coords": [-6.725, 33.998],
+      "sector": "Tech, R&D & Digital",
+      "region": "MA-04"
+    },
+    {
+      "id": "hub-um6p",
+      "name": { "fr": "Ville Verte Mohammed VI / UM6P Benguerir", "en": "Mohammed VI Green City & UM6P", "ar": "المدينة الخضراء محمد السادس — بن جرير" },
+      "coords": [-7.937, 32.218],
+      "sector": "AI, Supercomputing & DeepTech R&D",
+      "region": "MA-07"
+    }
+  ]
+}

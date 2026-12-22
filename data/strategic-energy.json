@@ -1,0 +1,144 @@
+{
+  "solar": [
+    {
+      "id": "noor-ouarzazate",
+      "name": { "fr": "Complexe Solaire Noor Ouarzazate", "en": "Noor Ouarzazate Solar Complex", "ar": "مركب نور ورزازات الشمسي" },
+      "coords": [-6.863, 31.049],
+      "capacity_mw": 580,
+      "type": "CSP + PV (Molten Salt Storage)",
+      "status": "Operational",
+      "region": "MA-08"
+    },
+    {
+      "id": "noor-midelt",
+      "name": { "fr": "Noor Midelt (I & II)", "en": "Noor Midelt Solar Hybrid", "ar": "نور ميدلت للطاقة الشمسية" },
+      "coords": [-4.735, 32.715],
+      "capacity_mw": 800,
+      "type": "CSP + PV + Battery Hybrid",
+      "status": "In Development",
+      "region": "MA-08"
+    },
+    {
+      "id": "noor-laayoune",
+      "name": { "fr": "Noor Laâyoune", "en": "Noor Laayoune PV", "ar": "نور العيون" },
+      "coords": [-13.140, 27.110],
+      "capacity_mw": 85,
+      "type": "Photovoltaic",
+      "status": "Operational",
+      "region": "MA-11"
+    },
+    {
+      "id": "noor-boujdour",
+      "name": { "fr": "Noor Boujdour", "en": "Noor Boujdour PV", "ar": "نور بوجدور" },
+      "coords": [-14.430, 26.120],
+      "capacity_mw": 20,
+      "type": "Photovoltaic",
+      "status": "Operational",
+      "region": "MA-11"
+    },
+    {
+      "id": "noor-tafilalet",
+      "name": { "fr": "Noor Tafilalet (Erfoud/Zagora/Missour)", "en": "Noor Tafilalet PV", "ar": "نور تافيلالت" },
+      "coords": [-4.230, 31.430],
+      "capacity_mw": 120,
+      "type": "Photovoltaic",
+      "status": "Operational",
+      "region": "MA-08"
+    }
+  ],
+  "wind": [
+    {
+      "id": "wind-tarfaya",
+      "name": { "fr": "Parc Éolien de Tarfaya", "en": "Tarfaya Wind Farm", "ar": "المحطة الريحية طرفاية" },
+      "coords": [-12.920, 27.930],
+      "capacity_mw": 301,
+      "status": "Operational",
+      "region": "MA-11"
+    },
+    {
+      "id": "wind-boujdour",
+      "name": { "fr": "Parc Éolien de Boujdour", "en": "Boujdour Wind Farm", "ar": "المحطة الريحية بوجدور" },
+      "coords": [-14.480, 26.050],
+      "capacity_mw": 300,
+      "status": "Operational",
+      "region": "MA-11"
+    },
+    {
+      "id": "wind-aftissat",
+      "name": { "fr": "Parc Éolien d'Aftissat (I & II)", "en": "Aftissat Wind Farm (I & II)", "ar": "المحطة الريحية أفتيسات" },
+      "coords": [-14.680, 25.630],
+      "capacity_mw": 400,
+      "status": "Operational",
+      "region": "MA-11"
+    },
+    {
+      "id": "wind-midelt",
+      "name": { "fr": "Parc Éolien de Midelt", "en": "Midelt Wind Farm", "ar": "المحطة الريحية ميدلت" },
+      "coords": [-4.770, 32.620],
+      "capacity_mw": 210,
+      "status": "Operational",
+      "region": "MA-08"
+    },
+    {
+      "id": "wind-taza",
+      "name": { "fr": "Parc Éolien de Taza", "en": "Taza Wind Farm", "ar": "المحطة الريحية تازة" },
+      "coords": [-3.980, 34.230],
+      "capacity_mw": 150,
+      "status": "Operational",
+      "region": "MA-03"
+    },
+    {
+      "id": "wind-koudia",
+      "name": { "fr": "Koudia Al Baida (Tanger)", "en": "Koudia Al Baida Wind (Repowered)", "ar": "كدية البيضاء الريحية" },
+      "coords": [-5.460, 35.720],
+      "capacity_mw": 100,
+      "status": "Operational",
+      "region": "MA-01"
+    },
+    {
+      "id": "wind-akhfenir",
+      "name": { "fr": "Parc Éolien d'Akhfenir", "en": "Akhfenir Wind Farm", "ar": "المحطة الريحية أخفنير" },
+      "coords": [-12.050, 28.080],
+      "capacity_mw": 200,
+      "status": "Operational",
+      "region": "MA-11"
+    }
+  ],
+  "hydrogenZones": [
+    {
+      "id": "h2-guelmim",
+      "name": { "fr": "Offre Maroc H2 Vert — Guelmim-Oued Noun", "en": "Morocco Offer Green H2 — Guelmim", "ar": "منطقة الهيدروجين الأخضر — كلميم" },
+      "coords": [-10.35, 28.85],
+      "region": "MA-10",
+      "note": "Allocated sovereign land corridor for export green hydrogen & green ammonia."
+    },
+    {
+      "id": "h2-laayoune",
+      "name": { "fr": "Offre Maroc H2 Vert — Laâyoune-Tarfaya", "en": "Morocco Offer Green H2 — Laayoune", "ar": "منطقة الهيدروجين الأخضر — العيون-طرفاية" },
+      "coords": [-13.05, 27.45],
+      "region": "MA-11",
+      "note": "High-yield combined Atlantic wind + solar corridor for green ammonia."
+    },
+    {
+      "id": "h2-dakhla",
+      "name": { "fr": "Offre Maroc H2 Vert — Dakhla Atlantic", "en": "Morocco Offer Green H2 — Dakhla", "ar": "منطقة الهيدروجين الأخضر — الداخلة" },
+      "coords": [-15.65, 23.85],
+      "region": "MA-12",
+      "note": "Co-located with Dakhla Atlantic Port for European & Atlantic export."
+    }
+  ],
+  "pipelines": [
+    {
+      "id": "gme-pipeline",
+      "name": { "fr": "Gazoduc Maghreb-Europe (Flux Inversé Espagne → Maroc)", "en": "Maghreb-Europe Gas Pipeline (Reverse Flow)", "ar": "أنبوب الغاز المغاربي الأوروبي (تدفق عكسي)" },
+      "status": "Operational (Reverse LNG flow from Spain)",
+      "coords": [[-5.60, 36.02], [-5.80, 35.78], [-5.68, 35.10], [-5.15, 34.45], [-3.80, 34.30], [-2.55, 34.65]]
+    },
+    {
+      "id": "spain-morocco-grid",
+      "name": { "fr": "Interconnexion Électrique 400 kV Maroc–Espagne", "en": "Morocco–Spain 400 kV Submarine Power Interconnector", "ar": "الربط الكهربائي البحري 400 ك.ف المغرب-إسبانيا" },
+      "status": "Operational (2 × 700 MW · 3rd link planned)",
+      "coords": [[-5.55, 35.85], [-5.61, 36.01]]
+    }
+  ]
+}

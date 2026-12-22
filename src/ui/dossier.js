@@ -1,0 +1,274 @@
+import { state, setSelected } from '../state/store.js';
+import { t, pickName, fmtNum } from '../i18n/index.js';
+import { flyToCoords } from '../map/engine.js';
+import { exportIntelCard } from './card-export.js';
+
+export function initDossier() {
+  document.getElementById('btn-dossier-back')?.addEventListener('click', () => setSelected(null));
+  document.getElementById('btn-export-card')?.addEventListener('click', () => exportIntelCard());
+  renderDossier();
+}
+
+function renderSparklineSvg(containerEl, values, dates, unit = '°C', color = '#2DD4BF') {
+  if (!containerEl || !values?.length || typeof d3 === 'undefined') return;
+  const w = 290;
+  const h = 72;
+  const pad = { t: 10, r: 8, b: 18, l: 28 };
+
+  const svg = d3.select(containerEl)
+    .append('svg')
+    .attr('class', 'spark-svg')
+    .attr('viewBox', `0 0 ${w} ${h}`);
+
+  const x = d3.scaleLinear().domain([0, values.length - 1]).range([pad.l, w - pad.r]);
+  const minV = d3.min(values);
+  const maxV = d3.max(values);
+  const y = d3.scaleLinear().domain([minV - 1, maxV + 1]).range([h - pad.b, pad.t]);
+
+  const area = d3.area()
+    .x((_, i) => x(i))
+    .y0(h - pad.b)
+    .y1((d) => y(d))
+    .curve(d3.curveMonotoneX);
+
+  const line = d3.line()
+    .x((_, i) => x(i))
+    .y((d) => y(d))
+    .curve(d3.curveMonotoneX);
+
+  svg.append('path').datum(values).attr('fill', color).attr('fill-opacity', 0.14).attr('d', area);
+  svg.append('path').datum(values).attr('fill', 'none').attr('stroke', color).attr('stroke-width', 2).attr('d', line);
+
+  svg.selectAll('circle')
+    .data(values)
+    .enter()
+    .append('circle')
+    .attr('cx', (_, i) => x(i))
+    .attr('cy', (d) => y(d))
+    .attr('r', 2.6)
+    .attr('fill', color);
+
+  // Min/Max labels
+  svg.append('text').attr('x', 2).attr('y', pad.t + 4).attr('fill', 'var(--ink-3)').attr('font-size', 9).attr('font-family', 'var(--mono)').text(`${Math.round(maxV)}${unit}`);
+  svg.append('text').attr('x', 2).attr('y', h - pad.b).attr('fill', 'var(--ink-3)').attr('font-size', 9).attr('font-family', 'var(--mono)').text(`${Math.round(minV)}${unit}`);
+
+  if (dates?.length) {
+    svg.append('text').attr('x', pad.l).attr('y', h - 3).attr('fill', 'var(--ink-3)').attr('font-size', 9).attr('font-family', 'var(--mono)').text(dates[0].slice(5));
+    svg.append('text').attr('x', w - pad.r).attr('y', h - 3).attr('text-anchor', 'end').attr('fill', 'var(--ink-3)').attr('font-size', 9).attr('font-family', 'var(--mono)').text(dates[dates.length - 1].slice(5));
+  }
+}
+
+function renderNationalView(body) {
+  const dams = state.live.dams || [];
+  const validFills = dams.map((d) => d.fill).filter((v) => v !== null);
+  const avgFill = validFills.length ? (validFills.reduce((a, b) => a + b, 0) / validFills.length) : null;
+
+  const dustVals = Object.values(state.live.dust || {}).map((d) => d.dust).filter((v) => v !== undefined);
+  const peakDust = dustVals.length ? Math.max(...dustVals) : null;
+
+  const waveVals = Object.values(state.live.marine || {}).map((m) => m.wave_height).filter((v) => v !== undefined);
+  const maxWave = waveVals.length ? Math.max(...waveVals) : null;
+
+  const quakeStatus = state.health.quakes.status;
+  const quakeText = quakeStatus === 'degraded' ? 'DEGRADED' : String(state.live.quakes?.length ?? '—');
+
+  body.innerHTML = `
+    <div>
+      <div class="sec-hdr"><span class="sec-title">${t('sec.kpis')}</span></div>
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-lbl">${t('kpi.pop')}</div>
+          <div class="kpi-val tabular">36.83M</div>
+          <div class="kpi-sub">12 Regions · 75 Prov.</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-lbl">${t('kpi.dams')}</div>
+          <div class="kpi-val tabular">${avgFill !== null ? `${avgFill.toFixed(1)}%` : '—'}</div>
+          <div class="kpi-sub">${dams.length} dams (${state.health.dams.status.toUpperCase()})</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-lbl">${t('kpi.quake')}</div>
+          <div class="kpi-val tabular">${quakeText}</div>
+          <div class="kpi-sub">USGS M≥2.5</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-lbl">${t('kpi.dust')}</div>
+          <div class="kpi-val tabular">${peakDust !== null ? `${Math.round(peakDust)} µg` : '—'}</div>
+          <div class="kpi-sub">CAMS Saharan Dust</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-lbl">${t('kpi.swell')}</div>
+          <div class="kpi-val tabular">${maxWave !== null ? `${maxWave.toFixed(1)} m` : '—'}</div>
+          <div class="kpi-sub">7 Strategic Ports</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-lbl">${t('kpi.hazards')}</div>
+          <div class="kpi-val tabular">${state.health.eonet.status === 'degraded' ? 'DEGRADED' : state.live.eonet.length}</div>
+          <div class="kpi-sub">NASA EONET v3</div>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div class="sec-hdr"><span class="sec-title">${t('sec.alerts')}</span><span class="layer-cnt tabular">${state.alerts.length}</span></div>
+      <div class="alert-list" id="alert-list-box">
+        ${state.alerts.length ? state.alerts.map((a, i) => `
+          <button class="alert-card ${a.severity}" type="button" data-alert="${i}">
+            <div class="alert-top">
+              <span class="alert-badge">${a.badge}</span>
+              <span class="alert-src">${a.source}</span>
+            </div>
+            <div class="alert-msg">${a.title}</div>
+            <div class="alert-meta">${a.meta}</div>
+          </button>
+        `).join('') : `<div class="kpi-card" style="font-size:11.5px;color:var(--ink-2)">${t('empty.alerts')}</div>`}
+      </div>
+    </div>
+
+    <div>
+      <div class="sec-hdr"><span class="sec-title">${t('sec.regions')}</span></div>
+      <div class="asset-list" id="regions-quick-list">
+        ${(state.staticData.regionsMeta || []).map((r) => {
+          const w = state.live.weather?.[r.code];
+          const d = state.live.dust?.[r.code];
+          const reading = w ? `${Math.round(w.temperature_2m)}°C · ${d ? Math.round(d.dust) : '—'}µg` : fmtNum(r.population);
+          return `
+            <button class="asset-row" type="button" data-reg="${r.code}">
+              <span>${pickName(r.name)}</span>
+              <span class="asset-row-meta tabular">${reading}</span>
+            </button>
+          `;
+        }).join('')}
+      </div>
+    </div>
+  `;
+
+  body.querySelectorAll('[data-alert]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const a = state.alerts[Number(btn.dataset.alert)];
+      if (a?.coords) flyToCoords(a.coords, 8.2, 24);
+      if (a?.entity) setSelected({ ...a.entity, name: a.title, props: a.entity.data });
+    });
+  });
+
+  body.querySelectorAll('[data-reg]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const reg = state.staticData.regionsMeta.find((r) => r.code === btn.dataset.reg);
+      if (!reg) return;
+      setSelected({ type: 'region', id: reg.code, name: pickName(reg.name), regionCode: reg.code, coords: reg.coords, props: reg });
+      flyToCoords(reg.coords, 7.2, 20);
+    });
+  });
+}
+
+function renderEntityView(body, sel) {
+  const regCode = sel.regionCode || (sel.id?.startsWith('MA-') ? sel.id.slice(0, 5) : null);
+  const regMeta = (state.staticData.regionsMeta || []).find((r) => r.code === regCode);
+  const w = regCode ? state.live.weather?.[regCode] : null;
+  const d = regCode ? state.live.dust?.[regCode] : null;
+  const daily = regCode ? state.live.weatherDaily?.[regCode] : null;
+
+  // Gather strategic assets in this region
+  const regionDams = regCode ? (state.live.dams || []).filter((x) => x.region === regCode) : [];
+  const regionPorts = regCode ? (state.staticData.maritime?.ports || []).filter((x) => x.region === regCode) : [];
+  const regionDesal = regCode ? (state.staticData.water?.desalination || []).filter((x) => x.region === regCode) : [];
+  const regionEnergy = regCode ? [...(state.staticData.energy?.solar || []), ...(state.staticData.energy?.wind || [])].filter((x) => x.region === regCode) : [];
+  const regionIndustry = regCode ? (state.staticData.industry?.hubs || []).filter((x) => x.region === regCode) : [];
+
+  let heroCards = '';
+  if (sel.type === 'dam' && sel.props) {
+    heroCards = `
+      <div class="kpi-card"><div class="kpi-lbl">Fill Rate</div><div class="kpi-val tabular">${sel.props.fill >= 0 ? `${Math.round(sel.props.fill)}%` : '—'}</div><div class="kpi-sub">Basin: ${sel.props.basin || '—'}</div></div>
+      <div class="kpi-card"><div class="kpi-lbl">Water Reserve</div><div class="kpi-val tabular">${sel.props.volume ?? '—'} Mm³</div><div class="kpi-sub">Snapshot: ${sel.props.date || '—'}</div></div>
+    `;
+  } else if (sel.type === 'port' && sel.props) {
+    const m = state.live.marine?.[sel.id];
+    heroCards = `
+      <div class="kpi-card"><div class="kpi-lbl">Live Wave Height</div><div class="kpi-val tabular">${m ? `${m.wave_height.toFixed(1)} m` : '—'}</div><div class="kpi-sub">Open-Meteo Marine</div></div>
+      <div class="kpi-card"><div class="kpi-lbl">Sea Surface Temp</div><div class="kpi-val tabular">${m?.sea_surface_temperature != null ? `${m.sea_surface_temperature.toFixed(1)}°C` : '—'}</div><div class="kpi-sub">${sel.props.role || ''}</div></div>
+    `;
+  } else if (sel.type === 'quake' && sel.props) {
+    heroCards = `
+      <div class="kpi-card"><div class="kpi-lbl">Magnitude</div><div class="kpi-val tabular">M${Number(sel.props.mag).toFixed(1)}</div><div class="kpi-sub">USGS Seismic CDN</div></div>
+      <div class="kpi-card"><div class="kpi-lbl">Depth</div><div class="kpi-val tabular">${Math.round(sel.props.depth || 10)} km</div><div class="kpi-sub">${sel.props.time ? new Date(sel.props.time).toISOString().slice(0, 16) : ''}</div></div>
+    `;
+  } else {
+    heroCards = `
+      <div class="kpi-card"><div class="kpi-lbl">${t('kpi.pop')}</div><div class="kpi-val tabular">${regMeta ? fmtNum(regMeta.population) : '—'}</div><div class="kpi-sub">${regMeta ? `${regMeta.gdp_share_pct}% National GDP` : ''}</div></div>
+      <div class="kpi-card"><div class="kpi-lbl">Live Weather</div><div class="kpi-val tabular">${w ? `${w.temperature_2m.toFixed(1)}°C` : '—'}</div><div class="kpi-sub">${w ? `Wind ${Math.round(w.wind_speed_10m)} km/h` : 'Open-Meteo'}</div></div>
+      <div class="kpi-card"><div class="kpi-lbl">Saharan Dust</div><div class="kpi-val tabular">${d ? `${Math.round(d.dust)} µg` : '—'}</div><div class="kpi-sub">${d ? `PM2.5: ${Math.round(d.pm2_5 ?? 0)} · AQI ${d.european_aqi ?? '—'}` : 'CAMS'}</div></div>
+      <div class="kpi-card"><div class="kpi-lbl">Density</div><div class="kpi-val tabular">${regMeta ? `${regMeta.density}/km²` : '—'}</div><div class="kpi-sub">${regMeta ? `${fmtNum(regMeta.area_km2)} km²` : ''}</div></div>
+    `;
+  }
+
+  const assets = [
+    ...regionDams.map((x) => ({ label: pickName(x.name), meta: `${Math.round(x.fill ?? 0)}% · Dam`, coords: x.coords })),
+    ...regionDesal.map((x) => ({ label: pickName(x.name), meta: `${x.capacity_m3_yr}M m³ · Desal`, coords: x.coords })),
+    ...regionPorts.map((x) => ({ label: pickName(x.name), meta: 'Port', coords: x.coords })),
+    ...regionEnergy.map((x) => ({ label: pickName(x.name), meta: `${x.capacity_mw} MW`, coords: x.coords })),
+    ...regionIndustry.map((x) => ({ label: pickName(x.name), meta: x.sector, coords: x.coords })),
+  ];
+
+  body.innerHTML = `
+    <div class="kpi-grid">${heroCards}</div>
+
+    ${regMeta?.pillars?.length ? `
+      <div>
+        <div class="sec-hdr"><span class="sec-title">${t('sec.pillars')}</span></div>
+        <div class="briefing-metrics">${regMeta.pillars.map((p) => `<span class="bm-pill">${p}</span>`).join('')}</div>
+      </div>
+    ` : ''}
+
+    ${daily?.temperature_2m_max?.length ? `
+      <div>
+        <div class="sec-hdr"><span class="sec-title">${t('sec.spark')}</span></div>
+        <div class="spark-box" id="dossier-spark"></div>
+      </div>
+    ` : ''}
+
+    ${assets.length ? `
+      <div>
+        <div class="sec-hdr"><span class="sec-title">${t('sec.assets')}</span><span class="layer-cnt tabular">${assets.length}</span></div>
+        <div class="asset-list">
+          ${assets.slice(0, 10).map((a, i) => `
+            <button class="asset-row" type="button" data-asset-i="${i}">
+              <span>${a.label}</span>
+              <span class="asset-row-meta tabular">${a.meta}</span>
+            </button>
+          `).join('')}
+        </div>
+      </div>
+    ` : ''}
+  `;
+
+  if (daily?.temperature_2m_max?.length) {
+    renderSparklineSvg(document.getElementById('dossier-spark'), daily.temperature_2m_max, daily.time, '°C', '#2DD4BF');
+  }
+
+  body.querySelectorAll('[data-asset-i]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const a = assets[Number(btn.dataset.assetI)];
+      if (a?.coords) flyToCoords(a.coords, 8.8, 25);
+    });
+  });
+}
+
+export function renderDossier() {
+  const kicker = document.getElementById('dossier-kicker');
+  const title = document.getElementById('dossier-title');
+  const backBtn = document.getElementById('btn-dossier-back');
+  const body = document.getElementById('dossier-body');
+  if (!body) return;
+
+  if (!state.selected) {
+    if (kicker) kicker.textContent = t('dossier.national');
+    if (title) title.textContent = t('dossier.kingdom');
+    backBtn?.classList.add('hidden');
+    renderNationalView(body);
+  } else {
+    if (kicker) kicker.textContent = `${state.selected.type.toUpperCase()} DOSSIER`;
+    if (title) title.textContent = state.selected.name || state.selected.id;
+    backBtn?.classList.remove('hidden');
+    renderEntityView(body, state.selected);
+  }
+}

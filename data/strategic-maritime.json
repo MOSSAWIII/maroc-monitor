@@ -1,0 +1,54 @@
+{
+  "chokepoint": {
+    "id": "strait-gibraltar",
+    "name": { "fr": "Détroit de Gibraltar", "en": "Strait of Gibraltar Chokepoint", "ar": "مضيق جبل طارق" },
+    "coords": [-5.55, 35.93],
+    "note": "~100,000+ vessels/year — critical Atlantic-Mediterranean maritime corridor."
+  },
+  "ports": [
+    { "id": "port-tangermed", "name": { "fr": "Tanger Med (1 & 2)", "en": "Tanger Med (1 & 2)", "ar": "ميناء طنجة المتوسط" }, "coords": [-5.502, 35.882], "marine": true, "role": "#1 Container Port in Africa & Med (10M+ TEU)", "region": "MA-01" },
+    { "id": "port-nador", "name": { "fr": "Nador West Med", "en": "Nador West Med", "ar": "ميناء الناظور غرب المتوسط" }, "coords": [-3.085, 35.242], "marine": true, "role": "Deepwater Energy & Transshipment Hub", "region": "MA-02" },
+    { "id": "port-casa", "name": { "fr": "Port de Casablanca", "en": "Port of Casablanca", "ar": "ميناء الدار البيضاء" }, "coords": [-7.610, 33.605], "marine": true, "role": "Primary Commercial & Import Gateway", "region": "MA-06" },
+    { "id": "port-mohammedia", "name": { "fr": "Port de Mohammedia", "en": "Port of Mohammedia", "ar": "ميناء المحمدية" }, "coords": [-7.390, 33.712], "marine": false, "role": "Hydrocarbons & Energy Terminal", "region": "MA-06" },
+    { "id": "port-jorf", "name": { "fr": "Port de Jorf Lasfar", "en": "Port of Jorf Lasfar", "ar": "ميناء الجرف الأصفر" }, "coords": [-8.638, 33.118], "marine": true, "role": "Leading Mineral & Fertilizer Export Port", "region": "MA-06" },
+    { "id": "port-safi", "name": { "fr": "Nouveau Port de Safi", "en": "New Port of Safi", "ar": "الميناء الجديد لآسفي" }, "coords": [-9.265, 32.215], "marine": false, "role": "Energy & Industrial Bulk Port", "region": "MA-07" },
+    { "id": "port-agadir", "name": { "fr": "Port d'Agadir", "en": "Port of Agadir", "ar": "ميناء أكادير" }, "coords": [-9.635, 30.422], "marine": true, "role": "Agri-Export & Fisheries Hub", "region": "MA-09" },
+    { "id": "port-tantan", "name": { "fr": "Port de Tan-Tan", "en": "Port of Tan-Tan", "ar": "ميناء طانطان" }, "coords": [-11.335, 28.495], "marine": false, "role": "Atlantic Fisheries & Coastal Logistics", "region": "MA-10" },
+    { "id": "port-laayoune", "name": { "fr": "Port de Laâyoune", "en": "Port of Laayoune", "ar": "ميناء العيون" }, "coords": [-13.435, 27.088], "marine": true, "role": "Phosphate Export & Southern Logistics", "region": "MA-11" },
+    { "id": "port-dakhla", "name": { "fr": "Port Dakhla Atlantique", "en": "Dakhla Atlantic Port", "ar": "ميناء الداخلة الأطلسي" }, "coords": [-16.015, 23.950], "marine": true, "role": "Strategic Deepwater Gateway to West Africa & Sahel", "region": "MA-12" }
+  ],
+  "rail": [
+    {
+      "id": "hsr-alboraq",
+      "name": { "fr": "LGV Al Boraq (Tanger – Kénitra – Casablanca)", "en": "Al Boraq High-Speed Rail (320 km/h)", "ar": "القطار فائق السرعة البراق" },
+      "status": "Operational (Africa's First HSR)",
+      "coords": [[-5.805, 35.772], [-6.140, 35.190], [-6.589, 34.261], [-6.842, 34.016], [-7.589, 33.590]]
+    },
+    {
+      "id": "hsr-marrakech-agadir",
+      "name": { "fr": "Extension LGV Kénitra – Marrakech – Agadir (2030)", "en": "HSR Extension Kenitra – Marrakech – Agadir (2030)", "ar": "تمديد القطار فائق السرعة نحو مراكش وأكادير" },
+      "status": "Under Construction / Planned",
+      "coords": [[-7.589, 33.590], [-7.615, 33.005], [-7.953, 32.236], [-8.017, 31.631], [-8.750, 31.050], [-9.598, 30.428]]
+    }
+  ],
+  "expressway": [
+    {
+      "id": "expressway-tiznit-dakhla",
+      "name": { "fr": "Voie Express Tiznit – Dakhla (1 055 km)", "en": "Tiznit – Dakhla Atlantic Expressway (1,055 km)", "ar": "الطريق السريع تزنيت-الداخلة (1055 كلم)" },
+      "status": "Operational",
+      "coords": [[-9.731, 29.697], [-10.057, 28.987], [-11.103, 28.438], [-12.920, 27.930], [-13.203, 27.154], [-14.485, 26.126], [-15.958, 23.685]]
+    }
+  ],
+  "airports": [
+    { "id": "CMN", "name": { "fr": "Aéroport Mohammed V (Casablanca)", "en": "Mohammed V Intl (CMN)", "ar": "مطار محمد الخامس الدولي" }, "coords": [-7.589, 33.367], "region": "MA-06" },
+    { "id": "RAK", "name": { "fr": "Aéroport Marrakech-Ménara", "en": "Marrakech Menara (RAK)", "ar": "مطار مراكش المنارة" }, "coords": [-8.036, 31.607], "region": "MA-07" },
+    { "id": "TNG", "name": { "fr": "Aéroport Tanger Ibn Battouta", "en": "Tangier Ibn Battouta (TNG)", "ar": "مطار طنجة ابن بطوطة" }, "coords": [-5.917, 35.727], "region": "MA-01" },
+    { "id": "AGA", "name": { "fr": "Aéroport Agadir-Al Massira", "en": "Agadir Al Massira (AGA)", "ar": "مطار أكادير المسيرة" }, "coords": [-9.413, 30.325], "region": "MA-09" },
+    { "id": "FEZ", "name": { "fr": "Aéroport Fès-Saïss", "en": "Fez-Saiss (FEZ)", "ar": "مطار فاس سايس" }, "coords": [-4.978, 33.927], "region": "MA-03" },
+    { "id": "RBA", "name": { "fr": "Aéroport Rabat-Salé", "en": "Rabat-Sale (RBA)", "ar": "مطار الرباط سلا" }, "coords": [-6.752, 34.051], "region": "MA-04" },
+    { "id": "OUD", "name": { "fr": "Aéroport Oujda-Angads", "en": "Oujda Angads (OUD)", "ar": "مطار وجدة أنجاد" }, "coords": [-1.924, 34.787], "region": "MA-02" },
+    { "id": "NDR", "name": { "fr": "Aéroport Nador-El Aroui", "en": "Nador El Aroui (NDR)", "ar": "مطار الناظور العروي" }, "coords": [-3.028, 34.989], "region": "MA-02" },
+    { "id": "EUN", "name": { "fr": "Aéroport Laâyoune Hassan I", "en": "Laayoune Hassan I (EUN)", "ar": "مطار العيون الحسن الأول" }, "coords": [-13.219, 27.152], "region": "MA-11" },
+    { "id": "VIL", "name": { "fr": "Aéroport de Dakhla", "en": "Dakhla Airport (VIL)", "ar": "مطار الداخلة" }, "coords": [-15.932, 23.718], "region": "MA-12" }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "hubs2030": [
+    {
+      "id": "wc-hassan-ii",
+      "name": { "fr": "Grand Stade Hassan II (Benslimane · 115 000 places)", "en": "Grand Stade Hassan II (115,000 seats)", "ar": "الملعب الكبير الحسن الثاني (بنسليمان)" },
+      "coords": [-7.125, 33.635],
+      "capacity": 115000,
+      "status": "Under Construction (World's Largest Football Stadium)",
+      "region": "MA-06"
+    },
+    {
+      "id": "wc-rabat",
+      "name": { "fr": "Complexe Prince Moulay Abdellah (Rabat · 69 500)", "en": "Prince Moulay Abdellah Stadium (Rabat)", "ar": "مركب الأمير مولاي عبد الله (الرباط)" },
+      "coords": [-6.889, 33.959],
+      "capacity": 69500,
+      "status": "Rebuilt / Operational",
+      "region": "MA-04"
+    },
+    {
+      "id": "wc-tangier",
+      "name": { "fr": "Grand Stade de Tanger (Ibn Battouta · 75 600)", "en": "Grand Stade de Tanger (75,600)", "ar": "الملعب الكبير لطنجة (ابن بطوطة)" },
+      "coords": [-5.858, 35.741],
+      "capacity": 75600,
+      "status": "Expanded & Roofed",
+      "region": "MA-01"
+    },
+    {
+      "id": "wc-marrakech",
+      "name": { "fr": "Grand Stade de Marrakech (45 860)", "en": "Grand Stade de Marrakech", "ar": "الملعب الكبير لمراكش" },
+      "coords": [-7.981, 31.706],
+      "capacity": 45860,
+      "status": "Upgrading for 2030",
+      "region": "MA-07"
+    },
+    {
+      "id": "wc-agadir",
+      "name": { "fr": "Grand Stade d'Agadir (Adrar · 46 000)", "en": "Grand Stade d'Agadir (Adrar)", "ar": "الملعب الكبير لأكادير (أدرار)" },
+      "coords": [-9.540, 30.427],
+      "capacity": 46000,
+      "status": "Upgrading for 2030",
+      "region": "MA-09"
+    },
+    {
+      "id": "wc-fez",
+      "name": { "fr": "Complexe Sportif de Fès (55 800)", "en": "Fez Sports Complex", "ar": "المركب الرياضي لفاس" },
+      "coords": [-4.969, 34.003],
+      "capacity": 55800,
+      "status": "Upgrading for 2030",
+      "region": "MA-03"
+    }
+  ]
+}

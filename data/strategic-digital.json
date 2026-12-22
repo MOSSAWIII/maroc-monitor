@@ -1,0 +1,70 @@
+{
+  "landings": [
+    {
+      "id": "cls-nador",
+      "name": { "fr": "Station d'Atterrissement Nador (Medusa)", "en": "Nador Cable Landing Station (Medusa)", "ar": "محطة الكابل البحري الناظور (ميدوزا)" },
+      "coords": [-2.933, 35.188],
+      "cables": ["Medusa (8,700 km Med Backbone — Orange & inwi)"],
+      "region": "MA-02"
+    },
+    {
+      "id": "cls-asilah",
+      "name": { "fr": "Station d'Atterrissement Asilah", "en": "Asilah Cable Landing Station", "ar": "محطة الكابل البحري أصيلة" },
+      "coords": [-6.034, 35.465],
+      "cables": ["Atlas Offshore", "Loukkos", "West Africa Cable System"],
+      "region": "MA-01"
+    },
+    {
+      "id": "cls-tetouan",
+      "name": { "fr": "Station Tétouan / Martil", "en": "Tetouan / Martil CLS", "ar": "محطة الكابل البحري تطوان" },
+      "coords": [-5.275, 35.616],
+      "cables": ["Estepona–Tetouan Direct Fiber"],
+      "region": "MA-01"
+    },
+    {
+      "id": "cls-casa",
+      "name": { "fr": "Station d'Atterrissement Casablanca", "en": "Casablanca Cable Landing Station", "ar": "محطة الكابل البحري الدار البيضاء" },
+      "coords": [-7.640, 33.605],
+      "cables": ["ACE (Africa Coast to Europe)", "Maroc Telecom Atlantic"],
+      "region": "MA-06"
+    },
+    {
+      "id": "cls-dakhla",
+      "name": { "fr": "Passerelle Atlantique Dakhla", "en": "Dakhla Atlantic Subsea Gateway", "ar": "بوابة الداخلة البحرية للألياف البصرية" },
+      "coords": [-15.960, 23.700],
+      "cables": ["West Africa Corridor / 2Africa Atlantic Branch"],
+      "region": "MA-12"
+    }
+  ],
+  "cables": [
+    {
+      "id": "cable-medusa",
+      "name": { "fr": "Câble Sous-Marin Medusa (Nador ↔ Marseille / Lisbonne)", "en": "Medusa Subsea Cable (Nador ↔ Europe)", "ar": "الكابل البحري ميدوزا" },
+      "coords": [[-2.933, 35.188], [-1.80, 36.40], [1.50, 38.20], [5.35, 43.25]]
+    },
+    {
+      "id": "cable-atlas-offshore",
+      "name": { "fr": "Atlas Offshore (Asilah ↔ Marseille)", "en": "Atlas Offshore (Asilah ↔ Marseille)", "ar": "الكابل البحري أطلس أوفشور" },
+      "coords": [[-6.034, 35.465], [-5.80, 35.95], [-3.20, 36.25], [0.80, 37.90], [5.35, 43.25]]
+    },
+    {
+      "id": "cable-atlantic-west",
+      "name": { "fr": "Corridor Atlantique (Asilah ↔ Casablanca ↔ Dakhla ↔ Afrique de l'Ouest)", "en": "Atlantic Fiber Corridor (Asilah ↔ Casablanca ↔ Dakhla)", "ar": "الممر الأطلسي للألياف البصرية" },
+      "coords": [[-6.034, 35.465], [-7.95, 34.40], [-7.640, 33.605], [-10.80, 31.20], [-14.20, 27.60], [-15.960, 23.700], [-17.40, 19.50]]
+    },
+    {
+      "id": "cable-lisbon",
+      "name": { "fr": "Liaison Asilah ↔ Lisbonne (Europe)", "en": "Asilah ↔ Lisbon Link", "ar": "رابط أصيلة ← لشبونة" },
+      "coords": [[-6.034, 35.465], [-8.20, 36.70], [-9.25, 38.68]]
+    }
+  ],
+  "compute": [
+    {
+      "id": "toubkal-hpc",
+      "name": { "fr": "Supercalculateur Toubkal (UM6P · 3,16 PFLOPS)", "en": "Toubkal Supercomputer (UM6P · #1 Africa)", "ar": "الحاسوب الفائق توبقال (بن جرير)" },
+      "coords": [-7.937, 32.222],
+      "region": "MA-07",
+      "note": "Africa's most powerful academic/sovereign AI supercomputer."
+    }
+  ]
+}

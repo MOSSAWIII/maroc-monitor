@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#09131D">
+  <title>MarocMonitor — Strategic & All-Hazards Atlas of Morocco</title>
+  <meta name="description" content="Real-time territorial, climate, water, energy, maritime, and digital intelligence atlas of Morocco: 12 regions, 75 provinces (RGPH 2024), live dams, Saharan dust, marine swell, earthquakes, and strategic infrastructure.">
+
+  <!-- Open Graph / Social -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://mossawiii.github.io/maroc-monitor/">
+  <meta property="og:title" content="MarocMonitor — Strategic Intelligence Atlas of Morocco">
+  <meta property="og:description" content="Live Moroccan dams, Saharan dust, Strait of Gibraltar marine swell, seismic pulse, and every strategic infrastructure pillar across 12 regions and 75 provinces.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="MarocMonitor — Strategic Intelligence Atlas of Morocco">
+  <meta name="twitter:description" content="Real-time territorial, water, energy, maritime, and digital monitor for Morocco (FR / EN / AR).">
+
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2309131D'/%3E%3Ccircle cx='16' cy='16' r='10' fill='none' stroke='%232DD4BF' stroke-width='2'/%3E%3Ccircle cx='16' cy='16' r='4' fill='%23F59E0B'/%3E%3C/svg%3E">
+
+  <!-- Zero-FOUC Theme Init -->
+  <script>
+    (function () {
+      try {
+        var params = new URLSearchParams(window.location.search);
+        var t = params.get('theme') || localStorage.getItem('mm_theme') || 'dark';
+        document.documentElement.setAttribute('data-theme', t === 'light' ? 'light' : 'dark');
+        var l = params.get('lang') || localStorage.getItem('mm_lang') || 'en';
+        if (['en', 'fr', 'ar'].indexOf(l) !== -1) {
+          document.documentElement.setAttribute('lang', l);
+          document.documentElement.setAttribute('dir', l === 'ar' ? 'rtl' : 'ltr');
+        }
+      } catch (e) {}
+    })();
+  </script>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap" rel="stylesheet">
+
+  <!-- MapLibre GL JS & D3 v7 -->
+  <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css">
+  <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js" defer></script>
+
+  <!-- App Styles -->
+  <link rel="stylesheet" href="styles/tokens.css">
+  <link rel="stylesheet" href="styles/layout.css">
+  <link rel="stylesheet" href="styles/components.css">
+</head>
+<body>
+  <a class="skip-link" href="#dossier" data-i18n="a11y.skip">Skip to intelligence dossier</a>
+
+  <!-- LAYER 0: Full-Screen MapLibre Canvas -->
+  <main id="map-stage" aria-label="Interactive strategic map of Morocco">
+    <div id="map"></div>
+  </main>
+
+  <!-- TOP COMMAND BAR -->
+  <header id="topbar" role="banner">
+    <div class="tb-brand">
+      <span class="brand-dot" aria-hidden="true"></span>
+      <span class="brand-title">MarocMonitor</span>
+      <span class="brand-tag" data-i18n="brand.tag">LIVE ATLAS</span>
+    </div>
+
+    <div class="tb-search" role="search">
+      <svg class="search-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+      </svg>
+      <input id="search-input" type="search" autocomplete="off" spellcheck="false" data-i18n-placeholder="search.placeholder" placeholder="Search 75 provinces, dams, ports, energy..." aria-label="Search Morocco assets">
+      <kbd class="search-kbd">/</kbd>
+      <div id="search-results" role="listbox" aria-label="Search results"></div>
+    </div>
+
+    <nav id="lens-bar" class="lens-seg" aria-label="Operational lenses">
+      <button class="lens-btn active" data-lens="water" data-i18n="lens.water">Water &amp; Hazards</button>
+      <button class="lens-btn" data-lens="energy" data-i18n="lens.energy">Energy &amp; Industry</button>
+      <button class="lens-btn" data-lens="maritime" data-i18n="lens.maritime">Maritime &amp; Digital</button>
+      <button class="lens-btn" data-lens="territorial" data-i18n="lens.territorial">Territory &amp; 2030</button>
+    </nav>
+
+    <div class="tb-utils">
+      <div id="fx-pill" class="fx-pill tabular" title="Live MAD Exchange Rates">
+        <span class="fx-item">EUR/MAD <strong id="fx-eur">—</strong></span>
+        <span class="fx-sep">·</span>
+        <span class="fx-item">USD/MAD <strong id="fx-usd">—</strong></span>
+      </div>
+
+      <button id="health-btn" class="chip-btn" type="button" title="Live Feed Telemetry & Source Health">
+        <span id="health-dot" class="status-dot loading" aria-hidden="true"></span>
+        <span id="health-label" class="tabular">SYNC</span>
+      </button>
+
+      <div class="lang-seg" role="group" aria-label="Language">
+        <button class="lang-btn" data-lang="fr" type="button">FR</button>
+        <button class="lang-btn active" data-lang="en" type="button">EN</button>
+        <button class="lang-btn" data-lang="ar" type="button">AR</button>
+      </div>
+
+      <button id="theme-btn" class="chip-btn icon-only" type="button" aria-label="Toggle theme" title="Toggle Dark / Light theme">
+        <svg id="theme-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="15" height="15">
+          <circle cx="12" cy="12" r="5"></circle>
+          <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"></path>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- LEFT VERTICAL LAYER RAIL -->
+  <aside id="tool-rail" aria-label="Map tools and layer controls">
+    <button id="btn-layers" class="rail-btn active" type="button" title="Toggle Layers Panel" aria-pressed="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg>
+      <span id="active-layers-badge" class="badge-cnt">0</span>
+    </button>
+
+    <button id="btn-admin-toggle" class="rail-btn" type="button" title="Switch 12 Regions / 75 Provinces">
+      <span id="admin-toggle-txt" class="rail-btn-txt">75P</span>
+    </button>
+
+    <button id="btn-briefing" class="rail-btn accent-rail" type="button" title="Launch 60s Live Briefing Tour">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+    </button>
+
+    <div class="rail-sep"></div>
+
+    <button id="btn-reset-cam" class="rail-btn" type="button" title="Reset Morocco Full View">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path><path d="M3 3v5h5"></path></svg>
+    </button>
+
+    <button id="btn-share" class="rail-btn" type="button" title="Copy Shareable View URL">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line></svg>
+    </button>
+
+    <div class="rail-spacer"></div>
+
+    <button id="btn-dossier-toggle" class="rail-btn" type="button" title="Toggle Intelligence Dossier" aria-pressed="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"></rect><line x1="15" y1="3" x2="15" y2="21"></line></svg>
+    </button>
+  </aside>
+
+  <!-- FLOATING LAYERS POPOVER -->
+  <section id="layers-popover" class="floating-panel" aria-label="Layer Controls">
+    <div class="fp-header">
+      <h2 data-i18n="layers.title">Strategic &amp; Live Layers</h2>
+      <button id="layers-close" class="icon-close" type="button" aria-label="Close layers">✕</button>
+    </div>
+    <div class="fp-section">
+      <label class="fp-label" for="choropleth-select" data-i18n="layers.choropleth">Territorial Shading</label>
+      <select id="choropleth-select" class="fp-select">
+        <option value="none" data-i18n="choro.none">Clean Territory</option>
+        <option value="temp" data-i18n="choro.temp">Live Temperature (°C)</option>
+        <option value="dust" data-i18n="choro.dust">Saharan Dust (µg/m³)</option>
+        <option value="population" data-i18n="choro.pop">RGPH 2024 Population</option>
+        <option value="density" data-i18n="choro.density">Population Density</option>
+      </select>
+    </div>
+    <div id="layers-list" class="layers-list"></div>
+  </section>
+
+  <!-- FLOATING EDITORIAL HEADER -->
+  <div id="editorial-header">
+    <div class="claim-kicker" id="lens-kicker" data-i18n="kicker.water">LENS 01 · WATER, CLIMATE &amp; HAZARDS</div>
+    <h1 class="claim-title" id="lens-title" data-i18n="title.water">Morocco's Living Hydraulic &amp; Hazard Pulse</h1>
+  </div>
+
+  <!-- RIGHT INTELLIGENCE DOSSIER -->
+  <aside id="dossier" aria-label="Intelligence Dossier">
+    <div class="dossier-head">
+      <div class="dossier-head-info">
+        <span class="dossier-kicker" id="dossier-kicker" data-i18n="dossier.national">NATIONAL OVERVIEW</span>
+        <h2 class="dossier-title" id="dossier-title" data-i18n="dossier.kingdom">Kingdom of Morocco</h2>
+      </div>
+      <div class="dossier-head-actions">
+        <button id="btn-export-card" class="chip-btn compact" type="button" title="Export 1200×630 PNG Intel Card">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="13" height="13"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+          <span data-i18n="action.card">PNG</span>
+        </button>
+        <button id="btn-dossier-back" class="icon-close hidden" type="button" title="Back to National View">←</button>
+      </div>
+    </div>
+    <div id="dossier-body" class="dossier-body"></div>
+  </aside>
+
+  <!-- 60-SECOND LIVE BRIEFING OVERLAY -->
+  <section id="briefing-bar" class="briefing-bar hidden" aria-label="60-Second Live Briefing">
+    <div class="briefing-top">
+      <span class="briefing-step tabular" id="briefing-step">01 / 06</span>
+      <span class="briefing-tag" id="briefing-tag">STRAIT OF GIBRALTAR</span>
+      <div class="briefing-controls">
+        <button id="briefing-prev" class="chip-btn compact" type="button">‹</button>
+        <button id="briefing-play" class="chip-btn compact" type="button">❚❚</button>
+        <button id="briefing-next" class="chip-btn compact" type="button">›</button>
+        <button id="briefing-exit" class="icon-close" type="button" aria-label="Exit briefing">✕</button>
+      </div>
+    </div>
+    <h3 id="briefing-title" class="briefing-title"></h3>
+    <p id="briefing-desc" class="briefing-desc"></p>
+    <div id="briefing-metrics" class="briefing-metrics"></div>
+    <div class="briefing-progress"><div id="briefing-progress-fill"></div></div>
+  </section>
+
+  <!-- SOURCE HEALTH TELEMETRY MODAL -->
+  <div id="health-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="health-modal-title">
+    <div class="modal-card">
+      <div class="fp-header">
+        <h2 id="health-modal-title" data-i18n="health.title">Live Telemetry &amp; Source Provenance</h2>
+        <button id="health-close" class="icon-close" type="button" aria-label="Close">✕</button>
+      </div>
+      <p class="modal-sub" data-i18n="health.sub">Every live feed reports explicit status (LIVE / CACHED / DEGRADED). Failed upstream calls never masquerade as zero events.</p>
+      <div id="health-list" class="health-list"></div>
+      <div class="modal-footer">
+        <button id="health-refresh" class="chip-btn active" type="button" data-i18n="health.refresh">Refresh All Feeds</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>
