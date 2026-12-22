@@ -84,7 +84,30 @@ export function computeAlerts(state) {
     }
   }
 
-  // 5. NASA EONET Active Natural Hazards
+  // 5. GloFAS 7-Day Basin Inflow Deficit Alert (low discharge + low basin dams)
+  for (const b of state.staticData.water?.basins || []) {
+    const fd = state.live.flood?.[b.id];
+    const series = (fd?.river_discharge || []).filter((v) => typeof v === 'number');
+    if (series.length >= 2) {
+      const avg7d = series.reduce((a, x) => a + x, 0) / series.length;
+      const basinDams = (state.live.dams || []).filter((d) => d.basin === b.id && typeof d.fill === 'number');
+      const avgBasinFill = basinDams.length ? basinDams.reduce((a, d) => a + d.fill, 0) / basinDams.length : null;
+      if (avg7d < 5 && avgBasinFill !== null && avgBasinFill < 35) {
+        alerts.push({
+          severity: 'warn',
+          badge: '7D INFLOW DEFICIT',
+          title: `${pickName(b.name)} · ${avg7d.toFixed(1)} m³/s`,
+          meta: `7d GloFAS avg · Basin dams ${Math.round(avgBasinFill)}%`,
+          source: `Open-Meteo GloFAS [${state.health.flood.status.toUpperCase()}]`,
+          coords: b.coords,
+          entity: { type: 'region', id: b.region, coords: b.coords, data: (state.staticData.regionsMeta || []).find((r) => r.code === b.region) },
+          rank: 72,
+        });
+      }
+    }
+  }
+
+  // 6. NASA EONET Active Natural Hazards
   for (const ev of state.live.eonet || []) {
     alerts.push({
       severity: 'warn',

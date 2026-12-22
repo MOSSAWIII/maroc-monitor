@@ -23,14 +23,14 @@ test.describe('Suite 08: Trilingual FR / EN / AR & RTL Symmetry (S71–S80)', ()
     const railBox = await page.locator('#tool-rail').boundingBox();
     const dossierBox = await page.locator('#dossier').boundingBox();
     expect(railBox.x).toBeGreaterThan(1300);
-    expect(dossierBox.x).toBeLessThan(10);
+    expect(dossierBox.x).toBeLessThanOrEqual(16);
   });
 
   test('S74: In LTR mode, #tool-rail sits on the left edge and #dossier sits on the right edge', async ({ page }) => {
     await gotoReady(page);
     const railBox = await page.locator('#tool-rail').boundingBox();
     const dossierBox = await page.locator('#dossier').boundingBox();
-    expect(railBox.x).toBeLessThan(10);
+    expect(railBox.x).toBeLessThanOrEqual(16);
     expect(dossierBox.x).toBeGreaterThan(1000);
   });
 

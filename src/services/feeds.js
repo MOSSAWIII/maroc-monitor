@@ -56,11 +56,33 @@ async function runFeed(key, url, transform) {
   }
 }
 
+let provincesPromise = null;
+
+export async function ensureProvincesGeo() {
+  if (state.staticData.provincesGeo) return state.staticData.provincesGeo;
+  if (!provincesPromise) {
+    provincesPromise = fetch('./data/morocco-provinces.geojson')
+      .then((r) => r.json())
+      .then((provincesGeo) => {
+        provincesGeo.features.forEach((f, idx) => { f.id = idx + 1; });
+        state.staticData.provincesGeo = provincesGeo;
+        emit('static');
+        return provincesGeo;
+      })
+      .catch((err) => {
+        provincesPromise = null;
+        console.warn('[ensureProvincesGeo failed]', err);
+        return null;
+      });
+  }
+  return provincesPromise;
+}
+
 export async function loadStaticDatasets() {
-  const [regionsGeo, provincesGeo, meta, water, energy, industry, maritime, digital, hubs2030] =
+  const [regionsGeo, provincesIndex, meta, water, energy, industry, maritime, digital, hubs2030] =
     await Promise.all([
       fetch('./data/morocco-regions.geojson').then((r) => r.json()),
-      fetch('./data/morocco-provinces.geojson').then((r) => r.json()),
+      fetch('./data/provinces-index.json').then((r) => r.json()),
       fetch('./data/regions-meta.json').then((r) => r.json()),
       fetch('./data/strategic-water.json').then((r) => r.json()),
       fetch('./data/strategic-energy.json').then((r) => r.json()),
@@ -72,11 +94,11 @@ export async function loadStaticDatasets() {
 
   // Attach numeric IDs for MapLibre feature-state hover/selection
   regionsGeo.features.forEach((f, idx) => { f.id = idx + 1; });
-  provincesGeo.features.forEach((f, idx) => { f.id = idx + 1; });
 
   state.staticData = {
     regionsGeo,
-    provincesGeo,
+    provincesGeo: null,
+    provincesIndex,
     regionsMeta: meta.regions,
     damCoords: meta.damCoords,
     water,

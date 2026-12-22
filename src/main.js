@@ -1,6 +1,6 @@
 import { state, subscribe, setLens, setSelected, setChoropleth } from './state/store.js';
 import { initI18n } from './i18n/index.js';
-import { loadStaticDatasets, refreshAllLiveFeeds } from './services/feeds.js';
+import { loadStaticDatasets, ensureProvincesGeo, refreshAllLiveFeeds } from './services/feeds.js';
 import { initMap, syncMapData, syncLayerVisibility, syncThemeBasemap, syncTerrain3D, syncInfluenceRings, getMap, MOROCCO_DEFAULT_VIEW } from './map/engine.js';
 import { initTopbar, syncTopbar } from './ui/topbar.js';
 import { initRail, renderLayersList } from './ui/rail.js';
@@ -86,6 +86,7 @@ async function bootstrap() {
 
   // Load static Morocco territory & 8 strategic pillars first (instant offline-proof render)
   await loadStaticDatasets();
+  if (state.adminLevel === 'provinces') ensureProvincesGeo();
 
   // Initialize MapLibre GL JS
   const map = initMap(initialView);
@@ -93,6 +94,8 @@ async function bootstrap() {
 
   // Subscribe UI & Map to reactive state updates
   subscribe((topic) => {
+    if (topic === 'admin' && state.adminLevel === 'provinces') ensureProvincesGeo();
+    if (topic === 'selection' && state.selected?.type === 'province') ensureProvincesGeo();
     syncTopbar();
     renderLayersList();
     renderDossier();

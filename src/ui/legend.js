@@ -1,23 +1,25 @@
 import { state } from '../state/store.js';
+import { t } from '../i18n/index.js';
+import { escapeHtml } from '../utils/sanitize.js';
 
 const SCALES = {
   temp: {
-    title: 'Live Temp (°C)',
+    key: 'choro.temp',
     gradient: 'linear-gradient(90deg, #1D4ED8, #0D9488, #D97706, #EA580C, #DC2626)',
     ticks: ['10°', '20°', '30°', '42°+'],
   },
   dust: {
-    title: 'Saharan Dust (µg/m³)',
+    key: 'choro.dust',
     gradient: 'linear-gradient(90deg, rgba(15,118,110,0.45), rgba(217,119,6,0.7), rgba(234,88,12,0.85), rgba(220,38,38,0.95))',
     ticks: ['0', '25', '80', '180+'],
   },
   population: {
-    title: 'RGPH 2024 Pop.',
+    key: 'choro.pop',
     gradient: 'linear-gradient(90deg, #0F2942, #0F5269, #0D9488, #2DD4BF)',
     ticks: ['0.2M', '1.5M', '4.0M', '7.7M'],
   },
   density: {
-    title: 'Density (/km²)',
+    key: 'choro.density',
     gradient: 'linear-gradient(90deg, #0F2942, #1D4ED8, #0D9488, #F59E0B)',
     ticks: ['2', '50', '150', '400+'],
   },
@@ -38,9 +40,9 @@ export function renderLegend() {
   let html = '';
   if (scale) {
     html += `
-      <div class="legend-title">${scale.title}</div>
+      <div class="legend-title">${escapeHtml(t(scale.key))}</div>
       <div class="legend-bar" style="background:${scale.gradient}"></div>
-      <div class="legend-ticks">${scale.ticks.map((tk) => `<span>${tk}</span>`).join('')}</div>
+      <div class="legend-ticks">${scale.ticks.map((tk) => `<span>${escapeHtml(tk)}</span>`).join('')}</div>
     `;
   }
   if (showDams) {

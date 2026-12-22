@@ -28,7 +28,7 @@ test.describe('Suite 22: MarocMonitor v4.0 Deep Intelligence (S211–S220)', () 
     await gotoReady(page);
     await page.click('.d-tab[data-dtab="strategy"]');
     await expect(page.locator('#history-summary')).toBeVisible();
-    await expect(page.locator('#history-summary')).toContainText('Latest snapshot');
+    await expect(page.locator('#history-summary')).toContainText('Avg Dam Fill');
   });
 
   test('S215: 12R tab supports toggling to full 75 Provinces (75P) interactive directory', async ({ page }) => {

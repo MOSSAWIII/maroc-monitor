@@ -4,6 +4,7 @@ import { pickName, t } from '../i18n/index.js';
 import { resetCamera } from '../map/engine.js';
 import { showToast } from './topbar.js';
 import { toggleBriefing } from './briefing.js';
+import { escapeHtml } from '../utils/sanitize.js';
 
 function getLayerCount(id) {
   const s = state.staticData;
@@ -109,15 +110,15 @@ export function renderLayersList() {
   let html = '';
   for (const g of groups) {
     const list = LAYER_DEFS.filter((l) => l.group === g.id);
-    html += `<div class="layer-group-hdr">${g.title}</div>`;
+    html += `<div class="layer-group-hdr">${escapeHtml(g.title)}</div>`;
     for (const layer of list) {
       const on = state.activeLayers.has(layer.id);
       const cnt = getLayerCount(layer.id);
       html += `
-        <button class="layer-row ${on ? 'on' : ''}" type="button" data-layer="${layer.id}">
+        <button class="layer-row ${on ? 'on' : ''}" type="button" data-layer="${escapeHtml(layer.id)}">
           <span class="layer-row-left">
-            <span class="layer-swatch ${layer.geom === 'line' ? 'line' : ''}" style="background:${layer.color}"></span>
-            <span class="layer-name">${pickName(layer.label)}</span>
+            <span class="layer-swatch ${layer.geom === 'line' ? 'line' : ''}" style="background:${escapeHtml(layer.color)}"></span>
+            <span class="layer-name">${escapeHtml(pickName(layer.label))}</span>
           </span>
           <span class="layer-cnt tabular">${cnt}</span>
         </button>
@@ -138,9 +139,9 @@ export function renderLayersList() {
       const on = state.activeLayers.has(layer.id);
       const cnt = getLayerCount(layer.id);
       return `
-        <button class="q-chip ${on ? 'on' : ''}" type="button" data-qlayer="${layer.id}">
-          <span class="q-chip-dot" style="background:${layer.color}"></span>
-          <span>${pickName(layer.label)}</span>
+        <button class="q-chip ${on ? 'on' : ''}" type="button" data-qlayer="${escapeHtml(layer.id)}">
+          <span class="q-chip-dot" style="background:${escapeHtml(layer.color)}"></span>
+          <span>${escapeHtml(pickName(layer.label))}</span>
           <span class="layer-cnt tabular">${cnt}</span>
         </button>
       `;

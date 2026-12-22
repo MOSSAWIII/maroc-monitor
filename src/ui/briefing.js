@@ -2,6 +2,7 @@ import { BRIEFING_STOPS } from '../config/briefing-stops.js';
 import { state, setLens } from '../state/store.js';
 import { pickName } from '../i18n/index.js';
 import { flyToCoords, resetCamera } from '../map/engine.js';
+import { escapeHtml } from '../utils/sanitize.js';
 
 let idx = 0;
 let playing = false;
@@ -19,7 +20,7 @@ function renderStop() {
   document.getElementById('briefing-title').textContent = pickName(stop.title);
   document.getElementById('briefing-desc').textContent = pickName(stop.desc);
 
-  const pills = stop.metrics(state).map((m) => `<span class="bm-pill">${m}</span>`).join('');
+  const pills = stop.metrics(state).map((m) => `<span class="bm-pill">${escapeHtml(m)}</span>`).join('');
   document.getElementById('briefing-metrics').innerHTML = pills;
   document.getElementById('briefing-progress-fill').style.width = `${((idx + 1) / BRIEFING_STOPS.length) * 100}%`;
   document.getElementById('briefing-play').textContent = playing ? '❚❚' : '▶';

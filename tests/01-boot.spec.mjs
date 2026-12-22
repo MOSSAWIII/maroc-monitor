@@ -28,7 +28,7 @@ test.describe('Suite 01: Boot, DOM Integrity & Zero-Error Telemetry (S01–S10)'
     });
     await gotoReady(page);
     for (const file of [
-      'morocco-regions.geojson', 'morocco-provinces.geojson', 'regions-meta.json',
+      'morocco-regions.geojson', 'provinces-index.json', 'regions-meta.json',
       'strategic-water.json', 'strategic-energy.json', 'strategic-industry.json',
       'strategic-maritime.json', 'strategic-digital.json', 'strategic-2030.json',
     ]) {

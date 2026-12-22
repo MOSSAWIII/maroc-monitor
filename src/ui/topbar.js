@@ -17,39 +17,36 @@ function buildSearchIndex() {
   const s = state.staticData;
 
   (s.regionsMeta || []).forEach((r) => {
-    items.push({ label: pickName(r.name), tag: 'Region', coords: r.coords, entity: { type: 'region', id: r.code, name: pickName(r.name), regionCode: r.code, coords: r.coords, props: r } });
+    items.push({ label: pickName(r.name), tag: t('tag.region'), coords: r.coords, entity: { type: 'region', id: r.code, name: pickName(r.name), regionCode: r.code, coords: r.coords, props: r } });
   });
 
-  (s.provincesGeo?.features || []).forEach((f) => {
-    const p = f.properties;
-    const ring = f.geometry.type === 'Polygon' ? f.geometry.coordinates[0] : f.geometry.coordinates[0]?.[0];
-    const pt = ring?.[0] || [-6.85, 33.9];
+  (s.provincesIndex || []).forEach((p) => {
     const lbl = state.lang === 'ar' ? (p.name_ar || p.name_fr) : p.name_fr;
-    items.push({ label: lbl, tag: 'Province', coords: pt, entity: { type: 'province', id: p.code, name: lbl, regionCode: p.code.slice(0, 5), coords: pt, props: p } });
+    items.push({ label: lbl, tag: t('tag.province'), coords: p.coords, entity: { type: 'province', id: p.code, name: lbl, regionCode: p.regionCode, coords: p.coords, props: p } });
   });
 
   (state.live.dams || []).forEach((d) => {
-    items.push({ label: pickName(d.name), tag: 'Dam', coords: d.coords, entity: { type: 'dam', id: d.id, name: pickName(d.name), regionCode: d.region, coords: d.coords, props: { ...d, type: 'dam' } } });
+    items.push({ label: pickName(d.name), tag: t('tag.dam'), coords: d.coords, entity: { type: 'dam', id: d.id, name: pickName(d.name), regionCode: d.region, coords: d.coords, props: { ...d, type: 'dam' } } });
   });
 
   (s.maritime?.ports || []).forEach((p) => {
-    items.push({ label: pickName(p.name), tag: 'Port', coords: p.coords, entity: { type: 'port', id: p.id, name: pickName(p.name), regionCode: p.region, coords: p.coords, props: { ...p, type: 'port' } } });
+    items.push({ label: pickName(p.name), tag: t('tag.port'), coords: p.coords, entity: { type: 'port', id: p.id, name: pickName(p.name), regionCode: p.region, coords: p.coords, props: { ...p, type: 'port' } } });
   });
 
   (s.water?.desalination || []).forEach((p) => {
-    items.push({ label: pickName(p.name), tag: 'Desal', coords: p.coords, entity: { type: 'desalination', id: p.id, name: pickName(p.name), regionCode: p.region, coords: p.coords, props: { ...p, type: 'desalination' } } });
+    items.push({ label: pickName(p.name), tag: t('tag.desal'), coords: p.coords, entity: { type: 'desalination', id: p.id, name: pickName(p.name), regionCode: p.region, coords: p.coords, props: { ...p, type: 'desalination' } } });
   });
 
   [...(s.energy?.solar || []), ...(s.energy?.wind || [])].forEach((p) => {
-    items.push({ label: pickName(p.name), tag: 'Energy', coords: p.coords, entity: { type: 'solar', id: p.id, name: pickName(p.name), regionCode: p.region, coords: p.coords, props: { ...p, type: 'solar', mw: p.capacity_mw } } });
+    items.push({ label: pickName(p.name), tag: t('tag.energy'), coords: p.coords, entity: { type: 'solar', id: p.id, name: pickName(p.name), regionCode: p.region, coords: p.coords, props: { ...p, type: 'solar', mw: p.capacity_mw } } });
   });
 
   (s.industry?.hubs || []).forEach((h) => {
-    items.push({ label: pickName(h.name), tag: 'Hub', coords: h.coords, entity: { type: 'industry', id: h.id, name: pickName(h.name), regionCode: h.region, coords: h.coords, props: { ...h, type: 'industry' } } });
+    items.push({ label: pickName(h.name), tag: t('tag.hub'), coords: h.coords, entity: { type: 'industry', id: h.id, name: pickName(h.name), regionCode: h.region, coords: h.coords, props: { ...h, type: 'industry' } } });
   });
 
   (s.maritime?.airports || []).forEach((a) => {
-    items.push({ label: `${a.id} — ${pickName(a.name)}`, tag: 'Airport', coords: a.coords, entity: { type: 'airport', id: a.id, name: pickName(a.name), regionCode: a.region, coords: a.coords, props: { ...a, type: 'airport' } } });
+    items.push({ label: `${a.id} — ${pickName(a.name)}`, tag: t('tag.airport'), coords: a.coords, entity: { type: 'airport', id: a.id, name: pickName(a.name), regionCode: a.region, coords: a.coords, props: { ...a, type: 'airport' } } });
   });
 
   return items;
@@ -108,7 +105,7 @@ export function initTopbar() {
       btn.addEventListener('click', () => {
         const picked = matches[Number(btn.dataset.idx)];
         setSelected(picked.entity);
-        flyToCoords(picked.coords, picked.tag === 'Region' ? 6.8 : 8.5, 22);
+        flyToCoords(picked.coords, picked.entity.type === 'region' ? 6.8 : 8.5, 22);
         resultsEl.classList.remove('open');
         input.value = '';
       });
