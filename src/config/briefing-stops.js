@@ -21,9 +21,9 @@ export const BRIEFING_STOPS = [
       const m = state.live.marine?.['port-tangermed'];
       const w = state.live.weather?.['MA-01'];
       return [
-        m ? `Tanger Med Swell: ${m.wave_height.toFixed(1)} m` : 'Tanger Med: 10M+ TEU',
-        m ? `Sea Temp: ${m.sea_surface_temperature?.toFixed(1) ?? '—'}°C` : '400 kV Grid Link',
-        w ? `Tangier: ${Math.round(w.temperature_2m)}°C` : 'Al Boraq 320 km/h',
+        typeof m?.wave_height === 'number' ? `Tanger Med Swell: ${m.wave_height.toFixed(1)} m` : 'Tanger Med: 10M+ TEU',
+        typeof m?.sea_surface_temperature === 'number' ? `Sea Temp: ${m.sea_surface_temperature.toFixed(1)}°C` : '400 kV Grid Link',
+        typeof w?.temperature_2m === 'number' ? `Tangier: ${Math.round(w.temperature_2m)}°C` : 'Al Boraq 320 km/h',
       ];
     },
   },
@@ -76,7 +76,7 @@ export const BRIEFING_STOPS = [
       return [
         'Slurry Pipeline: 187 km · 38 Mt/yr',
         'Jorf Desal: 110M m³/yr',
-        m ? `Jorf Swell: ${m.wave_height.toFixed(1)} m` : 'UM6P Toubkal HPC',
+        typeof m?.wave_height === 'number' ? `Jorf Swell: ${m.wave_height.toFixed(1)} m` : 'UM6P Toubkal HPC',
       ];
     },
   },
@@ -155,8 +155,8 @@ export const BRIEFING_STOPS = [
       const m = state.live.marine?.['port-dakhla'];
       const w = state.live.weather?.['MA-12'];
       return [
-        m ? `Dakhla Swell: ${m.wave_height.toFixed(1)} m` : 'Deepwater Atlantic Hub',
-        w ? `Wind: ${Math.round(w.wind_speed_10m)} km/h` : '60 MW Wind Desal',
+        typeof m?.wave_height === 'number' ? `Dakhla Swell: ${m.wave_height.toFixed(1)} m` : 'Deepwater Atlantic Hub',
+        typeof w?.wind_speed_10m === 'number' ? `Wind: ${Math.round(w.wind_speed_10m)} km/h` : '60 MW Wind Desal',
         'Expressway: 1,055 km',
       ];
     },

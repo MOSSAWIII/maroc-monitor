@@ -1,5 +1,6 @@
 import { state, setSelected } from '../state/store.js';
 import { buildEnrichedAdminGeo, buildAllLayerGeoJSON } from './geojson-builders.js';
+import { escapeHtml } from '../utils/sanitize.js';
 
 const BASEMAPS = {
   dark: 'https://basemaps.cartocdn.com/gl/dark-matter-gl-style/style.json',
@@ -379,7 +380,7 @@ function bindInteractions() {
       if (p.type === 'solar' || p.type === 'wind') sub = `${p.mw} MW · ${p.status}`;
       if (p.type === 'desalination') sub = `${p.capacity}M m³/yr · ${p.status}`;
       popup.setLngLat(f.geometry.coordinates)
-        .setHTML(`<strong>${p.name}</strong>${sub ? `<div style="font-size:11px;opacity:.8;margin-top:2px">${sub}</div>` : ''}`)
+        .setHTML(`<strong>${escapeHtml(p.name)}</strong>${sub ? `<div style="font-size:11px;opacity:.8;margin-top:2px">${escapeHtml(sub)}</div>` : ''}`)
         .addTo(map);
     });
     map.on('mouseleave', layerId, () => {

@@ -2,6 +2,7 @@ import { state, setSelected } from '../state/store.js';
 import { t, pickName, fmtNum } from '../i18n/index.js';
 import { flyToCoords } from '../map/engine.js';
 import { exportIntelCard } from './card-export.js';
+import { escapeHtml, safeHttpsUrl } from '../utils/sanitize.js';
 
 export function initDossier() {
   document.getElementById('btn-dossier-back')?.addEventListener('click', () => setSelected(null));
@@ -123,11 +124,11 @@ function renderNationalView(body) {
         ${state.alerts.length ? state.alerts.map((a, i) => `
           <button class="alert-card ${a.severity}" type="button" data-alert="${i}">
             <div class="alert-top">
-              <span class="alert-badge">${a.badge}</span>
-              <span class="alert-src">${a.source}</span>
+              <span class="alert-badge">${escapeHtml(a.badge)}</span>
+              <span class="alert-src">${escapeHtml(a.source)}</span>
             </div>
-            <div class="alert-msg">${a.title}</div>
-            <div class="alert-meta">${a.meta}</div>
+            <div class="alert-msg">${escapeHtml(a.title)}</div>
+            <div class="alert-meta">${escapeHtml(a.meta)}</div>
           </button>
         `).join('') : `<div class="kpi-card" style="font-size:11.5px;color:var(--ink-2)">${t('empty.alerts')}</div>`}
       </div>
@@ -139,7 +140,7 @@ function renderNationalView(body) {
         <div class="asset-list" id="yoy-dams-list">
           ${damsWithYoy.map((d, i) => `
             <button class="asset-row" type="button" data-yoy-dam="${i}">
-              <span>${pickName(d.name)}</span>
+              <span>${escapeHtml(pickName(d.name))}</span>
               <span class="tabular">${Math.round(d.fill)}% <span class="${d.delta >= 0 ? 'delta-up' : 'delta-dn'}">${d.delta >= 0 ? '+' : ''}${d.delta} pts</span></span>
             </button>
           `).join('')}
@@ -147,14 +148,14 @@ function renderNationalView(body) {
       </div>
     ` : ''}
 
-    ${news.length ? `
+    ${news.filter((n) => safeHttpsUrl(n.link)).length ? `
       <div>
-        <div class="sec-hdr"><span class="sec-title">MOROCCO LIVE WIRE (RSS)</span><span class="layer-cnt tabular">${news.length}</span></div>
+        <div class="sec-hdr"><span class="sec-title">MOROCCO LIVE WIRE (RSS)</span><span class="layer-cnt tabular">${news.filter((n) => safeHttpsUrl(n.link)).length}</span></div>
         <div class="asset-list" id="news-wire-list">
-          ${news.slice(0, 6).map((n) => `
-            <a class="asset-row" href="${n.link}" target="_blank" rel="noopener noreferrer" style="text-decoration:none;color:inherit;flex-direction:column;align-items:flex-start;gap:3px">
-              <span style="font-weight:500;line-height:1.3">${n.title}</span>
-              <span class="layer-cnt">${n.source}${n.pubDate ? ` · ${n.pubDate.slice(0, 16)}` : ''}</span>
+          ${news.filter((n) => safeHttpsUrl(n.link)).slice(0, 6).map((n) => `
+            <a class="asset-row" href="${escapeHtml(safeHttpsUrl(n.link))}" target="_blank" rel="noopener noreferrer" style="text-decoration:none;color:inherit;flex-direction:column;align-items:flex-start;gap:3px">
+              <span style="font-weight:500;line-height:1.3">${escapeHtml(n.title)}</span>
+              <span class="layer-cnt">${escapeHtml(n.source)}${n.pubDate ? ` · ${escapeHtml(n.pubDate.slice(0, 16))}` : ''}</span>
             </a>
           `).join('')}
         </div>
@@ -231,8 +232,8 @@ function renderEntityView(body, sel) {
   } else if (sel.type === 'port' && sel.props) {
     const m = state.live.marine?.[sel.id];
     heroCards = `
-      <div class="kpi-card"><div class="kpi-lbl">Live Wave Height</div><div class="kpi-val tabular">${m ? `${m.wave_height.toFixed(1)} m` : '—'}</div><div class="kpi-sub">Open-Meteo Marine</div></div>
-      <div class="kpi-card"><div class="kpi-lbl">Sea Surface Temp</div><div class="kpi-val tabular">${m?.sea_surface_temperature != null ? `${m.sea_surface_temperature.toFixed(1)}°C` : '—'}</div><div class="kpi-sub">${sel.props.role || ''}</div></div>
+      <div class="kpi-card"><div class="kpi-lbl">Live Wave Height</div><div class="kpi-val tabular">${typeof m?.wave_height === 'number' ? `${m.wave_height.toFixed(1)} m` : '—'}</div><div class="kpi-sub">Open-Meteo Marine</div></div>
+      <div class="kpi-card"><div class="kpi-lbl">Sea Surface Temp</div><div class="kpi-val tabular">${typeof m?.sea_surface_temperature === 'number' ? `${m.sea_surface_temperature.toFixed(1)}°C` : '—'}</div><div class="kpi-sub">${escapeHtml(sel.props.role || '')}</div></div>
     `;
   } else if (sel.type === 'quake' && sel.props) {
     heroCards = `
@@ -327,6 +328,10 @@ export function renderDossier() {
     backBtn?.classList.add('hidden');
     renderNationalView(body);
   } else {
+    if (document.body.classList.contains('dossier-closed')) {
+      document.body.classList.remove('dossier-closed');
+      document.getElementById('btn-dossier-toggle')?.setAttribute('aria-pressed', 'true');
+    }
     if (kicker) kicker.textContent = `${state.selected.type.toUpperCase()} DOSSIER`;
     if (title) title.textContent = state.selected.name || state.selected.id;
     backBtn?.classList.remove('hidden');

@@ -1,6 +1,7 @@
 import { state, setLens, setTheme, setSelected, emit } from '../state/store.js';
 import { setLang, t, pickName } from '../i18n/index.js';
 import { flyToCoords } from '../map/engine.js';
+import { escapeHtml } from '../utils/sanitize.js';
 
 export function showToast(msg) {
   const el = document.getElementById('toast');
@@ -97,8 +98,8 @@ export function initTopbar() {
 
     resultsEl.innerHTML = matches.map((m, i) => `
       <button class="sr-item" type="button" data-idx="${i}">
-        <span>${m.label}</span>
-        <span class="sr-tag">${m.tag}</span>
+        <span>${escapeHtml(m.label)}</span>
+        <span class="sr-tag">${escapeHtml(m.tag)}</span>
       </button>
     `).join('');
     resultsEl.classList.add('open');

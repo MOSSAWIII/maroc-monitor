@@ -1,6 +1,7 @@
 import { state } from '../state/store.js';
 import { cacheAgeMinutes } from '../services/cache.js';
 import { refreshAllLiveFeeds } from '../services/feeds.js';
+import { escapeHtml } from '../utils/sanitize.js';
 
 export function initHealthModal() {
   const modal = document.getElementById('health-modal');
@@ -43,11 +44,11 @@ export function renderHealthModal() {
         <div class="health-row-left">
           <span class="status-dot ${h.status}"></span>
           <div>
-            <div style="font-weight:600">${h.name}</div>
-            <div style="font-size:10px;color:var(--ink-3);font-family:var(--mono)">${meta}</div>
+            <div style="font-weight:600">${escapeHtml(h.name)}</div>
+            <div style="font-size:10px;color:var(--ink-3);font-family:var(--mono)">${escapeHtml(meta)}</div>
           </div>
         </div>
-        <span class="health-badge ${h.status}">${h.status}</span>
+        <span class="health-badge ${h.status}">${escapeHtml(h.status)}</span>
       </div>
     `;
   }).join('');

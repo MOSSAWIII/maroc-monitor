@@ -24,25 +24,31 @@ function readUrlState() {
 }
 
 let urlTimer = null;
-function syncUrlState() {
+function writeUrlNow() {
+  const map = getMap();
+  const p = new URLSearchParams();
+  p.set('lens', state.lens);
+  p.set('admin', state.adminLevel);
+  if (state.choropleth !== 'none') p.set('choro', state.choropleth);
+  p.set('theme', state.theme);
+  p.set('lang', state.lang);
+  if (map) {
+    const c = map.getCenter();
+    p.set('lat', c.lat.toFixed(2));
+    p.set('lng', c.lng.toFixed(2));
+    p.set('z', map.getZoom().toFixed(2));
+  }
+  const nextUrl = `${window.location.pathname}?${p.toString()}`;
+  window.history.replaceState(null, '', nextUrl);
+}
+
+function syncUrlState(immediate = false) {
   clearTimeout(urlTimer);
-  urlTimer = setTimeout(() => {
-    const map = getMap();
-    const p = new URLSearchParams();
-    p.set('lens', state.lens);
-    p.set('admin', state.adminLevel);
-    if (state.choropleth !== 'none') p.set('choro', state.choropleth);
-    p.set('theme', state.theme);
-    p.set('lang', state.lang);
-    if (map) {
-      const c = map.getCenter();
-      p.set('lat', c.lat.toFixed(2));
-      p.set('lng', c.lng.toFixed(2));
-      p.set('z', map.getZoom().toFixed(2));
-    }
-    const nextUrl = `${window.location.pathname}?${p.toString()}`;
-    window.history.replaceState(null, '', nextUrl);
-  }, 250);
+  if (immediate) {
+    writeUrlNow();
+    return;
+  }
+  urlTimer = setTimeout(writeUrlNow, 250);
 }
 
 function bindKeyboardShortcuts() {
@@ -51,10 +57,17 @@ function bindKeyboardShortcuts() {
       e.preventDefault();
       document.getElementById('search-input')?.focus();
     } else if (e.key === 'Escape') {
-      document.getElementById('health-modal')?.classList.add('hidden');
-      document.getElementById('search-results')?.classList.remove('open');
-      if (state.briefingActive) stopBriefing();
-      else if (state.selected) setSelected(null);
+      const healthModal = document.getElementById('health-modal');
+      const searchRes = document.getElementById('search-results');
+      if (healthModal && !healthModal.classList.contains('hidden')) {
+        healthModal.classList.add('hidden');
+      } else if (searchRes && searchRes.classList.contains('open')) {
+        searchRes.classList.remove('open');
+      } else if (state.briefingActive) {
+        stopBriefing();
+      } else if (state.selected) {
+        setSelected(null);
+      }
     }
   });
 }
@@ -76,7 +89,7 @@ async function bootstrap() {
 
   // Initialize MapLibre GL JS
   const map = initMap(initialView);
-  map.on('moveend', syncUrlState);
+  map.on('moveend', () => syncUrlState(false));
 
   // Subscribe UI & Map to reactive state updates
   subscribe((topic) => {
@@ -88,7 +101,7 @@ async function bootstrap() {
     if (topic === 'theme') syncThemeBasemap();
     if (['static', 'live', 'choropleth', 'admin', 'lens', 'lang'].includes(topic)) syncMapData();
     if (['layers', 'lens', 'static'].includes(topic)) syncLayerVisibility();
-    syncUrlState();
+    syncUrlState(['lens', 'lang', 'theme', 'admin', 'choropleth'].includes(topic));
   });
 
   // Stream all 8 live CORS APIs in parallel
