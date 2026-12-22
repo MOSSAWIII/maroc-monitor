@@ -1,65 +1,74 @@
-/* Design Tokens — Dark Ops-Room (default) + Light Editorial */
+/* MarocMonitor v2.0 — Design Tokens: Deep Atlantic Dark + Warm Cartographic Paper Light */
 :root {
-  --bg: #09131D;
-  --ocean: #071019;
-  --surface: #101D2B;
-  --surface-2: #162637;
-  --surface-glass: rgba(13, 24, 36, 0.92);
-  --ink: #EDF4F8;
-  --ink-2: #B6C9D8;
-  --ink-3: #7D95AA;
-  --border: #1F3448;
-  --border-soft: #172838;
+  --bg: #071019;
+  --ocean: #050B12;
+  --surface: #0C1724;
+  --surface-2: #122132;
+  --surface-glass: rgba(9, 18, 29, 0.84);
+  --surface-card: rgba(14, 26, 40, 0.72);
+  --ink: #F1F6FA;
+  --ink-2: #B0C4D6;
+  --ink-3: #6F889E;
+  --border: rgba(148, 184, 214, 0.14);
+  --border-soft: rgba(148, 184, 214, 0.08);
 
-  --accent: #2DD4BF;
+  /* Moroccan Atlas Signature Accents */
+  --accent: #2DD4BF;         /* Zellige Teal */
   --accent-hover: #5EEAD4;
   --accent-soft: rgba(45, 212, 191, 0.14);
-  --signal: #F59E0B;
-  --signal-soft: rgba(245, 158, 11, 0.15);
-  --danger: #F87171;
-  --danger-soft: rgba(248, 113, 113, 0.15);
+  --signal: #E59A3C;         /* Saharan Ochre */
+  --signal-soft: rgba(229, 154, 60, 0.15);
+  --danger: #F45D5D;         /* Alert Coral */
+  --danger-soft: rgba(244, 93, 93, 0.14);
   --info: #38BDF8;
   --violet: #A78BFA;
   --emerald: #34D399;
 
-  --radius: 7px;
-  --radius-sm: 4px;
+  --radius: 12px;
+  --radius-md: 8px;
+  --radius-sm: 6px;
   --radius-pill: 999px;
+  --hud-gap: 10px;
   --topbar-h: 48px;
-  --rail-w: 48px;
-  --dossier-w: 344px;
+  --rail-w: 46px;
+  --dossier-w: 356px;
 
   --serif: 'Newsreader', Georgia, serif;
   --serif-ar: 'Amiri', Georgia, serif;
   --sans: 'IBM Plex Sans', 'IBM Plex Sans Arabic', system-ui, -apple-system, sans-serif;
   --mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
-  --shadow: 0 12px 32px rgba(0, 0, 0, 0.42);
+  --shadow: 0 16px 40px rgba(0, 0, 0, 0.48), 0 1px 0 rgba(255, 255, 255, 0.04) inset;
+  --shadow-sm: 0 8px 24px rgba(0, 0, 0, 0.32);
   color-scheme: dark;
 }
 
 [data-theme="light"] {
-  --bg: #F4F6F8;
-  --ocean: #E4EDF2;
-  --surface: #FFFFFF;
-  --surface-2: #F1F5F8;
-  --surface-glass: rgba(255, 255, 255, 0.94);
-  --ink: #0C1A24;
-  --ink-2: #334554;
-  --ink-3: #5C7080;
-  --border: #D5DFE8;
-  --border-soft: #E7EEF4;
+  /* Warm Editorial Cartographic Paper (Monocle / FT inspired) */
+  --bg: #F6F3EC;
+  --ocean: #E6ECEF;
+  --surface: #FBF9F5;
+  --surface-2: #EFECE4;
+  --surface-glass: rgba(251, 249, 245, 0.88);
+  --surface-card: rgba(244, 240, 232, 0.78);
+  --ink: #111C24;
+  --ink-2: #3A4B59;
+  --ink-3: #667785;
+  --border: rgba(17, 28, 36, 0.12);
+  --border-soft: rgba(17, 28, 36, 0.07);
 
-  --accent: #0B5361;
-  --accent-hover: #083E49;
-  --accent-soft: rgba(11, 83, 97, 0.11);
-  --signal: #C26D1F;
-  --signal-soft: rgba(194, 109, 31, 0.12);
-  --danger: #B91C1C;
-  --danger-soft: rgba(185, 28, 28, 0.11);
-  --info: #0284C7;
+  --accent: #0B5D69;         /* Deep Moroccan Teal */
+  --accent-hover: #084852;
+  --accent-soft: rgba(11, 93, 105, 0.11);
+  --signal: #C2651C;         /* Terracotta Ochre */
+  --signal-soft: rgba(194, 101, 28, 0.12);
+  --danger: #C02A2A;
+  --danger-soft: rgba(192, 42, 42, 0.10);
+  --info: #0369A1;
   --violet: #6D28D9;
   --emerald: #047857;
-  --shadow: 0 10px 28px rgba(12, 26, 36, 0.14);
+
+  --shadow: 0 14px 36px rgba(17, 28, 36, 0.12), 0 1px 0 rgba(255, 255, 255, 0.8) inset;
+  --shadow-sm: 0 6px 18px rgba(17, 28, 36, 0.09);
   color-scheme: light;
 }
 
@@ -91,17 +100,22 @@ button { touch-action: manipulation; }
 .tabular { font-variant-numeric: tabular-nums; }
 .hidden { display: none !important; }
 
+/* Subtle custom scrollbars */
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 99px; }
+
 .skip-link {
   position: fixed;
   top: -48px;
   inset-inline-start: 12px;
   z-index: 200;
   background: var(--accent);
-  color: #09131D;
+  color: #060D15;
   padding: 8px 14px;
   border-radius: var(--radius-sm);
   font-size: 12px;
   font-weight: 700;
   text-decoration: none;
 }
-.skip-link:focus { top: 8px; }
+.skip-link:focus { top: 10px; }

@@ -4,6 +4,9 @@ import { flyToCoords } from '../map/engine.js';
 import { exportIntelCard } from './card-export.js';
 import { escapeHtml, safeHttpsUrl } from '../utils/sanitize.js';
 
+let activeDossierTab = 'all'; // 'all' | 'alerts' | 'wire' | 'regions'
+let regionSortBy = 'default'; // 'default' | 'temp' | 'dust' | 'pop'
+
 export function initDossier() {
   document.getElementById('btn-dossier-back')?.addEventListener('click', () => setSelected(null));
   document.getElementById('btn-export-card')?.addEventListener('click', () => exportIntelCard());
@@ -79,9 +82,33 @@ function renderNationalView(body) {
     .sort((a, b) => Math.abs(b.delta) - Math.abs(a.delta))
     .slice(0, 4);
 
-  const news = state.live.news || [];
+  const news = (state.live.news || []).filter((n) => safeHttpsUrl(n.link));
+  const flightsCount = state.live.flights?.length || 0;
+
+  const sortedRegions = [...(state.staticData.regionsMeta || [])];
+  if (regionSortBy === 'temp') {
+    sortedRegions.sort((a, b) => (state.live.weather?.[b.code]?.temperature_2m ?? -99) - (state.live.weather?.[a.code]?.temperature_2m ?? -99));
+  } else if (regionSortBy === 'dust') {
+    sortedRegions.sort((a, b) => (state.live.dust?.[b.code]?.dust ?? -1) - (state.live.dust?.[a.code]?.dust ?? -1));
+  } else if (regionSortBy === 'pop') {
+    sortedRegions.sort((a, b) => (b.population || 0) - (a.population || 0));
+  }
+
+  const showKpis = activeDossierTab === 'all';
+  const showAlerts = activeDossierTab === 'all' || activeDossierTab === 'alerts';
+  const showYoy = activeDossierTab === 'all' || activeDossierTab === 'alerts';
+  const showWire = activeDossierTab === 'all' || activeDossierTab === 'wire';
+  const showRegions = activeDossierTab === 'all' || activeDossierTab === 'regions';
 
   body.innerHTML = `
+    <div class="dossier-tabs" role="tablist" aria-label="Dossier views">
+      <button class="d-tab ${activeDossierTab === 'all' ? 'active' : ''}" type="button" data-dtab="all">Pulse</button>
+      <button class="d-tab ${activeDossierTab === 'alerts' ? 'active' : ''}" type="button" data-dtab="alerts">Alerts (${state.alerts.length})</button>
+      <button class="d-tab ${activeDossierTab === 'wire' ? 'active' : ''}" type="button" data-dtab="wire">Live Wire</button>
+      <button class="d-tab ${activeDossierTab === 'regions' ? 'active' : ''}" type="button" data-dtab="regions">12 Regions</button>
+    </div>
+
+    ${showKpis ? `
     <div>
       <div class="sec-hdr"><span class="sec-title">${t('sec.kpis')}</span></div>
       <div class="kpi-grid">
@@ -116,8 +143,9 @@ function renderNationalView(body) {
           <div class="kpi-sub">NASA EONET v3</div>
         </div>
       </div>
-    </div>
+    </div>` : ''}
 
+    ${showAlerts ? `
     <div>
       <div class="sec-hdr"><span class="sec-title">${t('sec.alerts')}</span><span class="layer-cnt tabular">${state.alerts.length}</span></div>
       <div class="alert-list" id="alert-list-box">
@@ -132,27 +160,36 @@ function renderNationalView(body) {
           </button>
         `).join('') : `<div class="kpi-card" style="font-size:11.5px;color:var(--ink-2)">${t('empty.alerts')}</div>`}
       </div>
-    </div>
+    </div>` : ''}
 
-    ${damsWithYoy.length ? `
+    ${showYoy && damsWithYoy.length ? `
       <div>
         <div class="sec-hdr"><span class="sec-title">DAM RECOVERY · YoY DELTA</span></div>
         <div class="asset-list" id="yoy-dams-list">
-          ${damsWithYoy.map((d, i) => `
+          ${damsWithYoy.map((d, i) => {
+            const pct = Math.max(0, Math.min(100, Math.round(d.fill)));
+            const barColor = pct < 25 ? 'var(--danger)' : pct < 50 ? 'var(--signal)' : 'var(--accent)';
+            return `
             <button class="asset-row" type="button" data-yoy-dam="${i}">
-              <span>${escapeHtml(pickName(d.name))}</span>
-              <span class="tabular">${Math.round(d.fill)}% <span class="${d.delta >= 0 ? 'delta-up' : 'delta-dn'}">${d.delta >= 0 ? '+' : ''}${d.delta} pts</span></span>
+              <div class="dam-gauge-wrap">
+                <div class="dam-gauge-top">
+                  <span>${escapeHtml(pickName(d.name))}</span>
+                  <span class="tabular">${pct}% <span class="${d.delta >= 0 ? 'delta-up' : 'delta-dn'}">${d.delta >= 0 ? '+' : ''}${d.delta} pts</span></span>
+                </div>
+                <div class="dam-gauge-track"><div class="dam-gauge-fill" style="width:${pct}%;background:${barColor}"></div></div>
+              </div>
             </button>
-          `).join('')}
+          `;
+          }).join('')}
         </div>
       </div>
     ` : ''}
 
-    ${news.filter((n) => safeHttpsUrl(n.link)).length ? `
+    ${showWire && news.length ? `
       <div>
-        <div class="sec-hdr"><span class="sec-title">MOROCCO LIVE WIRE (RSS)</span><span class="layer-cnt tabular">${news.filter((n) => safeHttpsUrl(n.link)).length}</span></div>
+        <div class="sec-hdr"><span class="sec-title">MOROCCO LIVE WIRE (RSS)</span><span class="layer-cnt tabular">${news.length}${flightsCount ? ` · ✈ ${flightsCount}` : ''}</span></div>
         <div class="asset-list" id="news-wire-list">
-          ${news.filter((n) => safeHttpsUrl(n.link)).slice(0, 6).map((n) => `
+          ${news.slice(0, activeDossierTab === 'wire' ? 12 : 6).map((n) => `
             <a class="asset-row" href="${escapeHtml(safeHttpsUrl(n.link))}" target="_blank" rel="noopener noreferrer" style="text-decoration:none;color:inherit;flex-direction:column;align-items:flex-start;gap:3px">
               <span style="font-weight:500;line-height:1.3">${escapeHtml(n.title)}</span>
               <span class="layer-cnt">${escapeHtml(n.source)}${n.pubDate ? ` · ${escapeHtml(n.pubDate.slice(0, 16))}` : ''}</span>
@@ -162,23 +199,45 @@ function renderNationalView(body) {
       </div>
     ` : ''}
 
+    ${showRegions ? `
     <div>
-      <div class="sec-hdr"><span class="sec-title">${t('sec.regions')}</span></div>
+      <div class="sec-hdr">
+        <span class="sec-title">${t('sec.regions')}</span>
+        <div class="sort-pills">
+          <button class="sort-pill ${regionSortBy === 'pop' ? 'active' : ''}" type="button" data-rsort="pop">Pop</button>
+          <button class="sort-pill ${regionSortBy === 'temp' ? 'active' : ''}" type="button" data-rsort="temp">°C</button>
+          <button class="sort-pill ${regionSortBy === 'dust' ? 'active' : ''}" type="button" data-rsort="dust">Dust</button>
+        </div>
+      </div>
       <div class="asset-list" id="regions-quick-list">
-        ${(state.staticData.regionsMeta || []).map((r) => {
+        ${sortedRegions.map((r) => {
           const w = state.live.weather?.[r.code];
           const d = state.live.dust?.[r.code];
           const reading = w ? `${Math.round(w.temperature_2m)}°C · ${d ? Math.round(d.dust) : '—'}µg` : fmtNum(r.population);
           return `
             <button class="asset-row" type="button" data-reg="${r.code}">
-              <span>${pickName(r.name)}</span>
+              <span>${escapeHtml(pickName(r.name))}</span>
               <span class="asset-row-meta tabular">${reading}</span>
             </button>
           `;
         }).join('')}
       </div>
-    </div>
+    </div>` : ''}
   `;
+
+  body.querySelectorAll('[data-dtab]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      activeDossierTab = btn.dataset.dtab;
+      renderDossier();
+    });
+  });
+
+  body.querySelectorAll('[data-rsort]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      regionSortBy = regionSortBy === btn.dataset.rsort ? 'default' : btn.dataset.rsort;
+      renderDossier();
+    });
+  });
 
   body.querySelectorAll('[data-yoy-dam]').forEach((btn) => {
     btn.addEventListener('click', () => {

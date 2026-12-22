@@ -19,6 +19,7 @@ let popup = null;
 let hoveredAdminId = null;
 let currentBasemapTheme = null;
 let layersWired = false;
+let animFrameId = null;
 
 export function getMap() {
   return map;
@@ -46,6 +47,7 @@ export function initMap(initialView = MOROCCO_DEFAULT_VIEW) {
     wireAllSourcesAndLayers();
     syncMapData();
     syncLayerVisibility();
+    startMapAnimations();
   });
 
   return map;
@@ -134,12 +136,12 @@ function wireAllSourcesAndLayers() {
     },
   }, firstSymbol);
 
-  // LINE LAYERS
+  // LINE LAYERS + SUBTLE CORRIDOR GLOWS
   map.addLayer({
     id: 'layer-waterTransfers',
     type: 'line',
     source: 'waterTransfers',
-    paint: { 'line-color': '#0EA5E9', 'line-width': 3, 'line-dasharray': [2, 1.5] },
+    paint: { 'line-color': '#0EA5E9', 'line-width': 3.2, 'line-dasharray': [2, 1.5] },
   });
 
   map.addLayer({
@@ -151,6 +153,14 @@ function wireAllSourcesAndLayers() {
       'line-width': 2.8,
       'line-dasharray': [3, 1.5],
     },
+  });
+
+  map.addLayer({
+    id: 'layer-rail-glow',
+    type: 'line',
+    source: 'rail',
+    filter: ['==', ['get', 'kind'], 'hsr'],
+    paint: { 'line-color': '#F43F5E', 'line-width': 8, 'line-opacity': 0.22, 'line-blur': 4 },
   });
 
   map.addLayer({
@@ -177,10 +187,48 @@ function wireAllSourcesAndLayers() {
   });
 
   map.addLayer({
+    id: 'layer-cables-glow',
+    type: 'line',
+    source: 'cables',
+    paint: { 'line-color': '#A78BFA', 'line-width': 7, 'line-opacity': 0.2, 'line-blur': 4 },
+  });
+
+  map.addLayer({
     id: 'layer-cables',
     type: 'line',
     source: 'cables',
-    paint: { 'line-color': '#A78BFA', 'line-width': 2.2, 'line-opacity': 0.85, 'line-dasharray': [4, 2] },
+    paint: { 'line-color': '#C4B5FD', 'line-width': 2.2, 'line-opacity': 0.9, 'line-dasharray': [0, 2, 3] },
+  });
+
+  // PULSING RADAR HALOS (Critical Dams, Earthquakes, EONET, Gibraltar Chokepoint)
+  map.addLayer({
+    id: 'layer-dams-pulse',
+    type: 'circle',
+    source: 'dams',
+    filter: ['all', ['>=', ['get', 'fill'], 0], ['<', ['get', 'fill'], 25]],
+    paint: { 'circle-radius': 14, 'circle-color': 'rgba(244, 93, 93, 0)', 'circle-stroke-color': '#F45D5D', 'circle-stroke-width': 2, 'circle-stroke-opacity': 0.7 },
+  });
+
+  map.addLayer({
+    id: 'layer-quakes-pulse',
+    type: 'circle',
+    source: 'quakes',
+    paint: { 'circle-radius': 18, 'circle-color': 'rgba(248, 113, 113, 0)', 'circle-stroke-color': '#F87171', 'circle-stroke-width': 2, 'circle-stroke-opacity': 0.65 },
+  });
+
+  map.addLayer({
+    id: 'layer-eonet-pulse',
+    type: 'circle',
+    source: 'eonet',
+    paint: { 'circle-radius': 16, 'circle-color': 'rgba(251, 146, 60, 0)', 'circle-stroke-color': '#FB923C', 'circle-stroke-width': 2, 'circle-stroke-opacity': 0.65 },
+  });
+
+  map.addLayer({
+    id: 'layer-ports-pulse',
+    type: 'circle',
+    source: 'ports',
+    filter: ['any', ['==', ['get', 'type'], 'chokepoint'], ['>=', ['coalesce', ['get', 'wave'], 0], 2.5]],
+    paint: { 'circle-radius': 16, 'circle-color': 'rgba(34, 211, 238, 0)', 'circle-stroke-color': '#22D3EE', 'circle-stroke-width': 2, 'circle-stroke-opacity': 0.6 },
   });
 
   // POINT LAYERS
@@ -440,20 +488,20 @@ export function syncMapData() {
 export function syncLayerVisibility() {
   if (!map || !layersWired) return;
   const mapping = {
-    dams: ['layer-dams'],
+    dams: ['layer-dams', 'layer-dams-pulse'],
     desalination: ['layer-desalination'],
     waterTransfers: ['layer-waterTransfers'],
-    quakes: ['layer-quakes'],
-    eonet: ['layer-eonet'],
+    quakes: ['layer-quakes', 'layer-quakes-pulse'],
+    eonet: ['layer-eonet', 'layer-eonet-pulse'],
     solar: ['layer-solar'],
     wind: ['layer-wind'],
     pipelines: ['layer-pipelines'],
     mining: ['layer-mining'],
     industry: ['layer-industry'],
-    ports: ['layer-ports'],
-    rail: ['layer-rail', 'layer-rail-planned'],
+    ports: ['layer-ports', 'layer-ports-pulse'],
+    rail: ['layer-rail', 'layer-rail-planned', 'layer-rail-glow'],
     airports: ['layer-airports'],
-    cables: ['layer-cables', 'layer-cableNodes'],
+    cables: ['layer-cables', 'layer-cables-glow', 'layer-cableNodes'],
     hubs2030: ['layer-hubs2030'],
   };
 
@@ -463,4 +511,49 @@ export function syncLayerVisibility() {
       if (map.getLayer(mid)) map.setLayoutProperty(mid, 'visibility', vis);
     });
   });
+}
+
+const DASH_STEPS = [
+  [0, 2, 3],
+  [1, 2, 2],
+  [2, 2, 1],
+  [3, 2, 0],
+  [0, 1, 3, 1],
+];
+
+function startMapAnimations() {
+  if (animFrameId) cancelAnimationFrame(animFrameId);
+  if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return;
+
+  let lastDashTick = 0;
+  let dashIdx = 0;
+
+  function frame(ts) {
+    if (!map || !layersWired) {
+      animFrameId = requestAnimationFrame(frame);
+      return;
+    }
+    const phase = (ts % 2200) / 2200; // 0..1 smooth pulse cycle
+    const radius = 10 + phase * 14;
+    const opacity = Math.max(0.05, 0.78 * (1 - phase));
+
+    for (const id of ['layer-dams-pulse', 'layer-quakes-pulse', 'layer-eonet-pulse', 'layer-ports-pulse']) {
+      if (map.getLayer(id)) {
+        map.setPaintProperty(id, 'circle-radius', radius);
+        map.setPaintProperty(id, 'circle-stroke-opacity', opacity);
+      }
+    }
+
+    if (ts - lastDashTick > 160) {
+      lastDashTick = ts;
+      dashIdx = (dashIdx + 1) % DASH_STEPS.length;
+      if (map.getLayer('layer-cables')) {
+        map.setPaintProperty('layer-cables', 'line-dasharray', DASH_STEPS[dashIdx]);
+      }
+    }
+
+    animFrameId = requestAnimationFrame(frame);
+  }
+
+  animFrameId = requestAnimationFrame(frame);
 }

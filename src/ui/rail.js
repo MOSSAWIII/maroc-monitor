@@ -120,4 +120,24 @@ export function renderLayersList() {
   container.querySelectorAll('.layer-row').forEach((btn) => {
     btn.addEventListener('click', () => toggleLayer(btn.dataset.layer));
   });
+
+  // Render quick layer chips for active lens over the map
+  const chipsEl = document.getElementById('quick-chips');
+  if (chipsEl) {
+    const lensLayers = LAYER_DEFS.filter((l) => l.lenses.includes(state.lens));
+    chipsEl.innerHTML = lensLayers.map((layer) => {
+      const on = state.activeLayers.has(layer.id);
+      const cnt = getLayerCount(layer.id);
+      return `
+        <button class="q-chip ${on ? 'on' : ''}" type="button" data-qlayer="${layer.id}">
+          <span class="q-chip-dot" style="background:${layer.color}"></span>
+          <span>${pickName(layer.label)}</span>
+          <span class="layer-cnt tabular">${cnt}</span>
+        </button>
+      `;
+    }).join('');
+    chipsEl.querySelectorAll('.q-chip').forEach((btn) => {
+      btn.addEventListener('click', () => toggleLayer(btn.dataset.qlayer));
+    });
+  }
 }
