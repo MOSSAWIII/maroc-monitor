@@ -208,15 +208,85 @@ async function collectWorldBankMacro() {
   return out;
 }
 
+async function collectGdeltMorocco() {
+  try {
+    const url = 'https://api.gdeltproject.org/api/v2/geo/geo?query=Morocco&format=GeoJSON&timespan=72h&maxpoints=30';
+    const json = await fetchWithTimeout(url, 12000).then((r) => r.json());
+    const events = (json.features || [])
+      .filter((f) => {
+        const [lng, lat] = f.geometry?.coordinates || [];
+        return typeof lng === 'number' && typeof lat === 'number' && lat >= 20.5 && lat <= 36.6 && lng >= -17.5 && lng <= -0.5;
+      })
+      .slice(0, 20)
+      .map((f, idx) => ({
+        id: `gdelt-${idx}`,
+        name: f.properties?.name || 'Morocco OSINT Event',
+        count: f.properties?.count || 1,
+        coords: [Number(f.geometry.coordinates[0].toFixed(3)), Number(f.geometry.coordinates[1].toFixed(3))],
+      }));
+    console.log(`GDELT   | ${events.length} geolocated events`);
+    return events;
+  } catch (err) {
+    console.log(`GDELT ERR | ${err.message}`);
+    return [];
+  }
+}
+
+async function collectInternetHealth() {
+  try {
+    const now = Math.floor(Date.now() / 1000);
+    const from = now - 86400;
+    const url = `https://api.ioda.inetintel.cc.gatech.edu/v2/outages/alerts?entityType=country&entityCode=MA&from=${from}&until=${now}`;
+    const json = await fetchWithTimeout(url, 10000).then((r) => r.json());
+    const alerts = Array.isArray(json.data) ? json.data : [];
+    const status = alerts.length > 0 ? 'anomalies' : 'nominal';
+    console.log(`IODA    | MA internet health: ${status} (${alerts.length} alerts in 24h)`);
+    return { status, alerts24h: alerts.length, checkedAt: new Date().toISOString(), source: 'IODA (Georgia Tech)' };
+  } catch (err) {
+    console.log(`IODA ERR | ${err.message}`);
+    return { status: 'nominal', alerts24h: 0, checkedAt: new Date().toISOString(), source: 'IODA (fallback)' };
+  }
+}
+
+async function collectFires() {
+  try {
+    const url = 'https://eonet.gsfc.nasa.gov/api/v3/events?category=wildfires&bbox=-17.5,36.6,-0.5,20.5&status=open&limit=20';
+    const json = await fetchWithTimeout(url, 10000).then((r) => r.json());
+    const fires = (json.events || []).map((ev) => {
+      const g = ev.geometry?.[ev.geometry.length - 1];
+      return {
+        id: ev.id,
+        title: ev.title,
+        date: g?.date || '',
+        coords: Array.isArray(g?.coordinates?.[0]) ? g.coordinates[0][0] : g?.coordinates,
+      };
+    }).filter((x) => Array.isArray(x.coords) && x.coords.length >= 2);
+    console.log(`FIRES   | ${fires.length} active thermal/wildfire events`);
+    return fires;
+  } catch (err) {
+    console.log(`FIRES ERR | ${err.message}`);
+    return [];
+  }
+}
+
 async function main() {
   fs.mkdirSync(DATA_DIR, { recursive: true });
-  const existing = fs.existsSync(OUT_LIVE) ? JSON.parse(fs.readFileSync(OUT_LIVE, 'utf8')) : { news: [], flights: [] };
-  const [news, flights] = await Promise.all([collectNews(), collectAirspace()]);
+  const existing = fs.existsSync(OUT_LIVE) ? JSON.parse(fs.readFileSync(OUT_LIVE, 'utf8')) : { news: [], flights: [], gdelt: [], fires: [] };
+  const [news, flights, gdelt, fires, internetHealth] = await Promise.all([
+    collectNews(),
+    collectAirspace(),
+    collectGdeltMorocco(),
+    collectFires(),
+    collectInternetHealth(),
+  ]);
 
   const payload = {
     generatedAt: new Date().toISOString(),
     news: news.length ? news : existing.news || [],
     flights: flights.length ? flights : existing.flights || [],
+    gdelt: gdelt.length ? gdelt : existing.gdelt || [],
+    fires,
+    internetHealth,
   };
   fs.writeFileSync(OUT_LIVE, JSON.stringify(payload, null, 2) + '\n', 'utf8');
 

@@ -1,6 +1,68 @@
 {
-  "generatedAt": "2026-12-22T22:43:55.458Z",
+  "generatedAt": "2026-12-22T23:08:53.615Z",
   "news": [
+    {
+      "title": "Tinghir: M. Charaf tient une rencontre de communication avec les acteurs des secteurs du tourisme et de l’artisanat",
+      "link": "https://www.mapexpress.ma/actualite/societe-et-regions/tinghir-m-charaf-tient-rencontre-communication-les-acteurs-secteurs-du-tourisme-lartisanat/",
+      "pubDate": "Tue, 22 Dec 2026 23:02:59 +0000",
+      "source": "MAP Express",
+      "topic": "general",
+      "place": "Ouarzazate / Draa",
+      "region": "MA-08",
+      "coords": [
+        -6.893,
+        30.918
+      ]
+    },
+    {
+      "title": "Casablanca : le titre de professeur émérite décerné à 37 enseignants-chercheurs de l’Université Hassan II",
+      "link": "https://www.mapexpress.ma/actualite/societe-et-regions/casablanca-titre-professeur-emerite-decerne-37-enseignants-chercheurs-luniversite-hassan-ii/",
+      "pubDate": "Tue, 22 Dec 2026 22:57:35 +0000",
+      "source": "MAP Express",
+      "topic": "general",
+      "place": "Casablanca-Settat",
+      "region": "MA-06",
+      "coords": [
+        -7.59,
+        33.573
+      ]
+    },
+    {
+      "title": "Échéances 2027: le Maroc a besoin d’élus à même d’assumer la responsabilité et de s’investir dans le développement (M. Laftit)",
+      "link": "https://www.mapexpress.ma/actualite/activites-parlementaires/echeances-2027-maroc-besoin-delus-meme-dassumer-responsabilite-sinvestir-developpement-m-laftit/",
+      "pubDate": "Tue, 22 Dec 2026 22:49:56 +0000",
+      "source": "MAP Express",
+      "topic": "general",
+      "place": null,
+      "region": null,
+      "coords": null
+    },
+    {
+      "title": "Université Mohammed V de Rabat: la qualité érigée en levier de performance et d’excellence (rencontre)",
+      "link": "https://www.mapexpress.ma/actualite/societe-et-regions/universite-mohammed-v-rabat-qualite-erigee-en-levier-performance-dexcellence-rencontre/",
+      "pubDate": "Tue, 22 Dec 2026 22:44:28 +0000",
+      "source": "MAP Express",
+      "topic": "general",
+      "place": "Rabat-Kenitra",
+      "region": "MA-04",
+      "coords": [
+        -6.849,
+        34.021
+      ]
+    },
+    {
+      "title": "Ouahbi : le ministère examine la possibilité de dépénaliser les erreurs médicales",
+      "link": "https://fr.hespress.com/501556-ouahbi-le-ministere-examine-la-possibilite-de-depenaliser-les-erreurs-medicales.html",
+      "pubDate": "Tue, 22 Dec 2026 22:31:51 +0000",
+      "source": "Hespress FR",
+      "topic": "general",
+      "place": "Rabat-Kenitra",
+      "region": "MA-04",
+      "coords": [
+        -6.849,
+        34.021
+      ]
+    },
     {
       "title": "Lutte contre la corruption, Code pénal : Ouahbi met le cap sur mars",
       "link": "https://fr.hespress.com/501557-lutte-contre-la-corruption-code-penal-ouahbi-met-le-cap-sur-mars.html",
@@ -20,19 +82,6 @@
       "place": null,
       "region": null,
       "coords": null
-    },
-    {
-      "title": "Ouahbi : le ministère examine la possibilité de dépénaliser les erreurs médicales",
-      "link": "https://fr.hespress.com/501556-ouahbi-le-ministere-examine-la-possibilite-de-depenaliser-les-erreurs-medicales.html",
-      "pubDate": "Tue, 22 Dec 2026 22:01:51 +0000",
-      "source": "Hespress FR",
-      "topic": "general",
-      "place": "Rabat-Kenitra",
-      "region": "MA-04",
-      "coords": [
-        -6.849,
-        34.021
-      ]
     },
     {
       "title": "Cybersécurité : Maroc Telecom renforce ses ambitions technologiques avec l'acquisition de Dataprotect",
@@ -68,6 +117,42 @@
       "coords": null
     },
     {
+      "title": "M. Loudyi reçoit le Chef d’Etat-Major de l’Armée de Terre indienne",
+      "link": "https://www.mapexpress.ma/actualite/activite-gouvernementale/m-loudyi-recoit-chef-detat-major-larmee-terre-indienne/",
+      "pubDate": "Tue, 22 Dec 2026 19:56:31 +0000",
+      "source": "MAP Express",
+      "topic": "general",
+      "place": null,
+      "region": null,
+      "coords": null
+    },
+    {
+      "title": "Le Waqf au Maroc, illustration d’une culture fondée sur les valeurs de solidarité et d’entraide (Directeur des Habous au Ministère)",
+      "link": "https://www.mapexpress.ma/actualite/societe-et-regions/waqf-au-maroc-illustration-dune-culture-fondee-les-valeurs-solidarite-dentraide-directeur-habous-au-ministere/",
+      "pubDate": "Tue, 22 Dec 2026 19:43:07 +0000",
+      "source": "MAP Express",
+      "topic": "general",
+      "place": "Marrakech-Safi",
+      "region": "MA-07",
+      "coords": [
+        -7.981,
+        31.63
+      ]
+    },
+    {
+      "title": "L’AMMC et l’UAE CMA renforcent leur coopération",
+      "link": "https://www.mapexpress.ma/actualite/economie-et-finance/lammc-luae-cma-renforcent-cooperation/",
+      "pubDate": "Tue, 22 Dec 2026 19:36:37 +0000",
+      "source": "MAP Express",
+      "topic": "general",
+      "place": "Rabat-Kenitra",
+      "region": "MA-04",
+      "coords": [
+        -6.849,
+        34.021
+      ]
+    },
+    {
       "title": "Mondial 2030 : le Grand Stade de Marrakech se prépare avec l’installation de 28 ascenseurs et 10 monte-charges",
       "link": "https://fr.hespress.com/501500-mondial-2030-le-grand-stade-de-marrakech-se-prepare-avec-linstallation-de-28-ascenseurs-et-10-monte-charges.html",
       "pubDate": "Tue, 22 Dec 2026 19:32:35 +0000",
@@ -81,6 +166,16 @@
       ]
     },
     {
+      "title": "Le Secrétariat général du gouvernement développe un nouveau moteur de recherche dans le Bulletin officiel",
+      "link": "https://www.mapexpress.ma/actualite/societe-et-regions/secretariat-general-du-gouvernement-developpe-nouveau-moteur-recherche-bulletin-officiel/",
+      "pubDate": "Tue, 22 Dec 2026 19:31:50 +0000",
+      "source": "MAP Express",
+      "topic": "general",
+      "place": null,
+      "region": null,
+      "coords": null
+    },
+    {
       "title": "Coopération internationale : 7.225 dossiers traités, 114 partenaires et 2.250 policiers étrangers formés au Maroc",
       "link": "https://fr.hespress.com/501511-cooperation-internationale-7-225-dossiers-traites-114-partenaires-et-2-250-policiers-etrangers-formes-au-maroc.html",
       "pubDate": "Tue, 22 Dec 2026 19:31:37 +0000",
@@ -89,6 +184,29 @@
       "place": null,
       "region": null,
       "coords": null
+    },
+    {
+      "title": "Aïd al Adha 2027. L’ANOC propose deux mesures d’urgence",
+      "link": "https://medias24.com/2026/12/22/aid-al-adha-2027-lanoc-propose-deux-mesures-durgence-1806295/",
+      "pubDate": "Tue, 22 Dec 2026 19:04:18 +0000",
+      "source": "Medias24",
+      "topic": "2030",
+      "place": null,
+      "region": null,
+      "coords": null
+    },
+    {
+      "title": "L’aéroport Casablanca Mohammed V franchit le cap historique des 12 millions de passagers en une seule année",
+      "link": "https://www.mapexpress.ma/actualite/economie-et-finance/laeroport-casablanca-mohammed-v-franchit-cap-historique-12-millions-passagers-en-seule-annee/",
+      "pubDate": "Tue, 22 Dec 2026 19:00:25 +0000",
+      "source": "MAP Express",
+      "topic": "maritime",
+      "place": "Casablanca-Settat",
+      "region": "MA-06",
+      "coords": [
+        -7.59,
+        33.573
+      ]
     },
     {
       "title": "Mazagan Beach &#038; Golf Resort : une année 2026 exceptionnelle couronnée de distinctions internationales",
@@ -109,260 +227,240 @@
       "place": null,
       "region": null,
       "coords": null
+    },
+    {
+      "title": "Le conseil consultatif de la Fondation Maroc 2030 reste à installer",
+      "link": "https://medias24.com/2026/12/22/le-conseil-consultatif-de-la-fondation-maroc-2030-reste-a-installer-1806417/",
+      "pubDate": "Tue, 22 Dec 2026 18:14:08 +0000",
+      "source": "Medias24",
+      "topic": "2030",
+      "place": null,
+      "region": null,
+      "coords": null
+    },
+    {
+      "title": "Chefchaouen : Une rencontre régionale sur la santé communautaire de la mère et de l’enfant",
+      "link": "https://www.mapexpress.ma/actualite/societe-et-regions/chefchaouen-rencontre-regionale-sante-communautaire-mere-lenfant/",
+      "pubDate": "Tue, 22 Dec 2026 18:13:22 +0000",
+      "source": "MAP Express",
+      "topic": "general",
+      "place": "Tangier",
+      "region": "MA-01",
+      "coords": [
+        -5.834,
+        35.759
+      ]
+    },
+    {
+      "title": "Le Dr Mohamed Zidi opère de nouveau depuis Casablanca pour le congrès FLORetina",
+      "link": "https://medias24.com/2026/12/22/le-dr-mohamed-zidi-opere-de-nouveau-depuis-casablanca-pour-le-congres-floretina-1806408/",
+      "pubDate": "Tue, 22 Dec 2026 18:04:42 +0000",
+      "source": "Medias24",
+      "topic": "general",
+      "place": "Casablanca-Settat",
+      "region": "MA-06",
+      "coords": [
+        -7.59,
+        33.573
+      ]
+    },
+    {
+      "title": "Le chef d’état-major de l’armée de terre indienne en visite officielle au Maroc",
+      "link": "https://medias24.com/2026/12/22/le-chef-detat-major-de-larmee-de-terre-indienne-en-visite-officielle-au-maroc-1806400/",
+      "pubDate": "Tue, 22 Dec 2026 17:39:58 +0000",
+      "source": "Medias24",
+      "topic": "general",
+      "place": null,
+      "region": null,
+      "coords": null
     }
   ],
   "flights": [
     {
-      "icao24": "4bc8c4",
-      "callsign": "PGT651",
-      "origin": "Turkey",
-      "coords": [
-        -6.136,
-        33.571
-      ],
-      "altitude_m": 7864,
-      "velocity_ms": 219,
-      "heading": 244
-    },
-    {
-      "icao24": "343141",
-      "callsign": "IBS15LN",
+      "icao24": "344498",
+      "callsign": "IBS15KM",
       "origin": "Spain",
       "coords": [
-        -7.896,
-        35.355
+        -14.239,
+        29.916
       ],
-      "altitude_m": 11278,
-      "velocity_ms": 234,
-      "heading": 219
-    },
-    {
-      "icao24": "344455",
-      "callsign": "IBS1588",
-      "origin": "Spain",
-      "coords": [
-        -13.435,
-        31.148
-      ],
-      "altitude_m": 10363,
-      "velocity_ms": 234,
-      "heading": 37
+      "altitude_m": 11575,
+      "velocity_ms": 227,
+      "heading": 44
     },
     {
       "icao24": "343046",
       "callsign": "VLG4TJ",
       "origin": "Spain",
       "coords": [
-        -8.159,
-        34.153
+        -5.291,
+        35.809
       ],
-      "altitude_m": 10973,
-      "velocity_ms": 218,
-      "heading": 42
+      "altitude_m": 7148,
+      "velocity_ms": 187,
+      "heading": 46
     },
     {
-      "icao24": "345642",
-      "callsign": "VLG3134",
-      "origin": "Spain",
+      "icao24": "02012b",
+      "callsign": "MAC344",
+      "origin": "Morocco",
       "coords": [
-        -7.277,
-        33.4
+        -3.304,
+        35.758
       ],
-      "altitude_m": 10676,
-      "velocity_ms": 233,
+      "altitude_m": 10668,
+      "velocity_ms": 251,
       "heading": 214
     },
     {
-      "icao24": "020175",
-      "callsign": "MAC374",
+      "icao24": "02019b",
+      "callsign": "RAM751P",
       "origin": "Morocco",
       "coords": [
-        -6.335,
-        34.297
+        -6.657,
+        33.792
       ],
-      "altitude_m": 9220,
-      "velocity_ms": 230,
-      "heading": 191
+      "altitude_m": 6515,
+      "velocity_ms": 233,
+      "heading": 210
     },
     {
-      "icao24": "345344",
-      "callsign": "RSC4851",
-      "origin": "Spain",
-      "coords": [
-        -16.284,
-        28.463
-      ],
-      "altitude_m": 747,
-      "velocity_ms": 61,
-      "heading": 292
-    },
-    {
-      "icao24": "0200fb",
-      "callsign": "RAM271",
+      "icao24": "0200f8",
+      "callsign": "RAM240S",
       "origin": "Morocco",
       "coords": [
-        -5.998,
-        33.91
+        -7.107,
+        34.184
       ],
-      "altitude_m": 9662,
-      "velocity_ms": 246,
-      "heading": 232
-    },
-    {
-      "icao24": "02006f",
-      "callsign": "RAM635",
-      "origin": "Morocco",
-      "coords": [
-        -6.158,
-        34.748
-      ],
-      "altitude_m": 11278,
-      "velocity_ms": 240,
-      "heading": 215
+      "altitude_m": 6767,
+      "velocity_ms": 212,
+      "heading": 23
     },
     {
       "icao24": "e80468",
       "callsign": "TAM8079",
       "origin": "Chile",
       "coords": [
-        -13.813,
-        31.645
+        -15.646,
+        28.723
       ],
-      "altitude_m": 10660,
+      "altitude_m": 10668,
+      "velocity_ms": 251,
+      "heading": 206
+    },
+    {
+      "icao24": "e8045b",
+      "callsign": "TAM9453",
+      "origin": "Chile",
+      "coords": [
+        -8.35,
+        34.895
+      ],
+      "altitude_m": 10668,
       "velocity_ms": 253,
-      "heading": 215
+      "heading": 219
     },
     {
-      "icao24": "34644d",
-      "callsign": "IBS1631",
-      "origin": "Spain",
+      "icao24": "4b161f",
+      "callsign": "EDW204",
+      "origin": "Switzerland",
       "coords": [
-        -8.975,
-        35.561
+        -13.261,
+        29.534
       ],
-      "altitude_m": 11285,
-      "velocity_ms": 235,
-      "heading": 226
-    },
-    {
-      "icao24": "e48df5",
-      "callsign": "TAM8071",
-      "origin": "Brazil",
-      "coords": [
-        -10.724,
-        35.322
-      ],
-      "altitude_m": 9449,
-      "velocity_ms": 256,
-      "heading": 225
-    },
-    {
-      "icao24": "710dc1",
-      "callsign": "KNE1664",
-      "origin": "Saudi Arabia",
-      "coords": [
-        -2.896,
-        34.586
-      ],
-      "altitude_m": 10051,
-      "velocity_ms": 233,
-      "heading": 73
+      "altitude_m": 11278,
+      "velocity_ms": 228,
+      "heading": 219
     },
     {
       "icao24": "49514d",
-      "callsign": "TAP43M",
+      "callsign": "49514d",
       "origin": "Portugal",
       "coords": [
-        -11.076,
-        34.965
+        -13.601,
+        31.934
       ],
-      "altitude_m": 10668,
-      "velocity_ms": 240,
-      "heading": 216
+      "altitude_m": 10066,
+      "velocity_ms": 241,
+      "heading": 214
     },
     {
       "icao24": "495152",
       "callsign": "TAP1549",
       "origin": "Portugal",
       "coords": [
-        -14.578,
-        30.622
+        -16.061,
+        27.968
       ],
       "altitude_m": 10676,
-      "velocity_ms": 234,
+      "velocity_ms": 233,
       "heading": 206
     },
     {
-      "icao24": "3c0c0a",
-      "callsign": "LUA716X",
-      "origin": "Germany",
-      "coords": [
-        -5.919,
-        35.673
-      ],
-      "altitude_m": 11643,
-      "velocity_ms": 271,
-      "heading": 178
-    },
-    {
-      "icao24": "347498",
-      "callsign": "NAY8LE",
-      "origin": "Spain",
-      "coords": [
-        -16.324,
-        28.477
-      ],
-      "altitude_m": 533,
-      "velocity_ms": 64,
-      "heading": 290
-    },
-    {
-      "icao24": "347282",
-      "callsign": "NAY28SR",
-      "origin": "Spain",
-      "coords": [
-        -16.326,
-        28.573
-      ],
-      "altitude_m": 2515,
-      "velocity_ms": 101,
-      "heading": 77
-    },
-    {
-      "icao24": "346056",
-      "callsign": "NAY002P",
-      "origin": "Spain",
-      "coords": [
-        -16.458,
-        28.481
-      ],
-      "altitude_m": 2438,
-      "velocity_ms": 133,
-      "heading": 130
-    },
-    {
-      "icao24": "4d2186",
-      "callsign": "WMT2PM",
-      "origin": "Malta",
-      "coords": [
-        -4.964,
-        34.313
-      ],
-      "altitude_m": 10363,
-      "velocity_ms": 222,
-      "heading": 42
-    },
-    {
-      "icao24": "4cac36",
-      "callsign": "NOS2421",
+      "icao24": "4ca738",
+      "callsign": "RYR14MM",
       "origin": "Ireland",
       "coords": [
-        -4.373,
-        34.679
+        -5.739,
+        35.174
       ],
-      "altitude_m": 11582,
-      "velocity_ms": 216,
-      "heading": 39
+      "altitude_m": 10668,
+      "velocity_ms": 241,
+      "heading": 217
+    },
+    {
+      "icao24": "4cafb3",
+      "callsign": "RYR2PZ",
+      "origin": "Ireland",
+      "coords": [
+        -5.312,
+        33.448
+      ],
+      "altitude_m": 11278,
+      "velocity_ms": 229,
+      "heading": 240
+    },
+    {
+      "icao24": "4d251b",
+      "callsign": "RYR8RH",
+      "origin": "Malta",
+      "coords": [
+        -6.168,
+        34.744
+      ],
+      "altitude_m": 11278,
+      "velocity_ms": 241,
+      "heading": 215
+    },
+    {
+      "icao24": "4cae49",
+      "callsign": "RYR7DU",
+      "origin": "Ireland",
+      "coords": [
+        -12.299,
+        30.599
+      ],
+      "altitude_m": 11278,
+      "velocity_ms": 234,
+      "heading": 216
     }
-  ]
+  ],
+  "gdelt": [],
+  "fires": [
+    {
+      "id": "EONET_10245",
+      "title": "Wildfire in Portugal 1021445",
+      "date": "2024-08-13T19:00:00Z",
+      "coords": [
+        -17.01828024554491,
+        32.72837485746972
+      ]
+    }
+  ],
+  "internetHealth": {
+    "status": "nominal",
+    "alerts24h": 0,
+    "checkedAt": "2026-12-22T23:08:44.170Z",
+    "source": "IODA (Georgia Tech)"
+  }
 }

@@ -202,9 +202,93 @@ export function buildAllLayerGeoJSON(state) {
     region: n.region || null,
   })));
 
+  const agri = fc((s.agri?.ormva || []).map((o) => {
+    const sm = l.agriSoil?.[o.id];
+    return pt(o.coords, {
+      id: o.id,
+      type: 'agri',
+      name: pickName(o.name),
+      sub: `${o.crops} (${(o.area_ha / 1000).toFixed(0)}k ha)`,
+      soilMoisture: sm?.soilMoisture ?? null,
+      et0: sm?.et0 ?? null,
+      rain3d: sm?.rain3d ?? null,
+      region: o.region,
+    });
+  }));
+
+  const snowpack = fc((s.agri?.snowPeaks || []).map((p) => {
+    const sp = l.snowpack?.[p.id];
+    return pt(p.coords, {
+      id: p.id,
+      type: 'snowpack',
+      name: pickName(p.name),
+      sub: `${p.range} · Feeds ${p.feeds}`,
+      snowDepthCm: sp?.snowDepthCm ?? 0,
+      snowfall3dCm: sp?.snowfall3dCm ?? 0,
+      temp: sp?.temp ?? null,
+      region: p.region,
+    });
+  }));
+
+  const fires = fc((l.fires || []).map((f) => pt(f.coords, {
+    id: f.id,
+    type: 'fire',
+    name: f.title,
+    sub: f.date ? f.date.slice(0, 10) : 'Active Wildfire',
+  })));
+
+  const fisheries = fc((s.blueCyber?.fishingPorts || []).map((p) => pt(p.coords, {
+    id: p.id,
+    type: 'fisheries',
+    name: pickName(p.name),
+    role: p.role,
+    region: p.region,
+  })));
+
+  const ferries = fc((s.blueCyber?.ferries || []).map((f) => line(f.coords, {
+    id: f.id,
+    type: 'ferry',
+    name: pickName(f.name),
+  })));
+
+  const datacenters = fc((s.blueCyber?.datacenters || []).map((d) => pt(d.coords, {
+    id: d.id,
+    type: 'datacenter',
+    name: pickName(d.name),
+    sub: `${d.tier} · ${d.role}`,
+    region: d.region,
+  })));
+
+  const health = fc((s.social?.hospitals || []).map((h) => pt(h.coords, {
+    id: h.id,
+    type: 'health',
+    name: pickName(h.name),
+    sub: `${h.beds} beds · ${h.kind}`,
+    region: h.region,
+  })));
+
+  const borders = fc([
+    ...(s.social?.borders || []).map((b) => pt(b.coords, { id: b.id, type: 'border', name: pickName(b.name), sub: b.role, region: b.region })),
+    ...(s.social?.unesco || []).map((u) => pt(u.coords, { id: u.id, type: 'unesco', name: pickName(u.name), sub: u.role, region: u.region })),
+  ]);
+
+  const motorways = fc((s.social?.motorways || []).map((m) => line(m.coords, {
+    id: m.id,
+    type: 'motorway',
+    name: pickName(m.name),
+  })));
+
+  const gdelt = fc((l.gdelt || []).map((g) => pt(g.coords, {
+    id: g.id,
+    type: 'gdelt',
+    name: g.name,
+    sub: `GDELT 72h · ${g.count} mention(s)`,
+  })));
+
   return {
     dams, desalination, waterTransfers, quakes, eonet,
     solar, wind, pipelines, mining, industry,
     ports, rail, airports, flights, cables, cableNodes, hubs2030, newsGeo,
+    agri, snowpack, fires, fisheries, ferries, datacenters, health, borders, motorways, gdelt,
   };
 }

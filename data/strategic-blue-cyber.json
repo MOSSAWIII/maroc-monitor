@@ -1,0 +1,25 @@
+{
+  "fishingPorts": [
+    { "id": "fish-dakhla", "name": { "en": "Dakhla Pelagic & Octopus Hub", "fr": "Port de Pêche de Dakhla", "ar": "ميناء الصيد الداخلة" }, "coords": [-15.92, 23.68], "region": "MA-12", "role": "#1 Coastal Pelagic & Cephalopod Landing" },
+    { "id": "fish-laayoune", "name": { "en": "Laâyoune Fishing Port", "fr": "Port de Pêche de Laâyoune", "ar": "ميناء الصيد العيون" }, "coords": [-13.42, 27.09], "region": "MA-11", "role": "Major Atlantic Sardine & Pelagic Hub" },
+    { "id": "fish-tantan", "name": { "en": "Tan-Tan El Ouatia Port", "fr": "Port de Tan-Tan (El Ouatia)", "ar": "ميناء الصيد طانطان الوطية" }, "coords": [-11.34, 28.49], "region": "MA-10", "role": "Atlantic Canning & Cold-Chain Port" },
+    { "id": "fish-agadir", "name": { "en": "Agadir Fisheries Complex", "fr": "Complexe Halieutique d'Agadir", "ar": "مركب الصيد البحري أكادير" }, "coords": [-9.63, 30.42], "region": "MA-09", "role": "Cold Storage & Agri-Marine Export" },
+    { "id": "fish-safi", "name": { "en": "Safi Sardine Port", "fr": "Port de Pêche de Safi", "ar": "ميناء الصيد آسفي" }, "coords": [-9.25, 32.30], "region": "MA-07", "role": "Historic Sardine Canning Capital" },
+    { "id": "fish-essaouira", "name": { "en": "Essaouira Artisanal Port", "fr": "Port de Pêche d'Essaouira", "ar": "ميناء الصيد الصويرة" }, "coords": [-9.77, 31.50], "region": "MA-07", "role": "Artisanal & Coastal Fisheries" },
+    { "id": "fish-larache", "name": { "en": "Larache Fisheries Port", "fr": "Port de Pêche de Larache", "ar": "ميناء الصيد العرائش" }, "coords": [-6.15, 35.19], "region": "MA-01", "role": "North Atlantic Fisheries & Tuna" },
+    { "id": "fish-alhoceima", "name": { "en": "Al Hoceima Med Fishing Port", "fr": "Port de Pêche d'Al Hoceima", "ar": "ميناء الصيد الحسيمة" }, "coords": [-3.92, 35.25], "region": "MA-01", "role": "Alboran Sea Coastal Fisheries" }
+  ],
+  "ferries": [
+    { "id": "ferry-tm-alg", "name": { "en": "Tanger Med ↔ Algeciras Ferry", "fr": "Liaison Tanger Med ↔ Algésiras", "ar": "الخط البحري طنجة المتوسط ↔ الجزيرة الخضراء" }, "coords": [[-5.50, 35.89], [-5.44, 36.13]] },
+    { "id": "ferry-tv-tar", "name": { "en": "Tanger Ville ↔ Tarifa Fast Ferry", "fr": "Liaison Tanger Ville ↔ Tarifa", "ar": "الخط البحري طنجة المدينة ↔ طريفة" }, "coords": [[-5.80, 35.79], [-5.60, 36.01]] },
+    { "id": "ferry-nad-alm", "name": { "en": "Nador ↔ Almería Med Ferry", "fr": "Liaison Nador ↔ Almería", "ar": "الخط البحري الناظور ↔ ألميريا" }, "coords": [[-2.92, 35.26], [-2.46, 36.83]] }
+  ],
+  "datacenters": [
+    { "id": "dc-casix", "name": { "en": "CASIX & Casablanca Sovereign IXP", "fr": "CASIX & Hub IXP Casablanca", "ar": "نقطة تبادل الإنترنت الدار البيضاء" }, "coords": [-7.63, 33.54], "region": "MA-06", "tier": "IXP / Tier III", "role": "National Internet Exchange & Cloud Gateway" },
+    { "id": "dc-rabat", "name": { "en": "Rabat Technopolis Sovereign Cloud", "fr": "Cloud Souverain Technopolis Rabat", "ar": "السحابة السيادية تكنوبوليس الرباط" }, "coords": [-6.72, 33.99], "region": "MA-04", "tier": "Tier III+", "role": "GovCloud & Telecom Backbone" },
+    { "id": "dc-benguerir", "name": { "en": "UM6P Toubkal AI & Tier-IV DC", "fr": "Data Center Tier-IV UM6P Benguerir", "ar": "مركز البيانات فائق الأداء بن جرير" }, "coords": [-7.94, 32.22], "region": "MA-07", "tier": "Tier IV / HPC", "role": "3.15 PFLOPS AI Supercomputer" },
+    { "id": "dc-nouaceur", "name": { "en": "Nouaceur Financial & Cloud DC", "fr": "Data Center Financier Nouaceur", "ar": "مركز البيانات المالي النواصر" }, "coords": [-7.58, 33.37], "region": "MA-06", "tier": "Tier III+", "role": "Banking & Disaster Recovery Hub" },
+    { "id": "dc-nador", "name": { "en": "Nador Medusa Edge DC", "fr": "Edge Data Center Nador Medusa", "ar": "مركز البيانات الناظور ميدوسا" }, "coords": [-2.96, 35.22], "region": "MA-02", "tier": "Cable Edge", "role": "Mediterranean Low-Latency Gateway" },
+    { "id": "dc-dakhla", "name": { "en": "Dakhla 100% Renewable AI DC", "fr": "Data Center Vert Dakhla (Projet)", "ar": "مركز البيانات الأخضر الداخلة" }, "coords": [-15.90, 23.75], "region": "MA-12", "tier": "Green AI", "role": "Wind-Powered Sovereign Compute" }
+  ]
+}

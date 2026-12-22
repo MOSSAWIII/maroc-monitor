@@ -79,7 +79,7 @@ export async function ensureProvincesGeo() {
 }
 
 export async function loadStaticDatasets() {
-  const [regionsGeo, provincesIndex, meta, water, energy, industry, maritime, digital, hubs2030] =
+  const [regionsGeo, provincesIndex, meta, water, energy, industry, maritime, digital, hubs2030, agri, social, blueCyber, finance] =
     await Promise.all([
       fetch('./data/morocco-regions.geojson').then((r) => r.json()),
       fetch('./data/provinces-index.json').then((r) => r.json()),
@@ -90,6 +90,10 @@ export async function loadStaticDatasets() {
       fetch('./data/strategic-maritime.json').then((r) => r.json()),
       fetch('./data/strategic-digital.json').then((r) => r.json()),
       fetch('./data/strategic-2030.json').then((r) => r.json()),
+      fetch('./data/strategic-agri.json').then((r) => r.json()),
+      fetch('./data/strategic-social.json').then((r) => r.json()),
+      fetch('./data/strategic-blue-cyber.json').then((r) => r.json()),
+      fetch('./data/macro-finance.json').then((r) => r.json()),
     ]);
 
   // Attach numeric IDs for MapLibre feature-state hover/selection
@@ -107,6 +111,10 @@ export async function loadStaticDatasets() {
     maritime,
     digital,
     hubs2030: hubs2030.hubs2030,
+    agri,
+    social,
+    blueCyber,
+    finance,
   };
   emit('static');
 }
@@ -266,14 +274,67 @@ export async function refreshAllLiveFeeds() {
       }
     ).then((res) => { if (res) state.live.fx = res; }),
 
-    // 9. Static GitHub Actions Feeds (Geo-Tagged RSS, OpenSky Airspace, Daily History, World Bank 10y Macro)
+    // 9. Static GitHub Actions Feeds (Geo-Tagged RSS, OpenSky Airspace, GDELT, Fires, IODA, Daily History, World Bank Macro)
     fetch('./data/live-feeds.json')
       .then((r) => (r.ok ? r.json() : null))
       .then((snap) => {
         if (snap?.news) state.live.news = snap.news;
         if (snap?.flights) state.live.flights = snap.flights;
+        if (snap?.gdelt) state.live.gdelt = snap.gdelt;
+        if (snap?.fires) state.live.fires = snap.fires;
+        if (snap?.internetHealth) state.live.internetHealth = snap.internetHealth;
       })
       .catch(() => {}),
+
+    // 10. Open-Meteo Live Agri Soil Moisture & ET0 (9 ORMVA Perimeters)
+    (() => {
+      const ormva = state.staticData.agri?.ormva || [];
+      if (!ormva.length) return Promise.resolve();
+      const oLats = ormva.map((o) => o.coords[1]).join(',');
+      const oLngs = ormva.map((o) => o.coords[0]).join(',');
+      return fetchJsonWithTimeout(
+        `https://api.open-meteo.com/v1/forecast?latitude=${oLats}&longitude=${oLngs}&current=soil_moisture_0_to_1cm,temperature_2m&daily=et0_fao_evapotranspiration,precipitation_sum&forecast_days=3&timezone=Africa/Casablanca`
+      ).then(({ data }) => {
+        const arr = Array.isArray(data) ? data : [data];
+        const out = {};
+        ormva.forEach((o, i) => {
+          const item = arr[i];
+          if (item) {
+            out[o.id] = {
+              soilMoisture: item.current?.soil_moisture_0_to_1cm ?? null,
+              et0: item.daily?.et0_fao_evapotranspiration?.[0] ?? null,
+              rain3d: (item.daily?.precipitation_sum || []).reduce((a, b) => a + (b || 0), 0),
+            };
+          }
+        });
+        state.live.agriSoil = out;
+      }).catch(() => {});
+    })(),
+
+    // 11. Open-Meteo Live Atlas Snowpack Depth (6 High/Middle Atlas & Rif Peaks)
+    (() => {
+      const peaks = state.staticData.agri?.snowPeaks || [];
+      if (!peaks.length) return Promise.resolve();
+      const pLats = peaks.map((p) => p.coords[1]).join(',');
+      const pLngs = peaks.map((p) => p.coords[0]).join(',');
+      return fetchJsonWithTimeout(
+        `https://api.open-meteo.com/v1/forecast?latitude=${pLats}&longitude=${pLngs}&current=temperature_2m,snow_depth&daily=snowfall_sum&forecast_days=3&timezone=Africa/Casablanca`
+      ).then(({ data }) => {
+        const arr = Array.isArray(data) ? data : [data];
+        const out = {};
+        peaks.forEach((p, i) => {
+          const item = arr[i];
+          if (item) {
+            out[p.id] = {
+              temp: item.current?.temperature_2m ?? null,
+              snowDepthCm: typeof item.current?.snow_depth === 'number' ? Math.round(item.current.snow_depth * 100) : 0,
+              snowfall3dCm: Number(((item.daily?.snowfall_sum || []).reduce((a, b) => a + (b || 0), 0)).toFixed(1)),
+            };
+          }
+        });
+        state.live.snowpack = out;
+      }).catch(() => {});
+    })(),
 
     fetch('./data/history.json')
       .then((r) => (r.ok ? r.json() : null))

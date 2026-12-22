@@ -1,0 +1,22 @@
+{
+  "updatedAt": "2026-12-22",
+  "source": "Bank Al-Maghrib / Casablanca Stock Exchange / Office des Changes",
+  "monetary": {
+    "policyRatePct": 2.25,
+    "inflationCpiPct": 1.6,
+    "fxReservesMonths": 5.4,
+    "masiIndex": 16840,
+    "masiYtdPct": 14.2
+  },
+  "exports": [
+    { "id": "auto", "label": { "en": "Automotive", "fr": "Automobile", "ar": "صناعة السيارات" }, "valueUsdB": 15.8, "sharePct": 34, "color": "#818CF8" },
+    { "id": "ocp", "label": { "en": "Phosphates & Derivatives", "fr": "Phosphates & Dérivés", "ar": "الفوسفاط ومشتقاته" }, "valueUsdB": 8.9, "sharePct": 19, "color": "#C084FC" },
+    { "id": "agri", "label": { "en": "Agriculture & Agri-Food", "fr": "Agriculture & Agroalimentaire", "ar": "الفلاحة والصناعة الغذائية" }, "valueUsdB": 8.4, "sharePct": 18, "color": "#84CC16" },
+    { "id": "textile", "label": { "en": "Textiles & Leather", "fr": "Textile & Cuir", "ar": "النسيج والجلد" }, "valueUsdB": 4.6, "sharePct": 10, "color": "#F59E0B" },
+    { "id": "aero", "label": { "en": "Aerospace", "fr": "Aéronautique", "ar": "صناعة الطيران" }, "valueUsdB": 2.6, "sharePct": 6, "color": "#38BDF8" }
+  ],
+  "inflows": {
+    "tourismArrivalsM": 17.4,
+    "mreRemittancesUsdB": 11.8
+  }
+}

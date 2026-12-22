@@ -1,0 +1,34 @@
+{
+  "hospitals": [
+    { "id": "chu-tanger", "name": { "en": "CHU Mohammed VI Tangier", "fr": "CHU Mohammed VI Tanger", "ar": "المستشفى الجامعي طنجة" }, "coords": [-5.88, 35.72], "region": "MA-01", "beds": 797, "kind": "CHU" },
+    { "id": "chu-oujda", "name": { "en": "CHU Mohammed VI Oujda", "fr": "CHU Mohammed VI Oujda", "ar": "المستشفى الجامعي وجدة" }, "coords": [-1.90, 34.66], "region": "MA-02", "beds": 653, "kind": "CHU" },
+    { "id": "chu-fes", "name": { "en": "CHU Hassan II Fès", "fr": "CHU Hassan II Fès", "ar": "المستشفى الجامعي الحسن الثاني فاس" }, "coords": [-4.96, 34.00], "region": "MA-03", "beds": 880, "kind": "CHU" },
+    { "id": "chu-rabat", "name": { "en": "CHU Ibn Sina Rabat (New Tower)", "fr": "CHU Ibn Sina Rabat (Nouveau)", "ar": "المستشفى الجامعي ابن سينا الرباط" }, "coords": [-6.85, 33.99], "region": "MA-04", "beds": 1044, "kind": "CHU" },
+    { "id": "chu-benimellal", "name": { "en": "CHU Béni Mellal (Planned)", "fr": "CHU Béni Mellal (Projet)", "ar": "المستشفى الجامعي بني ملال" }, "coords": [-6.36, 32.34], "region": "MA-05", "beds": 520, "kind": "CHU" },
+    { "id": "chu-casa", "name": { "en": "CHU Ibn Rochd Casablanca", "fr": "CHU Ibn Rochd Casablanca", "ar": "المستشفى الجامعي ابن رشد الدار البيضاء" }, "coords": [-7.62, 33.58], "region": "MA-06", "beds": 1685, "kind": "CHU" },
+    { "id": "chu-marrakech", "name": { "en": "CHU Mohammed VI Marrakech", "fr": "CHU Mohammed VI Marrakech", "ar": "المستشفى الجامعي مراكش" }, "coords": [-8.01, 31.65], "region": "MA-07", "beds": 1548, "kind": "CHU" },
+    { "id": "chu-errachidia", "name": { "en": "CHU Errachidia (Under Construction)", "fr": "CHU Errachidia (En chantier)", "ar": "المستشفى الجامعي الرشيدية" }, "coords": [-4.42, 31.93], "region": "MA-08", "beds": 500, "kind": "CHU" },
+    { "id": "chu-agadir", "name": { "en": "CHU Souss-Massa Agadir", "fr": "CHU Souss-Massa Agadir", "ar": "المستشفى الجامعي أكادير" }, "coords": [-9.54, 30.40], "region": "MA-09", "beds": 867, "kind": "CHU" },
+    { "id": "chu-guelmim", "name": { "en": "CHU Guelmim (Planned)", "fr": "CHU Guelmim (Projet)", "ar": "المستشفى الجامعي كلميم" }, "coords": [-10.06, 28.99], "region": "MA-10", "beds": 350, "kind": "CHU" },
+    { "id": "chu-laayoune", "name": { "en": "CHU Laâyoune", "fr": "CHU Laâyoune", "ar": "المستشفى الجامعي العيون" }, "coords": [-13.18, 27.14], "region": "MA-11", "beds": 500, "kind": "CHU" },
+    { "id": "chu-dakhla", "name": { "en": "Mohammed VI Health Hub Dakhla", "fr": "Pôle Santé Mohammed VI Dakhla", "ar": "قطب الصحة محمد السادس الداخلة" }, "coords": [-15.93, 23.72], "region": "MA-12", "beds": 300, "kind": "CHU" }
+  ],
+  "borders": [
+    { "id": "gate-guerguerat", "name": { "en": "El Guerguerat Saharan Trade Gate", "fr": "Poste Frontalier El Guerguerat", "ar": "معبر الكركرات التجاري" }, "coords": [-16.95, 21.43], "region": "MA-12", "role": "Morocco–West Africa Commercial Axis" },
+    { "id": "gate-tangermed-pax", "name": { "en": "Tanger Med Passenger (Marhaba)", "fr": "Tanger Med Passagers (Marhaba)", "ar": "طنجة المتوسط للمسافرين (مرحبا)" }, "coords": [-5.50, 35.89], "region": "MA-01", "role": "3M+ Annual Diaspora & Ferry Crossings" },
+    { "id": "gate-babsebta", "name": { "en": "Bab Sebta Crossing", "fr": "Passage Bab Sebta", "ar": "معبر باب سبتة" }, "coords": [-5.34, 35.87], "region": "MA-01", "role": "Northern Mediterranean Crossing" },
+    { "id": "gate-benienzar", "name": { "en": "Beni Enzar Crossing", "fr": "Passage Beni Enzar", "ar": "معبر بني أنصار" }, "coords": [-2.93, 35.27], "region": "MA-02", "role": "Oriental Mediterranean Crossing" }
+  ],
+  "unesco": [
+    { "id": "unesco-fes", "name": { "en": "Medina of Fez (UNESCO)", "fr": "Médina de Fès (UNESCO)", "ar": "المدينة العتيقة لفاس (يونسكو)" }, "coords": [-4.97, 34.06], "region": "MA-03", "role": "UNESCO World Heritage (1981)" },
+    { "id": "unesco-marrakech", "name": { "en": "Medina of Marrakech (UNESCO)", "fr": "Médina de Marrakech (UNESCO)", "ar": "المدينة العتيقة لمراكش (يونسكو)" }, "coords": [-7.99, 31.63], "region": "MA-07", "role": "UNESCO World Heritage (1985)" },
+    { "id": "unesco-aitbenhaddou", "name": { "en": "Ksar of Aït-Ben-Haddou (UNESCO)", "fr": "Ksar d'Aït-Ben-Haddou (UNESCO)", "ar": "قصر آيت بن حدو (يونسكو)" }, "coords": [-7.13, 31.05], "region": "MA-08", "role": "UNESCO World Heritage (1987)" },
+    { "id": "unesco-volubilis", "name": { "en": "Volubilis Archaeological Site (UNESCO)", "fr": "Site Archéologique de Volubilis (UNESCO)", "ar": "موقع وليلي الأثري (يونسكو)" }, "coords": [-5.55, 34.07], "region": "MA-03", "role": "UNESCO World Heritage (1997)" },
+    { "id": "unesco-rabat", "name": { "en": "Rabat Modern Capital & Historic City (UNESCO)", "fr": "Rabat, Capitale Moderne et Historique (UNESCO)", "ar": "الرباط العاصمة الحديثة والتاريخية (يونسكو)" }, "coords": [-6.83, 34.02], "region": "MA-04", "role": "UNESCO World Heritage (2012)" },
+    { "id": "unesco-essaouira", "name": { "en": "Medina of Essaouira (UNESCO)", "fr": "Médina d'Essaouira (UNESCO)", "ar": "المدينة العتيقة للصويرة (يونسكو)" }, "coords": [-9.77, 31.51], "region": "MA-07", "role": "UNESCO World Heritage (2001)" }
+  ],
+  "motorways": [
+    { "id": "adm-atlantic", "name": { "en": "ADM Atlantic Spine (Tangier–Casablanca–Agadir)", "fr": "Autoroute Atlantique (Tanger–Casa–Agadir)", "ar": "الطريق السيار الأطلسي (طنجة-الدار البيضاء-أكادير)" }, "coords": [[-5.82, 35.76], [-6.58, 34.26], [-6.84, 34.00], [-7.59, 33.57], [-7.99, 31.63], [-9.58, 30.42]] },
+    { "id": "adm-east", "name": { "en": "ADM East–West Axis (Rabat–Fès–Oujda)", "fr": "Autoroute Est-Ouest (Rabat–Fès–Oujda)", "ar": "الطريق السيار شرق-غرب (الرباط-فاس-وجدة)" }, "coords": [[-6.84, 34.00], [-5.55, 33.89], [-5.00, 34.03], [-4.01, 34.21], [-1.91, 34.68]] }
+  ]
+}

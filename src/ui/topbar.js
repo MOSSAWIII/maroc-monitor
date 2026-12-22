@@ -49,6 +49,22 @@ function buildSearchIndex() {
     items.push({ label: `${a.id} — ${pickName(a.name)}`, tag: t('tag.airport'), coords: a.coords, entity: { type: 'airport', id: a.id, name: pickName(a.name), regionCode: a.region, coords: a.coords, props: { ...a, type: 'airport' } } });
   });
 
+  (s.agri?.ormva || []).forEach((o) => {
+    items.push({ label: pickName(o.name), tag: t('tag.agri'), coords: o.coords, entity: { type: 'agri', id: o.id, name: pickName(o.name), regionCode: o.region, coords: o.coords, props: { ...o, type: 'agri' } } });
+  });
+
+  (s.agri?.snowPeaks || []).forEach((p) => {
+    items.push({ label: pickName(p.name), tag: t('tag.snow'), coords: p.coords, entity: { type: 'snowpack', id: p.id, name: pickName(p.name), regionCode: p.region, coords: p.coords, props: { ...p, type: 'snowpack' } } });
+  });
+
+  (s.social?.hospitals || []).forEach((h) => {
+    items.push({ label: pickName(h.name), tag: t('tag.health'), coords: h.coords, entity: { type: 'health', id: h.id, name: pickName(h.name), regionCode: h.region, coords: h.coords, props: { ...h, type: 'health' } } });
+  });
+
+  (s.blueCyber?.datacenters || []).forEach((d) => {
+    items.push({ label: pickName(d.name), tag: t('tag.cyber'), coords: d.coords, entity: { type: 'datacenter', id: d.id, name: pickName(d.name), regionCode: d.region, coords: d.coords, props: { ...d, type: 'datacenter' } } });
+  });
+
   return items;
 }
 

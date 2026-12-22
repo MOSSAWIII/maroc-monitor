@@ -27,6 +27,14 @@ function getLayerCount(id) {
     case 'cables': return (s.digital?.cables?.length || 0) + (s.digital?.landings?.length || 0);
     case 'hubs2030': return s.hubs2030?.length || 0;
     case 'newsGeo': return (l.news || []).filter((n) => Array.isArray(n.coords)).length;
+    case 'agri': return s.agri?.ormva?.length || 0;
+    case 'snowpack': return s.agri?.snowPeaks?.length || 0;
+    case 'fires': return l.fires?.length || 0;
+    case 'fisheries': return (s.blueCyber?.fishingPorts?.length || 0) + (s.blueCyber?.ferries?.length || 0);
+    case 'datacenters': return s.blueCyber?.datacenters?.length || 0;
+    case 'health': return s.social?.hospitals?.length || 0;
+    case 'borders': return (s.social?.borders?.length || 0) + (s.social?.unesco?.length || 0);
+    case 'gdelt': return l.gdelt?.length || 0;
     default: return 0;
   }
 }

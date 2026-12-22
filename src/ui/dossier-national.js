@@ -1,9 +1,10 @@
 import { state, setSelected, emit } from '../state/store.js';
 import { t, pickName, fmtNum } from '../i18n/index.js';
 import { flyToCoords } from '../map/engine.js';
-import { SOVEREIGNTY_CHAINS, TARGETS_2030 } from '../config/chains.js';
+import { SOVEREIGNTY_CHAINS } from '../config/chains.js';
 import { escapeHtml, safeHttpsUrl } from '../utils/sanitize.js';
 import { renderSparklineSvg } from './sparkline.js';
+import { buildStrategySectionsHtml } from './dossier-strategy.js';
 
 function deduplicateNews(rawNews) {
   const seen = new Set();
@@ -95,71 +96,7 @@ export function renderNationalView(body, ui, rerender) {
       <button class="d-tab ${tab === 'regions' ? 'active' : ''}" type="button" data-dtab="regions">${escapeHtml(t('tab.regions'))}</button>
     </div>
 
-    ${showStrategy ? `
-      <div>
-        <div class="sec-hdr"><span class="sec-title">${escapeHtml(t('sec.chains'))}</span></div>
-        <div class="asset-list" id="chains-list">
-          ${SOVEREIGNTY_CHAINS.map((c, i) => `
-            <button class="alert-card info" type="button" data-chain-idx="${i}">
-              <div class="alert-top">
-                <span class="alert-badge">${escapeHtml(pickName(c.tag))}</span>
-                <span class="alert-src">${c.layers.length} ${escapeHtml(t('kpi.layers'))}</span>
-              </div>
-              <div class="alert-msg">${escapeHtml(pickName(c.name))}</div>
-              <div class="alert-meta">${escapeHtml(c.riskCheck(state))}</div>
-            </button>
-          `).join('')}
-        </div>
-      </div>
-
-      <div>
-        <div class="sec-hdr"><span class="sec-title">${escapeHtml(t('sec.targets2030'))}</span></div>
-        <div class="asset-list" id="targets-2030-list">
-          ${TARGETS_2030.map((tg) => {
-            const pct = Math.min(100, Math.round((tg.current / tg.target) * 100));
-            return `
-              <div class="kpi-card">
-                <div class="dam-gauge-wrap">
-                  <div class="dam-gauge-top">
-                    <span style="font-size:11.5px;font-weight:600">${escapeHtml(pickName(tg.label))}</span>
-                    <span class="tabular" style="font-family:var(--mono);font-size:11px;color:${tg.color}">${tg.current} / ${tg.target} ${escapeHtml(tg.unit)}</span>
-                  </div>
-                  <div class="dam-gauge-track"><div class="dam-gauge-fill" style="width:${pct}%;background:${tg.color}"></div></div>
-                  <div class="kpi-sub">${escapeHtml(pickName(tg.note))} (${pct}%)</div>
-                </div>
-              </div>
-            `;
-          }).join('')}
-        </div>
-      </div>
-
-      ${state.live.macro?.series ? `
-      <div>
-        <div class="sec-hdr"><span class="sec-title">${escapeHtml(t('sec.macro'))}</span></div>
-        <div class="asset-list" id="macro-wb-list">
-          ${Object.entries(state.live.macro.series).map(([k, s]) => {
-            const last = s.points?.[s.points.length - 1];
-            return `
-              <div class="spark-box">
-                <div class="dam-gauge-top" style="margin-bottom:4px">
-                  <span style="font-size:11px;font-weight:600">${escapeHtml(s.label)}</span>
-                  <span class="tabular" style="font-family:var(--mono);font-size:11.5px;color:var(--accent)">${last ? `${last.value}${escapeHtml(s.unit)} (${last.year})` : '—'}</span>
-                </div>
-                <div id="wb-spark-${escapeHtml(k)}"></div>
-              </div>
-            `;
-          }).join('')}
-        </div>
-      </div>` : ''}
-
-      ${state.live.history?.length ? `
-      <div>
-        <div class="sec-hdr"><span class="sec-title">${escapeHtml(t('sec.history'))} (${state.live.history.length}d)</span></div>
-        <div class="kpi-card" id="history-summary">
-          <div class="kpi-sub">${escapeHtml(state.live.history[state.live.history.length - 1].date)} · ${escapeHtml(t('kpi.dams'))}: ${state.live.history[state.live.history.length - 1].avgDamFill ?? '—'}% · ✈ ${state.live.history[state.live.history.length - 1].flights ?? 0}</div>
-        </div>
-      </div>` : ''}
-    ` : ''}
+    ${showStrategy ? buildStrategySectionsHtml() : ''}
 
     ${showKpis ? `
     <div id="daily-brief-card" class="brief-card">

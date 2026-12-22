@@ -22,6 +22,10 @@ export const state = {
     maritime: null,
     digital: null,
     hubs2030: null,
+    agri: null,
+    social: null,
+    blueCyber: null,
+    finance: null,
   },
   live: {
     dams: [],
@@ -30,11 +34,16 @@ export const state = {
     dust: {},         // keyed by region code
     marine: {},       // keyed by port id
     flood: {},        // keyed by basin id
+    agriSoil: {},     // keyed by ormva id
+    snowpack: {},     // keyed by snow peak id
     quakes: [],
     eonet: [],
     fx: null,
     news: [],
     flights: [],
+    gdelt: [],
+    fires: [],
+    internetHealth: null,
     history: [],
     macro: null,
   },

@@ -2,6 +2,7 @@ export const INTERACTIVE_POINT_LAYERS = [
   'layer-dams', 'layer-desalination', 'layer-quakes', 'layer-eonet',
   'layer-solar', 'layer-wind', 'layer-mining', 'layer-industry',
   'layer-ports', 'layer-airports', 'layer-flights', 'layer-cableNodes', 'layer-hubs2030', 'layer-newsGeo',
+  'layer-agri', 'layer-snowpack', 'layer-fires', 'layer-fisheries', 'layer-datacenters', 'layer-health', 'layer-borders', 'layer-gdelt',
 ];
 
 export const LAYER_VISIBILITY_MAP = {
@@ -10,6 +11,9 @@ export const LAYER_VISIBILITY_MAP = {
   waterTransfers: ['layer-waterTransfers'],
   quakes: ['layer-quakes', 'layer-quakes-pulse'],
   eonet: ['layer-eonet', 'layer-eonet-pulse'],
+  agri: ['layer-agri'],
+  snowpack: ['layer-snowpack'],
+  fires: ['layer-fires'],
   solar: ['layer-solar'],
   wind: ['layer-wind'],
   pipelines: ['layer-pipelines'],
@@ -20,8 +24,13 @@ export const LAYER_VISIBILITY_MAP = {
   airports: ['layer-airports'],
   flights: ['layer-flights'],
   cables: ['layer-cables', 'layer-cables-glow', 'layer-cableNodes'],
+  fisheries: ['layer-fisheries', 'layer-ferries'],
+  datacenters: ['layer-datacenters'],
   hubs2030: ['layer-hubs2030'],
   newsGeo: ['layer-newsGeo'],
+  health: ['layer-health'],
+  borders: ['layer-borders', 'layer-motorways'],
+  gdelt: ['layer-gdelt'],
 };
 
 export function getChoroplethFillExpr(choropleth, theme) {
@@ -69,6 +78,7 @@ export function wireAllSourcesAndLayers(map, state) {
     'admin', 'influence', 'dams', 'desalination', 'waterTransfers', 'quakes', 'eonet',
     'solar', 'wind', 'pipelines', 'mining', 'industry',
     'ports', 'rail', 'airports', 'flights', 'cables', 'cableNodes', 'hubs2030', 'newsGeo',
+    'agri', 'snowpack', 'fires', 'fisheries', 'ferries', 'datacenters', 'health', 'borders', 'motorways', 'gdelt',
   ];
   sources.forEach((id) => {
     if (!map.getSource(id)) map.addSource(id, { type: 'geojson', data: empty });
@@ -139,6 +149,16 @@ export function wireAllSourcesAndLayers(map, state) {
   map.addLayer({ id: 'layer-cableNodes', type: 'circle', source: 'cableNodes', paint: { 'circle-radius': 7, 'circle-color': '#A78BFA', 'circle-stroke-color': '#F5F3FF', 'circle-stroke-width': 1.6 } });
   map.addLayer({ id: 'layer-hubs2030', type: 'circle', source: 'hubs2030', paint: { 'circle-radius': 8.5, 'circle-color': '#10B981', 'circle-stroke-color': '#ECFDF5', 'circle-stroke-width': 1.8 } });
   map.addLayer({ id: 'layer-newsGeo', type: 'circle', source: 'newsGeo', paint: { 'circle-radius': 7, 'circle-color': '#F472B6', 'circle-stroke-color': '#FDF2F8', 'circle-stroke-width': 1.6 } });
+  map.addLayer({ id: 'layer-ferries', type: 'line', source: 'ferries', paint: { 'line-color': '#0284C7', 'line-width': 2.2, 'line-dasharray': [2, 2] } });
+  map.addLayer({ id: 'layer-motorways', type: 'line', source: 'motorways', paint: { 'line-color': '#F97316', 'line-width': 2.2, 'line-opacity': 0.85 } });
+  map.addLayer({ id: 'layer-agri', type: 'circle', source: 'agri', paint: { 'circle-radius': 8, 'circle-color': '#84CC16', 'circle-stroke-color': '#09131D', 'circle-stroke-width': 1.6 } });
+  map.addLayer({ id: 'layer-snowpack', type: 'circle', source: 'snowpack', paint: { 'circle-radius': 7.5, 'circle-color': '#E0F2FE', 'circle-stroke-color': '#0284C7', 'circle-stroke-width': 1.8 } });
+  map.addLayer({ id: 'layer-fires', type: 'circle', source: 'fires', paint: { 'circle-radius': 8.5, 'circle-color': 'rgba(249, 115, 22, 0.5)', 'circle-stroke-color': '#F97316', 'circle-stroke-width': 2 } });
+  map.addLayer({ id: 'layer-fisheries', type: 'circle', source: 'fisheries', paint: { 'circle-radius': 6.5, 'circle-color': '#0284C7', 'circle-stroke-color': '#E0F2FE', 'circle-stroke-width': 1.5 } });
+  map.addLayer({ id: 'layer-datacenters', type: 'circle', source: 'datacenters', paint: { 'circle-radius': 7.5, 'circle-color': '#6366F1', 'circle-stroke-color': '#EEF2FF', 'circle-stroke-width': 1.6 } });
+  map.addLayer({ id: 'layer-health', type: 'circle', source: 'health', paint: { 'circle-radius': 7, 'circle-color': '#EC4899', 'circle-stroke-color': '#FDF2F8', 'circle-stroke-width': 1.6 } });
+  map.addLayer({ id: 'layer-borders', type: 'circle', source: 'borders', paint: { 'circle-radius': 7, 'circle-color': '#F97316', 'circle-stroke-color': '#09131D', 'circle-stroke-width': 1.6 } });
+  map.addLayer({ id: 'layer-gdelt', type: 'circle', source: 'gdelt', paint: { 'circle-radius': 7.5, 'circle-color': 'rgba(239, 68, 68, 0.45)', 'circle-stroke-color': '#EF4444', 'circle-stroke-width': 1.8 } });
 
   // Zoom-dependent halo labels for major dams & ports (requires basemap glyphs)
   if (map.getStyle()?.glyphs) {

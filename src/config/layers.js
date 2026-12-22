@@ -46,6 +46,33 @@ export const LAYER_DEFS = [
     live: true,
     label: { en: 'Wildfires & Hazards (NASA)', fr: 'Feux & Aléas (NASA EONET)', ar: 'الحرائق والمخاطر (ناسا)' },
   },
+  {
+    id: 'agri',
+    group: 'water',
+    lenses: ['water'],
+    geom: 'point',
+    color: '#84CC16',
+    live: true,
+    label: { en: 'ORMVA Agri & Soil Moisture', fr: 'Agriculture ORMVA & Sol Live', ar: 'المدارات الفلاحية ورطوبة التربة' },
+  },
+  {
+    id: 'snowpack',
+    group: 'water',
+    lenses: ['water'],
+    geom: 'point',
+    color: '#E0F2FE',
+    live: true,
+    label: { en: 'Atlas Snowpack Water Towers', fr: 'Neige Atlas (Châteaux d’Eau)', ar: 'ثلوج الأطلس (خزانات المياه)' },
+  },
+  {
+    id: 'fires',
+    group: 'water',
+    lenses: ['water'],
+    geom: 'point',
+    color: '#F97316',
+    live: true,
+    label: { en: 'Active Wildfires (Thermal)', fr: 'Feux Actifs (Thermique)', ar: 'الحرائق النشطة' },
+  },
 
   // LENS 2: ENERGY, MINING & INDUSTRY
   {
@@ -140,6 +167,24 @@ export const LAYER_DEFS = [
     live: false,
     label: { en: 'Subsea Fiber Cables & Toubkal HPC', fr: 'Câbles Sous-Marins & Toubkal HPC', ar: 'الكابلات البحرية وتوبقال' },
   },
+  {
+    id: 'fisheries',
+    group: 'maritime',
+    lenses: ['maritime'],
+    geom: 'point',
+    color: '#0284C7',
+    live: false,
+    label: { en: 'Blue Economy, Fisheries & Ferries', fr: 'Économie Bleue, Pêche & Ferries', ar: 'الاقتصاد الأزرق والصيد والعبّارات' },
+  },
+  {
+    id: 'datacenters',
+    group: 'maritime',
+    lenses: ['maritime'],
+    geom: 'point',
+    color: '#6366F1',
+    live: true,
+    label: { en: 'Sovereign Data Centers & IXP', fr: 'Data Centers Souverains & IXP', ar: 'مراكز البيانات السيادية' },
+  },
 
   // LENS 4: TERRITORIAL & 2030
   {
@@ -159,6 +204,33 @@ export const LAYER_DEFS = [
     color: '#F472B6',
     live: true,
     label: { en: 'Geolocated Morocco News', fr: 'Actualités Géolocalisées (RSS)', ar: 'الأخبار الموطنة على الخريطة' },
+  },
+  {
+    id: 'health',
+    group: 'territorial',
+    lenses: ['territorial'],
+    geom: 'point',
+    color: '#EC4899',
+    live: false,
+    label: { en: 'CHU Hospitals & Human Capital', fr: 'CHU & Capital Humain', ar: 'المستشفيات الجامعية والرأسمال البشري' },
+  },
+  {
+    id: 'borders',
+    group: 'territorial',
+    lenses: ['territorial'],
+    geom: 'point',
+    color: '#F97316',
+    live: false,
+    label: { en: 'Borders, ADM Motorways & UNESCO', fr: 'Frontières, Autoroutes ADM & UNESCO', ar: 'المعابر والطرق السيارة واليونسكو' },
+  },
+  {
+    id: 'gdelt',
+    group: 'territorial',
+    lenses: ['territorial'],
+    geom: 'point',
+    color: '#EF4444',
+    live: true,
+    label: { en: 'GDELT Geopolitical & Civic OSINT', fr: 'OSINT Géopolitique & Civique (GDELT)', ar: 'الأحداث الجيوسياسية (GDELT)' },
   },
 ];
 

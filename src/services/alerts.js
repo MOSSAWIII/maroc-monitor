@@ -107,7 +107,38 @@ export function computeAlerts(state) {
     }
   }
 
-  // 6. NASA EONET Active Natural Hazards
+  // 6. Agricultural Soil Drought Stress (ORMVA soil moisture < 0.12 m³/m³ & ET0 > 4.5 mm)
+  for (const o of state.staticData.agri?.ormva || []) {
+    const sm = state.live.agriSoil?.[o.id];
+    if (sm && typeof sm.soilMoisture === 'number' && sm.soilMoisture < 0.12 && (sm.et0 ?? 0) >= 4.5) {
+      alerts.push({
+        severity: 'warn',
+        badge: 'AGRI STRESS',
+        title: `${pickName(o.name)} · ET0 ${sm.et0.toFixed(1)} mm`,
+        meta: `Soil moisture ${(sm.soilMoisture * 100).toFixed(0)}% · ${o.crops}`,
+        source: 'Open-Meteo Agri [LIVE]',
+        coords: o.coords,
+        entity: { type: 'agri', id: o.id, coords: o.coords, data: o },
+        rank: 68,
+      });
+    }
+  }
+
+  // 7. Internet / BGP Outage Anomaly (IODA Morocco)
+  if (state.live.internetHealth?.alerts24h > 0) {
+    alerts.push({
+      severity: 'warn',
+      badge: 'INTERNET / BGP',
+      title: `Morocco BGP/IODA: ${state.live.internetHealth.alerts24h} alert(s) (24h)`,
+      meta: state.live.internetHealth.source || 'IODA',
+      source: 'IODA [LIVE]',
+      coords: [-7.63, 33.54],
+      entity: { type: 'datacenter', id: 'dc-casix', coords: [-7.63, 33.54], data: state.staticData.blueCyber?.datacenters?.[0] },
+      rank: 78,
+    });
+  }
+
+  // 8. NASA EONET Active Natural Hazards
   for (const ev of state.live.eonet || []) {
     alerts.push({
       severity: 'warn',

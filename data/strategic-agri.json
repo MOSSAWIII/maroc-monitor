@@ -1,0 +1,21 @@
+{
+  "ormva": [
+    { "id": "ormva-gharb", "name": { "en": "Gharb Irrigated Perimeter", "fr": "Périmètre du Gharb", "ar": "المدار السقوي الغرب" }, "coords": [-6.15, 34.42], "region": "MA-04", "basin": "sebou", "area_ha": 114000, "crops": "Sugar, Citrus, Rice, Cereals" },
+    { "id": "ormva-doukkala", "name": { "en": "Doukkala Irrigated Perimeter", "fr": "Périmètre des Doukkala", "ar": "المدار السقوي دكالة" }, "coords": [-8.35, 32.78], "region": "MA-06", "basin": "oum-er-rbia", "area_ha": 96000, "crops": "Sugar Beet, Dairy, Cereals" },
+    { "id": "ormva-tadla", "name": { "en": "Tadla Irrigated Perimeter", "fr": "Périmètre du Tadla", "ar": "المدار السقوي تادلة" }, "coords": [-6.68, 32.38], "region": "MA-05", "basin": "oum-er-rbia", "area_ha": 109000, "crops": "Olives, Citrus, Alfalfa, Cereals" },
+    { "id": "ormva-souss", "name": { "en": "Souss-Massa Agri-Export Belt", "fr": "Bassin Primeurs Souss-Massa", "ar": "حوض سوس ماسة الفلاحي" }, "coords": [-9.18, 30.28], "region": "MA-09", "basin": "souss-massa", "area_ha": 65000, "crops": "Tomatoes, Citrus, Berries (Desal-fed)" },
+    { "id": "ormva-loukkos", "name": { "en": "Loukkos Irrigated Perimeter", "fr": "Périmètre du Loukkos", "ar": "المدار السقوي اللوكوس" }, "coords": [-5.98, 35.06], "region": "MA-01", "basin": "loukkos", "area_ha": 35000, "crops": "Berries, Avocado, Sugar, Market Crops" },
+    { "id": "ormva-moulouya", "name": { "en": "Moulouya Irrigated Perimeter", "fr": "Périmètre de la Moulouya", "ar": "المدار السقوي ملوية" }, "coords": [-2.42, 34.95], "region": "MA-02", "basin": "moulouya", "area_ha": 70000, "crops": "Citrus (Berkane), Olives, Cereals" },
+    { "id": "ormva-haouz", "name": { "en": "Haouz Irrigated Perimeter", "fr": "Périmètre du Haouz", "ar": "المدار السقوي الحوز" }, "coords": [-7.95, 31.52], "region": "MA-07", "basin": "tensift", "area_ha": 60000, "crops": "Olives, Apricots, Cereals" },
+    { "id": "ormva-tafilalet", "name": { "en": "Tafilalet Oasis Belt", "fr": "Oasis du Tafilalet", "ar": "واحات تافيلالت" }, "coords": [-4.28, 31.42], "region": "MA-08", "basin": "ziz-rheris", "area_ha": 28000, "crops": "Mejhoul Dates, Alfalfa, Olives" },
+    { "id": "ormva-ouarzazate", "name": { "en": "Draa-Ouarzazate Oasis", "fr": "Oasis Draâ-Ouarzazate", "ar": "واحات درعة ورزازات" }, "coords": [-6.45, 30.72], "region": "MA-08", "basin": "draa", "area_ha": 26000, "crops": "Dates, Saffron (Taliouine), Roses" }
+  ],
+  "snowPeaks": [
+    { "id": "peak-toubkal", "name": { "en": "Jebel Toubkal (4,167 m)", "fr": "Djebel Toubkal (4 167 m)", "ar": "جبل توبقال (4167 م)" }, "coords": [-7.915, 31.06], "region": "MA-07", "elevation_m": 4167, "range": "High Atlas", "feeds": "Tensift & Souss" },
+    { "id": "peak-mgoun", "name": { "en": "Jebel M'Goun (4,071 m)", "fr": "Djebel M'Goun (4 071 m)", "ar": "جبل مكون (4071 م)" }, "coords": [-6.44, 31.51], "region": "MA-08", "elevation_m": 4071, "range": "Central High Atlas", "feeds": "Oum Er-Rbia & Draa" },
+    { "id": "peak-ayachi", "name": { "en": "Jebel Ayachi (3,747 m)", "fr": "Djebel Ayachi (3 747 m)", "ar": "جبل العياشي (3747 م)" }, "coords": [-4.93, 32.48], "region": "MA-08", "elevation_m": 3747, "range": "Eastern High Atlas", "feeds": "Moulouya & Ziz" },
+    { "id": "peak-oukaimeden", "name": { "en": "Oukaïmeden Plateau (2,650 m)", "fr": "Plateau d'Oukaïmeden (2 650 m)", "ar": "هضبة أوكايمدن (2650 م)" }, "coords": [-7.86, 31.205], "region": "MA-07", "elevation_m": 2650, "range": "High Atlas", "feeds": "Ourika / Tensift" },
+    { "id": "peak-michlifen", "name": { "en": "Ifrane–Michlifen (2,036 m)", "fr": "Ifrane–Michlifen (2 036 m)", "ar": "إفران-ميشليفن (2036 م)" }, "coords": [-5.08, 33.41], "region": "MA-03", "elevation_m": 2036, "range": "Middle Atlas", "feeds": "Sebou & Bouregreg" },
+    { "id": "peak-tidighine", "name": { "en": "Jebel Tidighine (2,456 m)", "fr": "Djebel Tidighine (2 456 m)", "ar": "جبل تدغين (2456 م)" }, "coords": [-4.51, 34.84], "region": "MA-01", "elevation_m": 2456, "range": "Rif Mountains", "feeds": "Loukkos & Al Wahda" }
+  ]
+}
