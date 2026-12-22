@@ -20,12 +20,12 @@ test.describe('Suite 20: Performance, Memory & Long-Session Stability (S191–S2
     }
   });
 
-  test('S193: Switching lenses 8 times always preserves exactly 16 layer rows in #layers-list', async ({ page }) => {
+  test('S193: Switching lenses 8 times always preserves exactly 17 layer rows in #layers-list', async ({ page }) => {
     await gotoReady(page);
     for (const l of ['energy', 'maritime', 'territorial', 'water', 'energy', 'maritime', 'territorial', 'water']) {
       await page.click(`.lens-btn[data-lens="${l}"]`);
     }
-    await expect(page.locator('#layers-list .layer-row')).toHaveCount(16);
+    await expect(page.locator('#layers-list .layer-row')).toHaveCount(17);
   });
 
   test('S194: Exporting PNG Intel Card 3 times sequentially produces 3 valid downloads', async ({ page }) => {

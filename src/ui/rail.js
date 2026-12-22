@@ -1,5 +1,5 @@
 import { LAYER_DEFS } from '../config/layers.js';
-import { state, toggleLayer, setChoropleth, toggleAdminLevel } from '../state/store.js';
+import { state, toggleLayer, setChoropleth, toggleAdminLevel, toggleTerrain3D } from '../state/store.js';
 import { pickName, t } from '../i18n/index.js';
 import { resetCamera } from '../map/engine.js';
 import { showToast } from './topbar.js';
@@ -25,6 +25,7 @@ function getLayerCount(id) {
     case 'flights': return l.flights?.length || 0;
     case 'cables': return (s.digital?.cables?.length || 0) + (s.digital?.landings?.length || 0);
     case 'hubs2030': return s.hubs2030?.length || 0;
+    case 'newsGeo': return (l.news || []).filter((n) => Array.isArray(n.coords)).length;
     default: return 0;
   }
 }
@@ -34,6 +35,7 @@ export function initRail() {
   const btnLayers = document.getElementById('btn-layers');
   const btnClose = document.getElementById('layers-close');
   const btnAdmin = document.getElementById('btn-admin-toggle');
+  const btnTerrain = document.getElementById('btn-terrain-3d');
   const btnBriefing = document.getElementById('btn-briefing');
   const btnReset = document.getElementById('btn-reset-cam');
   const btnShare = document.getElementById('btn-share');
@@ -58,6 +60,7 @@ export function initRail() {
   btnLayers?.addEventListener('click', () => setLayersOpen(layersPopover.classList.contains('hidden')));
   btnClose?.addEventListener('click', () => setLayersOpen(false));
   btnAdmin?.addEventListener('click', () => toggleAdminLevel());
+  btnTerrain?.addEventListener('click', () => toggleTerrain3D());
   btnBriefing?.addEventListener('click', () => toggleBriefing());
   btnReset?.addEventListener('click', () => resetCamera());
 
@@ -88,6 +91,11 @@ export function renderLayersList() {
 
   if (badge) badge.textContent = String(state.activeLayers.size);
   if (adminTxt) adminTxt.textContent = state.adminLevel === 'provinces' ? '75P' : '12R';
+  const btnTerrain = document.getElementById('btn-terrain-3d');
+  if (btnTerrain) {
+    btnTerrain.classList.toggle('active', state.terrain3d);
+    btnTerrain.setAttribute('aria-pressed', String(state.terrain3d));
+  }
   if (choroSelect) choroSelect.value = state.choropleth;
   if (!container) return;
 

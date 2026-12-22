@@ -244,13 +244,23 @@ export async function refreshAllLiveFeeds() {
       }
     ).then((res) => { if (res) state.live.fx = res; }),
 
-    // 9. Static GitHub Actions Feed (Moroccan RSS News & OpenSky Airspace)
+    // 9. Static GitHub Actions Feeds (Geo-Tagged RSS, OpenSky Airspace, Daily History, World Bank 10y Macro)
     fetch('./data/live-feeds.json')
       .then((r) => (r.ok ? r.json() : null))
       .then((snap) => {
         if (snap?.news) state.live.news = snap.news;
         if (snap?.flights) state.live.flights = snap.flights;
       })
+      .catch(() => {}),
+
+    fetch('./data/history.json')
+      .then((r) => (r.ok ? r.json() : null))
+      .then((h) => { if (h?.days) state.live.history = h.days; })
+      .catch(() => {}),
+
+    fetch('./data/macro-wb.json')
+      .then((r) => (r.ok ? r.json() : null))
+      .then((m) => { if (m?.series) state.live.macro = m; })
       .catch(() => {}),
   ];
 

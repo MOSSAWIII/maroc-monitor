@@ -151,6 +151,15 @@ export const LAYER_DEFS = [
     live: false,
     label: { en: 'Vision 2030 & World Cup Hubs', fr: 'Pôles Vision 2030 & Mondial', ar: 'أقطاب رؤية 2030 والمونديال' },
   },
+  {
+    id: 'newsGeo',
+    group: 'territorial',
+    lenses: ['territorial'],
+    geom: 'point',
+    color: '#F472B6',
+    live: true,
+    label: { en: 'Geolocated Morocco News', fr: 'Actualités Géolocalisées (RSS)', ar: 'الأخبار الموطنة على الخريطة' },
+  },
 ];
 
 export const LENS_CONFIG = {
@@ -172,6 +181,6 @@ export const LENS_CONFIG = {
   territorial: {
     defaultChoropleth: 'population',
     defaultAdmin: 'provinces',
-    layers: ['hubs2030', 'rail'],
+    layers: ['hubs2030', 'rail', 'newsGeo'],
   },
 };

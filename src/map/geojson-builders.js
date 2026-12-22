@@ -190,9 +190,21 @@ export function buildAllLayerGeoJSON(state) {
     region: h.region,
   })));
 
+  const newsGeo = fc((l.news || []).filter((n) => Array.isArray(n.coords)).map((n, idx) => pt(n.coords, {
+    id: `news-${idx}`,
+    type: 'news',
+    name: n.title,
+    source: n.source,
+    topic: n.topic || 'general',
+    place: n.place || '',
+    link: n.link,
+    pubDate: n.pubDate || '',
+    region: n.region || null,
+  })));
+
   return {
     dams, desalination, waterTransfers, quakes, eonet,
     solar, wind, pipelines, mining, industry,
-    ports, rail, airports, flights, cables, cableNodes, hubs2030,
+    ports, rail, airports, flights, cables, cableNodes, hubs2030, newsGeo,
   };
 }

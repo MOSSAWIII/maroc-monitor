@@ -27,9 +27,9 @@ jobs:
         run: |
           git config user.name "marocmonitor-bot"
           git config user.email "marocmonitor-bot@users.noreply.github.com"
-          if ! git diff --quiet data/live-feeds.json; then
-            git add data/live-feeds.json
-            git commit -m "chore(data): refresh live Moroccan news & airspace snapshot"
+          if ! git diff --quiet data/live-feeds.json data/history.json data/macro-wb.json; then
+            git add data/live-feeds.json data/history.json data/macro-wb.json
+            git commit -m "chore(data): refresh live Moroccan news, airspace, history & macro"
             git push
           else
             echo "No feed changes to commit."

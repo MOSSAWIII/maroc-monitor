@@ -4,10 +4,13 @@ import { flyToCoords } from '../map/engine.js';
 import { exportIntelCard } from './card-export.js';
 import { exportStrategicBriefMd } from './report-export.js';
 import { SOVEREIGNTY_CHAINS, TARGETS_2030 } from '../config/chains.js';
+import { computeNearestStrategicAssets, getProvinceContainedAssets } from '../services/spatial.js';
 import { escapeHtml, safeHttpsUrl } from '../utils/sanitize.js';
 
 let activeDossierTab = 'all'; // 'all' | 'alerts' | 'strategy' | 'wire' | 'regions'
 let regionSortBy = 'default'; // 'default' | 'temp' | 'dust' | 'pop'
+let newsTopicFilter = 'all';
+let territoryListMode = 'regions'; // 'regions' | 'provinces'
 let compareRegionCode = '';
 
 export function initDossier() {
@@ -154,6 +157,33 @@ function renderNationalView(body) {
           }).join('')}
         </div>
       </div>
+
+      ${state.live.macro?.series ? `
+      <div>
+        <div class="sec-hdr"><span class="sec-title">WORLD BANK 10-YEAR MACRO (MAR)</span></div>
+        <div class="asset-list" id="macro-wb-list">
+          ${Object.entries(state.live.macro.series).map(([k, s]) => {
+            const last = s.points?.[s.points.length - 1];
+            return `
+              <div class="spark-box">
+                <div class="dam-gauge-top" style="margin-bottom:4px">
+                  <span style="font-size:11px;font-weight:600">${escapeHtml(s.label)}</span>
+                  <span class="tabular" style="font-family:var(--mono);font-size:11.5px;color:var(--accent)">${last ? `${last.value}${s.unit} (${last.year})` : '—'}</span>
+                </div>
+                <div id="wb-spark-${k}"></div>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      </div>` : ''}
+
+      ${state.live.history?.length ? `
+      <div>
+        <div class="sec-hdr"><span class="sec-title">DAILY ARCHIVE (${state.live.history.length}d)</span></div>
+        <div class="kpi-card" id="history-summary">
+          <div class="kpi-sub">Latest snapshot: <strong>${escapeHtml(state.live.history[state.live.history.length - 1].date)}</strong> · Avg Dam: ${state.live.history[state.live.history.length - 1].avgDamFill ?? '—'}% · Flights: ${state.live.history[state.live.history.length - 1].flights ?? 0}</div>
+        </div>
+      </div>` : ''}
     ` : ''}
 
     ${showKpis ? `
@@ -236,11 +266,18 @@ function renderNationalView(body) {
     ${showWire && news.length ? `
       <div>
         <div class="sec-hdr"><span class="sec-title">MOROCCO LIVE WIRE (RSS)</span><span class="layer-cnt tabular">${news.length}${flightsCount ? ` · ✈ ${flightsCount}` : ''}</span></div>
+        ${activeDossierTab === 'wire' ? `
+          <div class="sort-pills" style="margin-bottom:8px;flex-wrap:wrap">
+            ${['all', 'water', 'energy', 'economy', 'maritime', '2030', 'climate'].map((tp) => `
+              <button class="sort-pill ${newsTopicFilter === tp ? 'active' : ''}" type="button" data-ntopic="${tp}">${tp.toUpperCase()}</button>
+            `).join('')}
+          </div>
+        ` : ''}
         <div class="asset-list" id="news-wire-list">
-          ${news.slice(0, activeDossierTab === 'wire' ? 12 : 6).map((n) => `
+          ${news.filter((n) => activeDossierTab !== 'wire' || newsTopicFilter === 'all' || n.topic === newsTopicFilter).slice(0, activeDossierTab === 'wire' ? 16 : 6).map((n) => `
             <a class="asset-row" href="${escapeHtml(safeHttpsUrl(n.link))}" target="_blank" rel="noopener noreferrer" style="text-decoration:none;color:inherit;flex-direction:column;align-items:flex-start;gap:3px">
               <span style="font-weight:500;line-height:1.3">${escapeHtml(n.title)}</span>
-              <span class="layer-cnt">${escapeHtml(n.source)}${n.pubDate ? ` · ${escapeHtml(n.pubDate.slice(0, 16))}` : ''}</span>
+              <span class="layer-cnt">${escapeHtml(n.source)}${n.place ? ` · 📍 ${escapeHtml(n.place)}` : ''}${n.topic && n.topic !== 'general' ? ` · #${escapeHtml(n.topic)}` : ''}</span>
             </a>
           `).join('')}
         </div>
@@ -250,25 +287,37 @@ function renderNationalView(body) {
     ${showRegions ? `
     <div>
       <div class="sec-hdr">
-        <span class="sec-title">${t('sec.regions')}</span>
+        <span class="sec-title">${territoryListMode === 'provinces' ? '75 PROVINCES (RGPH 2024)' : t('sec.regions')}</span>
         <div class="sort-pills">
+          ${activeDossierTab === 'regions' ? `<button class="sort-pill ${territoryListMode === 'provinces' ? 'active' : ''}" type="button" data-tmode="toggle">${territoryListMode === 'provinces' ? '12R' : '75P'}</button>` : ''}
           <button class="sort-pill ${regionSortBy === 'pop' ? 'active' : ''}" type="button" data-rsort="pop">Pop</button>
           <button class="sort-pill ${regionSortBy === 'temp' ? 'active' : ''}" type="button" data-rsort="temp">°C</button>
           <button class="sort-pill ${regionSortBy === 'dust' ? 'active' : ''}" type="button" data-rsort="dust">Dust</button>
         </div>
       </div>
       <div class="asset-list" id="regions-quick-list">
-        ${sortedRegions.map((r) => {
-          const w = state.live.weather?.[r.code];
-          const d = state.live.dust?.[r.code];
-          const reading = w ? `${Math.round(w.temperature_2m)}°C · ${d ? Math.round(d.dust) : '—'}µg` : fmtNum(r.population);
-          return `
-            <button class="asset-row" type="button" data-reg="${r.code}">
-              <span>${escapeHtml(pickName(r.name))}</span>
-              <span class="asset-row-meta tabular">${reading}</span>
-            </button>
-          `;
-        }).join('')}
+        ${territoryListMode === 'provinces' && activeDossierTab === 'regions'
+          ? (state.staticData.provincesGeo?.features || []).map((f) => {
+              const p = f.properties;
+              const lbl = state.lang === 'ar' ? (p.name_ar || p.name_fr) : p.name_fr;
+              return `
+                <button class="asset-row" type="button" data-prov="${escapeHtml(p.code)}">
+                  <span>${escapeHtml(lbl)}</span>
+                  <span class="asset-row-meta tabular">${escapeHtml(p.code)}</span>
+                </button>
+              `;
+            }).join('')
+          : sortedRegions.map((r) => {
+              const w = state.live.weather?.[r.code];
+              const d = state.live.dust?.[r.code];
+              const reading = w ? `${Math.round(w.temperature_2m)}°C · ${d ? Math.round(d.dust) : '—'}µg` : fmtNum(r.population);
+              return `
+                <button class="asset-row" type="button" data-reg="${r.code}">
+                  <span>${escapeHtml(pickName(r.name))}</span>
+                  <span class="asset-row-meta tabular">${reading}</span>
+                </button>
+              `;
+            }).join('')}
       </div>
     </div>` : ''}
   `;
@@ -286,6 +335,41 @@ function renderNationalView(body) {
       renderDossier();
     });
   });
+
+  body.querySelectorAll('[data-ntopic]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      newsTopicFilter = btn.dataset.ntopic;
+      renderDossier();
+    });
+  });
+
+  body.querySelectorAll('[data-tmode]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      territoryListMode = territoryListMode === 'provinces' ? 'regions' : 'provinces';
+      renderDossier();
+    });
+  });
+
+  body.querySelectorAll('[data-prov]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const f = (state.staticData.provincesGeo?.features || []).find((x) => x.properties.code === btn.dataset.prov);
+      if (!f) return;
+      const ring = f.geometry.type === 'Polygon' ? f.geometry.coordinates[0] : f.geometry.coordinates[0]?.[0];
+      const pt = ring?.[0] || [-6.85, 33.9];
+      const lbl = state.lang === 'ar' ? (f.properties.name_ar || f.properties.name_fr) : f.properties.name_fr;
+      setSelected({ type: 'province', id: f.properties.code, name: lbl, regionCode: f.properties.code.slice(0, 5), coords: pt, props: f.properties });
+      flyToCoords(pt, 8.2, 24);
+    });
+  });
+
+  // Render World Bank 10-year D3 sparklines when Strategy tab is open
+  if (showStrategy && state.live.macro?.series) {
+    Object.entries(state.live.macro.series).forEach(([k, s]) => {
+      const vals = (s.points || []).map((p) => p.value);
+      const yrs = (s.points || []).map((p) => `0000-${p.year}`);
+      if (vals.length) renderSparklineSvg(document.getElementById(`wb-spark-${k}`), vals, yrs, s.unit, '#38BDF8');
+    });
+  }
 
   body.querySelectorAll('[data-chain-idx]').forEach((btn) => {
     btn.addEventListener('click', () => {
@@ -368,6 +452,15 @@ function renderEntityView(body, sel) {
         <div class="kpi-sub" style="margin-top:8px;color:var(--accent)">Live Check: ${escapeHtml(sel.props.riskCheck(state))}</div>
       </div>
     `;
+  } else if (sel.type === 'news' && sel.props) {
+    const safeLink = safeHttpsUrl(sel.props.link);
+    heroCards = `
+      <div class="kpi-card" style="grid-column:1 / -1">
+        <div class="kpi-lbl">${escapeHtml(sel.props.source || 'RSS')} · ${escapeHtml(sel.props.place || '')}</div>
+        <div style="font-size:12.5px;font-weight:600;margin-top:4px;line-height:1.4">${escapeHtml(sel.props.name)}</div>
+        ${safeLink ? `<a href="${escapeHtml(safeLink)}" target="_blank" rel="noopener noreferrer" class="chip-btn compact" style="margin-top:9px;text-decoration:none">Read Original Article ↗</a>` : ''}
+      </div>
+    `;
   } else if (sel.type === 'quake' && sel.props) {
     heroCards = `
       <div class="kpi-card"><div class="kpi-lbl">Magnitude</div><div class="kpi-val tabular">M${Number(sel.props.mag).toFixed(1)}</div><div class="kpi-sub">USGS Seismic CDN</div></div>
@@ -425,8 +518,37 @@ function renderEntityView(body, sel) {
     </div>
   ` : '';
 
+  const spatial = sel.coords ? computeNearestStrategicAssets(sel.coords, state) : null;
+  const provAssets = sel.type === 'province' ? getProvinceContainedAssets(sel.id, state) : [];
+
+  const spatialHtml = spatial ? `
+    <div>
+      <div class="sec-hdr"><span class="sec-title">GEODESIC PROXIMITY (50/150 km)</span></div>
+      <div class="kpi-grid" id="spatial-proximity-box">
+        <div class="kpi-card"><div class="kpi-lbl">Nearest Port</div><div class="kpi-val tabular">${spatial.port ? `${spatial.port.km} km` : '—'}</div><div class="kpi-sub">${escapeHtml(pickName(spatial.port?.item?.name) || '')}</div></div>
+        <div class="kpi-card"><div class="kpi-lbl">Nearest Dam</div><div class="kpi-val tabular">${spatial.dam ? `${spatial.dam.km} km` : '—'}</div><div class="kpi-sub">${escapeHtml(pickName(spatial.dam?.item?.name) || '')}</div></div>
+        <div class="kpi-card"><div class="kpi-lbl">Nearest Airport</div><div class="kpi-val tabular">${spatial.airport ? `${spatial.airport.km} km` : '—'}</div><div class="kpi-sub">${escapeHtml(spatial.airport?.item?.id || '')}</div></div>
+        <div class="kpi-card"><div class="kpi-lbl">Strait of Gibraltar</div><div class="kpi-val tabular">${spatial.gibraltarKm} km</div><div class="kpi-sub">${spatial.within150.length} assets within 150 km</div></div>
+      </div>
+    </div>
+  ` : '';
+
+  const provContainedHtml = sel.type === 'province' ? `
+    <div>
+      <div class="sec-hdr"><span class="sec-title">CONTAINED IN PROVINCE (POINT-IN-POLYGON)</span><span class="layer-cnt tabular">${provAssets.length}</span></div>
+      <div class="asset-list" id="province-contained-list">
+        ${provAssets.length ? provAssets.map((a) => `
+          <div class="asset-row"><span>${escapeHtml(pickName(a.name))}</span><span class="asset-row-meta">${escapeHtml(a.meta)}</span></div>
+        `).join('') : `<div class="kpi-card" style="font-size:11px;color:var(--ink-3)">No major national nodes inside this province polygon — see nearest assets above.</div>`}
+      </div>
+    </div>
+  ` : '';
+
   body.innerHTML = `
     <div class="kpi-grid">${heroCards}</div>
+
+    ${spatialHtml}
+    ${provContainedHtml}
 
     ${sel.type === 'chain' && sel.props?.nodes?.length ? `
       <div>

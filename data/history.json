@@ -1,0 +1,12 @@
+{
+  "days": [
+    {
+      "date": "2026-12-22",
+      "avgDamFill": 64,
+      "peakDust": 608,
+      "eurMad": 11.06,
+      "usdMad": 10.34,
+      "flights": 48
+    }
+  ]
+}

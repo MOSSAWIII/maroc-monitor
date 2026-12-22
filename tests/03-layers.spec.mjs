@@ -17,9 +17,9 @@ test.describe('Suite 03: Layer Rail, Toggles & Choropleths (S21–S30)', () => {
     await expect(page.locator('body')).toHaveClass(/layers-closed/);
   });
 
-  test('S23: All 16 strategic and live layer rows render in the layers list', async ({ page }) => {
+  test('S23: All 17 strategic and live layer rows render in the layers list', async ({ page }) => {
     await gotoReady(page);
-    await expect(page.locator('#layers-list .layer-row')).toHaveCount(16);
+    await expect(page.locator('#layers-list .layer-row')).toHaveCount(17);
   });
 
   test('S24: Live Dams layer row displays exact mocked dam count (5)', async ({ page }) => {

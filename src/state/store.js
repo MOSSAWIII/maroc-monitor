@@ -7,6 +7,7 @@ export const state = {
   activeLayers: new Set(LENS_CONFIG.water.layers),
   choropleth: LENS_CONFIG.water.defaultChoropleth,
   adminLevel: LENS_CONFIG.water.defaultAdmin, // 'regions' | 'provinces'
+  terrain3d: false,
   theme: document.documentElement.getAttribute('data-theme') || 'dark',
   lang: document.documentElement.getAttribute('lang') || 'en',
   selected: null, // { type, id, name, regionCode, coords, data }
@@ -34,6 +35,8 @@ export const state = {
     fx: null,
     news: [],
     flights: [],
+    history: [],
+    macro: null,
   },
   health: {
     dams: { name: 'MoroccoAPI Dams', status: 'loading', latency: null, updatedAt: null, source: 'moroccoapi.dev' },
@@ -83,6 +86,11 @@ export function setChoropleth(metric) {
 export function toggleAdminLevel() {
   state.adminLevel = state.adminLevel === 'regions' ? 'provinces' : 'regions';
   emit('admin');
+}
+
+export function toggleTerrain3D() {
+  state.terrain3d = !state.terrain3d;
+  emit('terrain');
 }
 
 export function setSelected(entity) {

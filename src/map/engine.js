@@ -1,5 +1,6 @@
 import { state, setSelected } from '../state/store.js';
 import { buildEnrichedAdminGeo, buildAllLayerGeoJSON } from './geojson-builders.js';
+import { buildInfluenceRingsGeo } from '../services/spatial.js';
 import { escapeHtml } from '../utils/sanitize.js';
 
 const BASEMAPS = {
@@ -47,6 +48,7 @@ export function initMap(initialView = MOROCCO_DEFAULT_VIEW) {
     wireAllSourcesAndLayers();
     syncMapData();
     syncLayerVisibility();
+    syncTerrain3D();
     startMapAnimations();
   });
 
@@ -141,9 +143,9 @@ function wireAllSourcesAndLayers() {
 
   const empty = { type: 'FeatureCollection', features: [] };
   const sources = [
-    'admin', 'dams', 'desalination', 'waterTransfers', 'quakes', 'eonet',
+    'admin', 'influence', 'dams', 'desalination', 'waterTransfers', 'quakes', 'eonet',
     'solar', 'wind', 'pipelines', 'mining', 'industry',
-    'ports', 'rail', 'airports', 'flights', 'cables', 'cableNodes', 'hubs2030',
+    'ports', 'rail', 'airports', 'flights', 'cables', 'cableNodes', 'hubs2030', 'newsGeo',
   ];
   sources.forEach((id) => {
     if (!map.getSource(id)) map.addSource(id, { type: 'geojson', data: empty });
@@ -169,6 +171,29 @@ function wireAllSourcesAndLayers() {
     paint: {
       'line-color': state.theme === 'dark' ? 'rgba(45, 212, 191, 0.42)' : 'rgba(11, 83, 97, 0.48)',
       'line-width': ['case', ['boolean', ['feature-state', 'hover'], false], 2.2, 1],
+    },
+  }, firstSymbol);
+
+  // GEODESIC 50km / 150km INFLUENCE RINGS
+  map.addLayer({
+    id: 'layer-influence-fill',
+    type: 'fill',
+    source: 'influence',
+    paint: {
+      'fill-color': '#2DD4BF',
+      'fill-opacity': ['match', ['get', 'radiusKm'], 50, 0.09, 0.04],
+    },
+  }, firstSymbol);
+
+  map.addLayer({
+    id: 'layer-influence-line',
+    type: 'line',
+    source: 'influence',
+    paint: {
+      'line-color': '#2DD4BF',
+      'line-width': ['match', ['get', 'radiusKm'], 50, 1.6, 1.1],
+      'line-opacity': 0.55,
+      'line-dasharray': [4, 3],
     },
   }, firstSymbol);
 
@@ -433,6 +458,18 @@ function wireAllSourcesAndLayers() {
     },
   });
 
+  map.addLayer({
+    id: 'layer-newsGeo',
+    type: 'circle',
+    source: 'newsGeo',
+    paint: {
+      'circle-radius': 7,
+      'circle-color': '#F472B6',
+      'circle-stroke-color': '#FDF2F8',
+      'circle-stroke-width': 1.6,
+    },
+  });
+
   bindInteractions();
   layersWired = true;
 }
@@ -440,7 +477,7 @@ function wireAllSourcesAndLayers() {
 const INTERACTIVE_POINT_LAYERS = [
   'layer-dams', 'layer-desalination', 'layer-quakes', 'layer-eonet',
   'layer-solar', 'layer-wind', 'layer-mining', 'layer-industry',
-  'layer-ports', 'layer-airports', 'layer-flights', 'layer-cableNodes', 'layer-hubs2030',
+  'layer-ports', 'layer-airports', 'layer-flights', 'layer-cableNodes', 'layer-hubs2030', 'layer-newsGeo',
 ];
 
 function bindInteractions() {
@@ -477,6 +514,7 @@ function bindInteractions() {
       if (p.type === 'solar' || p.type === 'wind') sub = `${p.mw} MW · ${p.status}`;
       if (p.type === 'desalination') sub = `${p.capacity}M m³/yr · ${p.status}`;
       if (p.type === 'flight') sub = `${p.origin} · Alt ${p.altitude} m · ${Math.round((p.velocity || 0) * 3.6)} km/h`;
+      if (p.type === 'news') sub = `${p.source} · ${p.place} (${p.topic})`;
       popup.setLngLat(f.geometry.coordinates)
         .setHTML(`<strong>${escapeHtml(p.name)}</strong>${sub ? `<div style="font-size:11px;opacity:.8;margin-top:2px">${escapeHtml(sub)}</div>` : ''}`)
         .addTo(map);
@@ -533,6 +571,63 @@ export function syncMapData() {
   if (map.getLayer('admin-fill')) {
     map.setPaintProperty('admin-fill', 'fill-color', getChoroplethFillExpr());
   }
+
+  syncInfluenceRings();
+}
+
+export function syncInfluenceRings() {
+  if (!map || !layersWired) return;
+  const infSrc = map.getSource('influence');
+  if (!infSrc) return;
+  const sel = state.selected;
+  const ringTypes = new Set(['port', 'desalination', 'solar', 'wind', 'industry', 'mining', 'hub2030', 'dam']);
+  if (sel && ringTypes.has(sel.type) && Array.isArray(sel.coords)) {
+    infSrc.setData(buildInfluenceRingsGeo(sel.coords));
+  } else {
+    infSrc.setData({ type: 'FeatureCollection', features: [] });
+  }
+}
+
+export function syncTerrain3D() {
+  if (!map || !layersWired) return;
+  try {
+    if (state.terrain3d) {
+      if (!map.getSource('morocco-dem')) {
+        map.addSource('morocco-dem', {
+          type: 'raster-dem',
+          tiles: ['https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png'],
+          encoding: 'terrarium',
+          tileSize: 256,
+          maxzoom: 12,
+        });
+      }
+      if (!map.getLayer('morocco-hillshade')) {
+        const before = map.getLayer('admin-fill') ? 'admin-fill' : undefined;
+        map.addLayer({
+          id: 'morocco-hillshade',
+          type: 'hillshade',
+          source: 'morocco-dem',
+          paint: {
+            'hillshade-exaggeration': 0.55,
+            'hillshade-shadow-color': state.theme === 'dark' ? '#02060B' : '#475569',
+            'hillshade-highlight-color': state.theme === 'dark' ? '#334E68' : '#FFFFFF',
+          },
+        }, before);
+      } else {
+        map.setLayoutProperty('morocco-hillshade', 'visibility', 'visible');
+      }
+      map.setTerrain({ source: 'morocco-dem', exaggeration: 1.6 });
+      if (map.getPitch() < 35) map.easeTo({ pitch: 48, duration: 900 });
+    } else {
+      map.setTerrain(null);
+      if (map.getLayer('morocco-hillshade')) {
+        map.setLayoutProperty('morocco-hillshade', 'visibility', 'none');
+      }
+      if (map.getPitch() > 20) map.easeTo({ pitch: 0, duration: 700 });
+    }
+  } catch (err) {
+    console.warn('[Terrain 3D]', err.message);
+  }
 }
 
 export function syncLayerVisibility() {
@@ -554,6 +649,7 @@ export function syncLayerVisibility() {
     flights: ['layer-flights'],
     cables: ['layer-cables', 'layer-cables-glow', 'layer-cableNodes'],
     hubs2030: ['layer-hubs2030'],
+    newsGeo: ['layer-newsGeo'],
   };
 
   Object.entries(mapping).forEach(([layerKey, mapIds]) => {

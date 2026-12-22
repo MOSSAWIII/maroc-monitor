@@ -79,12 +79,12 @@ test.describe('Suite 13: Rapid-Fire Chaos & Race Conditions (S121–S130)', () =
     await expect(page.locator('#briefing-step')).toHaveText('03 / 06');
   });
 
-  test('S129: Toggling all 16 layers ON then switching lens resets cleanly to the new lens defaults', async ({ page }) => {
+  test('S129: Toggling all 17 layers ON then switching lens resets cleanly to the new lens defaults', async ({ page }) => {
     await gotoReady(page);
     const rows = page.locator('#layers-list .layer-row:not(.on)');
     const count = await rows.count();
     for (let i = 0; i < count; i++) await page.locator('#layers-list .layer-row:not(.on)').first().click();
-    await expect(page.locator('#active-layers-badge')).toHaveText('16');
+    await expect(page.locator('#active-layers-badge')).toHaveText('17');
     await page.click('.lens-btn[data-lens="maritime"]');
     await expect(page.locator('#active-layers-badge')).toHaveText('5');
   });

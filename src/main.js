@@ -1,7 +1,7 @@
 import { state, subscribe, setLens, setSelected, setChoropleth } from './state/store.js';
 import { initI18n } from './i18n/index.js';
 import { loadStaticDatasets, refreshAllLiveFeeds } from './services/feeds.js';
-import { initMap, syncMapData, syncLayerVisibility, syncThemeBasemap, getMap, MOROCCO_DEFAULT_VIEW } from './map/engine.js';
+import { initMap, syncMapData, syncLayerVisibility, syncThemeBasemap, syncTerrain3D, syncInfluenceRings, getMap, MOROCCO_DEFAULT_VIEW } from './map/engine.js';
 import { initTopbar, syncTopbar } from './ui/topbar.js';
 import { initRail, renderLayersList } from './ui/rail.js';
 import { initDossier, renderDossier } from './ui/dossier.js';
@@ -99,6 +99,8 @@ async function bootstrap() {
     renderHealthModal();
     renderLegend();
     if (topic === 'theme') syncThemeBasemap();
+    if (topic === 'terrain') syncTerrain3D();
+    if (topic === 'selection') syncInfluenceRings();
     if (['static', 'live', 'choropleth', 'admin', 'lens', 'lang'].includes(topic)) syncMapData();
     if (['layers', 'lens', 'static'].includes(topic)) syncLayerVisibility();
     syncUrlState(['lens', 'lang', 'theme', 'admin', 'choropleth'].includes(topic));
