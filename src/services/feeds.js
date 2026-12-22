@@ -243,6 +243,15 @@ export async function refreshAllLiveFeeds() {
         };
       }
     ).then((res) => { if (res) state.live.fx = res; }),
+
+    // 9. Static GitHub Actions Feed (Moroccan RSS News & OpenSky Airspace)
+    fetch('./data/live-feeds.json')
+      .then((r) => (r.ok ? r.json() : null))
+      .then((snap) => {
+        if (snap?.news) state.live.news = snap.news;
+        if (snap?.flights) state.live.flights = snap.flights;
+      })
+      .catch(() => {}),
   ];
 
   await Promise.allSettled(tasks);

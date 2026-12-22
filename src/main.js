@@ -7,6 +7,7 @@ import { initRail, renderLayersList } from './ui/rail.js';
 import { initDossier, renderDossier } from './ui/dossier.js';
 import { initHealthModal, renderHealthModal } from './ui/health-modal.js';
 import { initBriefingControls, stopBriefing } from './ui/briefing.js';
+import { renderLegend } from './ui/legend.js';
 
 function readUrlState() {
   const p = new URLSearchParams(window.location.search);
@@ -67,6 +68,7 @@ async function bootstrap() {
   initDossier();
   initHealthModal();
   initBriefingControls();
+  renderLegend();
   bindKeyboardShortcuts();
 
   // Load static Morocco territory & 8 strategic pillars first (instant offline-proof render)
@@ -82,6 +84,7 @@ async function bootstrap() {
     renderLayersList();
     renderDossier();
     renderHealthModal();
+    renderLegend();
     if (topic === 'theme') syncThemeBasemap();
     if (['static', 'live', 'choropleth', 'admin', 'lens', 'lang'].includes(topic)) syncMapData();
     if (['layers', 'lens', 'static'].includes(topic)) syncLayerVisibility();

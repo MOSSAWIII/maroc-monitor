@@ -32,6 +32,8 @@ export const state = {
     quakes: [],
     eonet: [],
     fx: null,
+    news: [],
+    flights: [],
   },
   health: {
     dams: { name: 'MoroccoAPI Dams', status: 'loading', latency: null, updatedAt: null, source: 'moroccoapi.dev' },

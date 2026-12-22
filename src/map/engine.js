@@ -370,7 +370,10 @@ function bindInteractions() {
       if (!f) return;
       const p = f.properties;
       let sub = p.status || p.role || p.sector || p.sub || '';
-      if (p.type === 'dam' && p.fill >= 0) sub = `Fill: ${Math.round(p.fill)}% · ${p.volume} Mm³ (${p.basin})`;
+      if (p.type === 'dam' && p.fill >= 0) {
+        const yoy = p.prevFill >= 0 ? ` (${p.fill - p.prevFill >= 0 ? '+' : ''}${Math.round(p.fill - p.prevFill)} pts YoY)` : '';
+        sub = `Fill: ${Math.round(p.fill)}%${yoy} · ${p.volume} Mm³ (${p.basin})`;
+      }
       if (p.type === 'quake') sub = `Magnitude M${Number(p.mag).toFixed(1)} · Depth ${Math.round(p.depth)} km`;
       if (p.type === 'port' && p.wave >= 0) sub = `Live Swell: ${Number(p.wave).toFixed(1)} m · ${p.role}`;
       if (p.type === 'solar' || p.type === 'wind') sub = `${p.mw} MW · ${p.status}`;

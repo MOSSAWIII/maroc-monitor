@@ -1,0 +1,36 @@
+name: Refresh Morocco Live Feeds
+
+on:
+  schedule:
+    - cron: '0 */2 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Fetch Moroccan RSS News & OpenSky Airspace
+        run: node scripts/refresh-feeds.mjs
+
+      - name: Commit updated live-feeds.json if changed
+        run: |
+          git config user.name "marocmonitor-bot"
+          git config user.email "marocmonitor-bot@users.noreply.github.com"
+          if ! git diff --quiet data/live-feeds.json; then
+            git add data/live-feeds.json
+            git commit -m "chore(data): refresh live Moroccan news & airspace snapshot"
+            git push
+          else
+            echo "No feed changes to commit."
+          fi

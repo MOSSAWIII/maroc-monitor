@@ -72,6 +72,14 @@ function renderNationalView(body) {
   const quakeStatus = state.health.quakes.status;
   const quakeText = quakeStatus === 'degraded' ? 'DEGRADED' : String(state.live.quakes?.length ?? '—');
 
+  const damsWithYoy = dams
+    .filter((d) => d.fill !== null && d.prevFill !== null && d.prevFill >= 0)
+    .map((d) => ({ ...d, delta: Math.round(d.fill - d.prevFill) }))
+    .sort((a, b) => Math.abs(b.delta) - Math.abs(a.delta))
+    .slice(0, 4);
+
+  const news = state.live.news || [];
+
   body.innerHTML = `
     <div>
       <div class="sec-hdr"><span class="sec-title">${t('sec.kpis')}</span></div>
@@ -125,6 +133,34 @@ function renderNationalView(body) {
       </div>
     </div>
 
+    ${damsWithYoy.length ? `
+      <div>
+        <div class="sec-hdr"><span class="sec-title">DAM RECOVERY · YoY DELTA</span></div>
+        <div class="asset-list" id="yoy-dams-list">
+          ${damsWithYoy.map((d, i) => `
+            <button class="asset-row" type="button" data-yoy-dam="${i}">
+              <span>${pickName(d.name)}</span>
+              <span class="tabular">${Math.round(d.fill)}% <span class="${d.delta >= 0 ? 'delta-up' : 'delta-dn'}">${d.delta >= 0 ? '+' : ''}${d.delta} pts</span></span>
+            </button>
+          `).join('')}
+        </div>
+      </div>
+    ` : ''}
+
+    ${news.length ? `
+      <div>
+        <div class="sec-hdr"><span class="sec-title">MOROCCO LIVE WIRE (RSS)</span><span class="layer-cnt tabular">${news.length}</span></div>
+        <div class="asset-list" id="news-wire-list">
+          ${news.slice(0, 6).map((n) => `
+            <a class="asset-row" href="${n.link}" target="_blank" rel="noopener noreferrer" style="text-decoration:none;color:inherit;flex-direction:column;align-items:flex-start;gap:3px">
+              <span style="font-weight:500;line-height:1.3">${n.title}</span>
+              <span class="layer-cnt">${n.source}${n.pubDate ? ` · ${n.pubDate.slice(0, 16)}` : ''}</span>
+            </a>
+          `).join('')}
+        </div>
+      </div>
+    ` : ''}
+
     <div>
       <div class="sec-hdr"><span class="sec-title">${t('sec.regions')}</span></div>
       <div class="asset-list" id="regions-quick-list">
@@ -142,6 +178,15 @@ function renderNationalView(body) {
       </div>
     </div>
   `;
+
+  body.querySelectorAll('[data-yoy-dam]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const d = damsWithYoy[Number(btn.dataset.yoyDam)];
+      if (!d) return;
+      flyToCoords(d.coords, 8.4, 24);
+      setSelected({ type: 'dam', id: d.id, name: pickName(d.name), regionCode: d.region, coords: d.coords, props: { ...d, type: 'dam' } });
+    });
+  });
 
   body.querySelectorAll('[data-alert]').forEach((btn) => {
     btn.addEventListener('click', () => {
@@ -177,9 +222,11 @@ function renderEntityView(body, sel) {
 
   let heroCards = '';
   if (sel.type === 'dam' && sel.props) {
+    const hasYoy = sel.props.prevFill !== undefined && sel.props.prevFill !== null && sel.props.prevFill >= 0;
+    const delta = hasYoy ? Math.round(sel.props.fill - sel.props.prevFill) : null;
     heroCards = `
-      <div class="kpi-card"><div class="kpi-lbl">Fill Rate</div><div class="kpi-val tabular">${sel.props.fill >= 0 ? `${Math.round(sel.props.fill)}%` : '—'}</div><div class="kpi-sub">Basin: ${sel.props.basin || '—'}</div></div>
-      <div class="kpi-card"><div class="kpi-lbl">Water Reserve</div><div class="kpi-val tabular">${sel.props.volume ?? '—'} Mm³</div><div class="kpi-sub">Snapshot: ${sel.props.date || '—'}</div></div>
+      <div class="kpi-card"><div class="kpi-lbl">Fill Rate</div><div class="kpi-val tabular">${sel.props.fill >= 0 ? `${Math.round(sel.props.fill)}%` : '—'}</div><div class="kpi-sub">${hasYoy ? `<span class="${delta >= 0 ? 'delta-up' : 'delta-dn'}">${delta >= 0 ? '+' : ''}${delta} pts YoY</span> (was ${Math.round(sel.props.prevFill)}%)` : `Basin: ${sel.props.basin || '—'}`}</div></div>
+      <div class="kpi-card"><div class="kpi-lbl">Water Reserve</div><div class="kpi-val tabular">${sel.props.volume ?? '—'} Mm³</div><div class="kpi-sub">Basin: ${sel.props.basin || '—'} · ${sel.props.date || ''}</div></div>
     `;
   } else if (sel.type === 'port' && sel.props) {
     const m = state.live.marine?.[sel.id];
@@ -209,6 +256,10 @@ function renderEntityView(body, sel) {
     ...regionIndustry.map((x) => ({ label: pickName(x.name), meta: x.sector, coords: x.coords })),
   ];
 
+  const regionBasin = regCode ? (state.staticData.water?.basins || []).find((b) => b.region === regCode) : null;
+  const basinId = sel.props?.basin || regionBasin?.id || null;
+  const floodDaily = basinId ? state.live.flood?.[basinId] : null;
+
   body.innerHTML = `
     <div class="kpi-grid">${heroCards}</div>
 
@@ -223,6 +274,13 @@ function renderEntityView(body, sel) {
       <div>
         <div class="sec-hdr"><span class="sec-title">${t('sec.spark')}</span></div>
         <div class="spark-box" id="dossier-spark"></div>
+      </div>
+    ` : ''}
+
+    ${floodDaily?.river_discharge?.length ? `
+      <div>
+        <div class="sec-hdr"><span class="sec-title">7-DAY BASIN DISCHARGE · ${basinId.toUpperCase()} (m³/s)</span></div>
+        <div class="spark-box" id="dossier-flood-spark"></div>
       </div>
     ` : ''}
 
@@ -243,6 +301,9 @@ function renderEntityView(body, sel) {
 
   if (daily?.temperature_2m_max?.length) {
     renderSparklineSvg(document.getElementById('dossier-spark'), daily.temperature_2m_max, daily.time, '°C', '#2DD4BF');
+  }
+  if (floodDaily?.river_discharge?.length) {
+    renderSparklineSvg(document.getElementById('dossier-flood-spark'), floodDaily.river_discharge, floodDaily.time, '', '#38BDF8');
   }
 
   body.querySelectorAll('[data-asset-i]').forEach((btn) => {

@@ -48,6 +48,7 @@ export function buildAllLayerGeoJSON(state) {
     type: 'dam',
     name: pickName(d.name),
     fill: d.fill ?? -1,
+    prevFill: d.prevFill ?? -1,
     volume: d.volume ?? 0,
     basin: d.basin,
     date: d.date,

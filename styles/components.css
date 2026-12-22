@@ -580,6 +580,64 @@
   box-shadow: var(--shadow);
 }
 
+/* FLOATING MAP LEGEND */
+.map-legend {
+  position: fixed;
+  bottom: 14px;
+  inset-inline-start: calc(var(--rail-w) + 52px);
+  z-index: 35;
+  padding: 8px 11px;
+  border-radius: var(--radius);
+  background: var(--surface-glass);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+  min-width: 196px;
+  max-width: 240px;
+  font-size: 10.5px;
+}
+.legend-title {
+  font-family: var(--mono);
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+  margin-bottom: 5px;
+}
+.legend-bar {
+  height: 7px;
+  border-radius: 3px;
+  margin-bottom: 4px;
+}
+.legend-ticks {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--mono);
+  font-size: 9.5px;
+  color: var(--ink-2);
+}
+.legend-dots {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 7px;
+  padding-top: 6px;
+  border-top: 1px solid var(--border-soft);
+  font-family: var(--mono);
+  font-size: 9.5px;
+  color: var(--ink-2);
+}
+.legend-dot-item { display: inline-flex; align-items: center; gap: 4px; }
+.legend-dot { width: 7px; height: 7px; border-radius: 50%; display: inline-block; }
+
+.delta-up { color: var(--emerald); font-family: var(--mono); font-weight: 600; }
+.delta-dn { color: var(--danger); font-family: var(--mono); font-weight: 600; }
+
+@media (max-width: 900px) {
+  .map-legend { display: none !important; }
+}
+
 /* MAPLIBRE POPUP & CONTROLS OVERRIDE */
 .maplibregl-ctrl-bottom-left {
   left: calc(var(--rail-w) + 6px) !important;
@@ -587,6 +645,18 @@
 [dir="rtl"] .maplibregl-ctrl-bottom-left {
   left: auto !important;
   right: calc(var(--rail-w) + 6px) !important;
+}
+.maplibregl-ctrl-group {
+  background: var(--surface-glass) !important;
+  border: 1px solid var(--border) !important;
+  box-shadow: var(--shadow) !important;
+}
+.maplibregl-ctrl-group button {
+  background: transparent !important;
+  border-color: var(--border-soft) !important;
+}
+[data-theme="dark"] .maplibregl-ctrl-group button span.maplibregl-ctrl-icon {
+  filter: invert(0.88) hue-rotate(180deg);
 }
 .maplibregl-popup-content {
   background: var(--surface) !important;

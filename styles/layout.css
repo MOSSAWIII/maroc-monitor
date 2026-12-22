@@ -266,8 +266,10 @@ body.dossier-closed #dossier {
 }
 
 /* RESPONSIVE TABLET & MOBILE */
-@media (max-width: 1180px) {
+@media (max-width: 1280px) {
   #fx-pill.fx-pill { display: none; }
+}
+@media (max-width: 1180px) {
   #editorial-header { display: none; }
 }
 
