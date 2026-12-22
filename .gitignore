@@ -9,5 +9,7 @@ Thumbs.db
 
 # Dependencies & local env
 node_modules/
+test-results/
+playwright-report/
 .env
 .env.local

@@ -267,13 +267,15 @@ body.dossier-closed #dossier {
 
 /* RESPONSIVE TABLET & MOBILE */
 @media (max-width: 1180px) {
-  .fx-pill { display: none; }
+  #fx-pill.fx-pill { display: none; }
   #editorial-header { display: none; }
 }
 
 @media (max-width: 900px) {
-  #topbar { gap: 6px; padding-inline: 8px; }
+  #topbar { justify-content: space-between; gap: 6px; padding-inline: 8px; }
+  .brand-title { font-size: 15px; }
   .brand-tag, .tb-search { display: none; }
+  #health-label { display: none; }
   .lens-seg {
     position: fixed;
     top: calc(var(--topbar-h) + 6px);

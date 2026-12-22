@@ -580,7 +580,14 @@
   box-shadow: var(--shadow);
 }
 
-/* MAPLIBRE POPUP OVERRIDE */
+/* MAPLIBRE POPUP & CONTROLS OVERRIDE */
+.maplibregl-ctrl-bottom-left {
+  left: calc(var(--rail-w) + 6px) !important;
+}
+[dir="rtl"] .maplibregl-ctrl-bottom-left {
+  left: auto !important;
+  right: calc(var(--rail-w) + 6px) !important;
+}
 .maplibregl-popup-content {
   background: var(--surface) !important;
   color: var(--ink) !important;

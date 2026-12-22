@@ -156,10 +156,22 @@ function wireAllSourcesAndLayers() {
     id: 'layer-rail',
     type: 'line',
     source: 'rail',
+    filter: ['!=', ['get', 'kind'], 'planned'],
     paint: {
-      'line-color': ['match', ['get', 'kind'], 'hsr', '#F43F5E', 'expressway', '#38BDF8', '#FB7185'],
-      'line-width': ['match', ['get', 'kind'], 'hsr', 3.2, 2.2],
-      'line-dasharray': ['match', ['get', 'kind'], 'planned', ['literal', [2, 2]], ['literal', [1, 0]]],
+      'line-color': ['match', ['get', 'kind'], 'hsr', '#F43F5E', '#38BDF8'],
+      'line-width': ['match', ['get', 'kind'], 'hsr', 3.2, 2.4],
+    },
+  });
+
+  map.addLayer({
+    id: 'layer-rail-planned',
+    type: 'line',
+    source: 'rail',
+    filter: ['==', ['get', 'kind'], 'planned'],
+    paint: {
+      'line-color': '#FB7185',
+      'line-width': 2.2,
+      'line-dasharray': [2, 2],
     },
   });
 
@@ -435,7 +447,7 @@ export function syncLayerVisibility() {
     mining: ['layer-mining'],
     industry: ['layer-industry'],
     ports: ['layer-ports'],
-    rail: ['layer-rail'],
+    rail: ['layer-rail', 'layer-rail-planned'],
     airports: ['layer-airports'],
     cables: ['layer-cables', 'layer-cableNodes'],
     hubs2030: ['layer-hubs2030'],
