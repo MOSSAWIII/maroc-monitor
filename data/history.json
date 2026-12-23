@@ -7,6 +7,14 @@
       "eurMad": 11.06,
       "usdMad": 10.34,
       "flights": 14
+    },
+    {
+      "date": "2026-12-23",
+      "avgDamFill": 64,
+      "peakDust": 491,
+      "eurMad": 11.05,
+      "usdMad": 10.32,
+      "flights": 12
     }
   ]
 }
