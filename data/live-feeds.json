@@ -1,6 +1,52 @@
 {
-  "generatedAt": "2026-12-24T23:52:07.454Z",
+  "generatedAt": "2026-12-25T04:11:26.451Z",
   "news": [
+    {
+      "title": "Dakhla : interdiction de la récolte des produits conchylicoles dans la zone de Tiniguir 1",
+      "link": "https://fr.hespress.com/501774-dakhla-interdiction-de-la-recolte-des-produits-conchylicoles-dans-la-zone-de-tiniguir-1.html",
+      "pubDate": "Fri, 25 Dec 2026 02:54:18 +0000",
+      "source": "Hespress FR",
+      "topic": "maritime",
+      "place": "Dakhla",
+      "region": "MA-12",
+      "coords": [
+        -15.958,
+        23.685
+      ]
+    },
+    {
+      "title": "TGR : les collectivités territoriales affichent un excédent global de 7,52 MMDH",
+      "link": "https://fr.hespress.com/501763-tgr-les-collectivites-territoriales-affichent-un-excedent-global-de-752-mmdh.html",
+      "pubDate": "Fri, 25 Dec 2026 01:08:36 +0000",
+      "source": "Hespress FR",
+      "topic": "general",
+      "place": null,
+      "region": null,
+      "coords": null
+    },
+    {
+      "title": "Blé : la récolte attendue en hausse de 114%, les importations en baisse de 44%",
+      "link": "https://fr.hespress.com/500498-ble-la-recolte-attendue-en-hausse-de-114-les-importations-en-baisse-de-44.html",
+      "pubDate": "Fri, 25 Dec 2026 00:30:11 +0000",
+      "source": "Hespress FR",
+      "topic": "water",
+      "place": null,
+      "region": null,
+      "coords": null
+    },
+    {
+      "title": "ONP : baisse de 14% des débarquements de pêche au port de Nador",
+      "link": "https://fr.hespress.com/501756-onp-baisse-de-14-des-debarquements-de-peche-au-port-de-nador-2.html",
+      "pubDate": "Thu, 24 Dec 2026 23:50:04 +0000",
+      "source": "Hespress FR",
+      "topic": "maritime",
+      "place": "Nador / Oriental",
+      "region": "MA-02",
+      "coords": [
+        -2.933,
+        35.168
+      ]
+    },
     {
       "title": "BTP, agroalimentaire, machines : Rome lorgne le Royaume",
       "link": "https://fr.hespress.com/501771-btp-agroalimentaire-machines-rome-lorgne-le-royaume.html",
@@ -60,195 +106,68 @@
       "place": null,
       "region": null,
       "coords": null
-    },
-    {
-      "title": "Le Raja Casablanca s'offre le derby casablancais",
-      "link": "https://fr.hespress.com/501781-le-raja-casablanca-soffre-le-derby-casablancais.html",
-      "pubDate": "Thu, 24 Dec 2026 20:08:33 +0000",
-      "source": "Hespress FR",
-      "topic": "general",
-      "place": "Casablanca-Settat",
-      "region": "MA-06",
-      "coords": [
-        -7.59,
-        33.573
-      ]
-    },
-    {
-      "title": "Le FC Barcelone relance les négociations pour Ilyas Hidaoui",
-      "link": "https://fr.hespress.com/501730-le-fc-barcelone-relance-les-negociations-pour-ilyas-hidaoui.html",
-      "pubDate": "Thu, 24 Dec 2026 19:32:48 +0000",
-      "source": "Hespress FR",
-      "topic": "general",
-      "place": null,
-      "region": null,
-      "coords": null
-    },
-    {
-      "title": "Santé maternelle et infantile : les décès maternels reculent de 32 %",
-      "link": "https://fr.hespress.com/501766-sante-maternelle-et-infantile-les-deces-maternels-reculent-de-32.html",
-      "pubDate": "Thu, 24 Dec 2026 19:31:45 +0000",
-      "source": "Hespress FR",
-      "topic": "general",
-      "place": null,
-      "region": null,
-      "coords": null
-    },
-    {
-      "title": "Décès de migrants à Sebta : le CNDH réclame toute la vérité",
-      "link": "https://fr.hespress.com/501750-deces-de-migrants-a-sebta-le-cndh-reclame-toute-la-verite.html",
-      "pubDate": "Thu, 24 Dec 2026 18:07:36 +0000",
-      "source": "Hespress FR",
-      "topic": "general",
-      "place": null,
-      "region": null,
-      "coords": null
     }
   ],
   "flights": [
     {
-      "icao24": "3c4b2b",
-      "callsign": "DLH510",
-      "origin": "Germany",
+      "icao24": "020104",
+      "callsign": "RAM223B",
+      "origin": "Morocco",
       "coords": [
-        -8.451,
-        34.812
+        -6.364,
+        34.345
       ],
-      "altitude_m": 9449,
-      "velocity_ms": 272,
-      "heading": 219
+      "altitude_m": 8237,
+      "velocity_ms": 233,
+      "heading": 213
     },
     {
-      "icao24": "3c4a10",
-      "callsign": "DLH500",
-      "origin": "Germany",
+      "icao24": "39cf0a",
+      "callsign": "AFR585",
+      "origin": "France",
       "coords": [
-        -8.361,
-        34.902
+        -6.484,
+        35.387
       ],
-      "altitude_m": 10676,
-      "velocity_ms": 265,
-      "heading": 219
+      "altitude_m": 12192,
+      "velocity_ms": 234,
+      "heading": 24
     },
     {
-      "icao24": "3c4b23",
-      "callsign": "DLH506",
-      "origin": "Germany",
-      "coords": [
-        -8.431,
-        34.826
-      ],
-      "altitude_m": 9449,
-      "velocity_ms": 270,
-      "heading": 219
-    },
-    {
-      "icao24": "e80491",
-      "callsign": "TAM8065",
-      "origin": "Chile",
-      "coords": [
-        -13.704,
-        29.139
-      ],
-      "altitude_m": 11270,
-      "velocity_ms": 248,
-      "heading": 221
-    },
-    {
-      "icao24": "484416",
-      "callsign": "KLM701",
-      "origin": "Kingdom of the Netherlands",
-      "coords": [
-        -12.504,
-        34.186
-      ],
-      "altitude_m": 10058,
-      "velocity_ms": 262,
-      "heading": 207
-    },
-    {
-      "icao24": "495293",
-      "callsign": "TAP97LS",
+      "icao24": "4952cd",
+      "callsign": "TAP1550",
       "origin": "Portugal",
       "coords": [
-        -12.956,
-        35.894
+        -14.596,
+        30.574
+      ],
+      "altitude_m": 11598,
+      "velocity_ms": 230,
+      "heading": 29
+    },
+    {
+      "icao24": "495309",
+      "callsign": "TAP44NP",
+      "origin": "Portugal",
+      "coords": [
+        -15.98,
+        28.141
       ],
       "altitude_m": 11895,
-      "velocity_ms": 229,
-      "heading": 226
+      "velocity_ms": 228,
+      "heading": 26
     },
     {
-      "icao24": "7811a5",
-      "callsign": "CCA897",
-      "origin": "China",
+      "icao24": "4951ce",
+      "callsign": "TAP96AW",
+      "origin": "Portugal",
       "coords": [
-        -16.125,
-        28.118
+        -16.199,
+        33.067
       ],
-      "altitude_m": 10660,
-      "velocity_ms": 249,
-      "heading": 204
-    },
-    {
-      "icao24": "02a262",
-      "callsign": "TAR705",
-      "origin": "Tunisia",
-      "coords": [
-        -5.278,
-        33.798
-      ],
-      "altitude_m": 10980,
-      "velocity_ms": 242,
-      "heading": 248
-    },
-    {
-      "icao24": "e4818b",
-      "callsign": "TAM8085",
-      "origin": "Brazil",
-      "coords": [
-        -15.544,
-        28.907
-      ],
-      "altitude_m": 9449,
-      "velocity_ms": 252,
-      "heading": 206
-    },
-    {
-      "icao24": "407798",
-      "callsign": "BAW247",
-      "origin": "United Kingdom",
-      "coords": [
-        -11.838,
-        35.335
-      ],
-      "altitude_m": 10668,
-      "velocity_ms": 268,
-      "heading": 207
-    },
-    {
-      "icao24": "aac33e",
-      "callsign": "AVA046A",
-      "origin": "United States",
-      "coords": [
-        -16.039,
-        35.894
-      ],
-      "altitude_m": 13099,
-      "velocity_ms": 254,
-      "heading": 61
-    },
-    {
-      "icao24": "717cea",
-      "callsign": "KNE1664",
-      "origin": "Saudi Arabia",
-      "coords": [
-        -4.496,
-        34.181
-      ],
-      "altitude_m": 10668,
-      "velocity_ms": 200,
-      "heading": 72
+      "altitude_m": 7094,
+      "velocity_ms": 197,
+      "heading": 43
     }
   ],
   "gdelt": [],
@@ -265,8 +184,8 @@
   ],
   "internetHealth": {
     "status": "anomalies",
-    "alerts24h": 4,
-    "checkedAt": "2026-12-24T23:51:59.717Z",
+    "alerts24h": 3,
+    "checkedAt": "2026-12-25T04:11:16.698Z",
     "source": "IODA (Georgia Tech)"
   }
 }
