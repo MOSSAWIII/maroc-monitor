@@ -27,10 +27,10 @@
     {
       "date": "2026-12-25",
       "avgDamFill": 64,
-      "peakDust": 1356,
+      "peakDust": 1828,
       "eurMad": 11.01,
       "usdMad": 10.29,
-      "flights": 5
+      "flights": 60
     }
   ]
 }
