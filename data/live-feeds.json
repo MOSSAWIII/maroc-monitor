@@ -1,6 +1,59 @@
 {
-  "generatedAt": "2026-12-26T18:35:49.868Z",
+  "generatedAt": "2026-12-26T23:17:53.190Z",
   "news": [
+    {
+      "title": "Tindouf : des manifestants bloquent des axes stratégiques, la contestation prend de l’ampleur",
+      "link": "https://fr.hespress.com/501964-tindouf-des-manifestants-bloquent-des-axes-strategiques-la-contestation-prend-de-lampleur.html",
+      "pubDate": "Sat, 26 Dec 2026 22:33:58 +0000",
+      "source": "Hespress FR",
+      "topic": "general",
+      "place": null,
+      "region": null,
+      "coords": null
+    },
+    {
+      "title": "Botola : L’AS FAR s’impose à Tétouan face au MAT",
+      "link": "https://fr.hespress.com/501961-botola-las-far-simpose-a-tetouan-face-au-mat.html",
+      "pubDate": "Sat, 26 Dec 2026 21:25:38 +0000",
+      "source": "Hespress FR",
+      "topic": "general",
+      "place": "Tetouan / Rif",
+      "region": "MA-01",
+      "coords": [
+        -5.368,
+        35.578
+      ]
+    },
+    {
+      "title": "Le parti Vox réclame la fermeture du passage frontalier de Sebta",
+      "link": "https://fr.hespress.com/501952-le-parti-vox-reclame-la-fermeture-du-passage-frontalier-de-sebta.html",
+      "pubDate": "Sat, 26 Dec 2026 20:34:08 +0000",
+      "source": "Hespress FR",
+      "topic": "general",
+      "place": null,
+      "region": null,
+      "coords": null
+    },
+    {
+      "title": "Gaza : quatre morts dans des tirs israéliens, selon les secours",
+      "link": "https://fr.hespress.com/501955-gaza-quatre-morts-dans-des-tirs-israeliens-selon-les-secours.html",
+      "pubDate": "Sat, 26 Dec 2026 19:57:10 +0000",
+      "source": "Hespress FR",
+      "topic": "general",
+      "place": null,
+      "region": null,
+      "coords": null
+    },
+    {
+      "title": "Chirurgie de la rétine : le savoir-faire marocain brille en direct à Florence",
+      "link": "https://fr.hespress.com/501907-chirurgie-de-la-retine-le-savoir-faire-marocain-brille-en-direct-a-florence.html",
+      "pubDate": "Sat, 26 Dec 2026 18:31:23 +0000",
+      "source": "Hespress FR",
+      "topic": "general",
+      "place": null,
+      "region": null,
+      "coords": null
+    },
     {
       "title": "Le rappeur Maes interpellé au Maroc sur la base d’un mandat d’arrêt français",
       "link": "https://fr.hespress.com/501945-le-rappeur-maes-interpelle-au-maroc-sur-la-base-dun-mandat-darret-francais.html",
@@ -53,784 +106,284 @@
       "place": null,
       "region": null,
       "coords": null
-    },
-    {
-      "title": "Classement FIFA : le Maroc termine 2026 au septième rang des sélections ayant gagné le plus de points",
-      "link": "https://fr.hespress.com/501941-classement-fifa-le-maroc-termine-2026-au-septieme-rang-des-selections-ayant-gagne-le-plus-de-points.html",
-      "pubDate": "Sat, 26 Dec 2026 13:58:14 +0000",
-      "source": "Hespress FR",
-      "topic": "maritime",
-      "place": null,
-      "region": null,
-      "coords": null
-    },
-    {
-      "title": "Maroc-Chine : les échanges commerciaux atteignent près de 10 milliards de dollars en neuf mois",
-      "link": "https://fr.hespress.com/501939-maroc-chine-les-echanges-commerciaux-atteignent-pres-de-10-milliards-de-dollars-en-neuf-mois.html",
-      "pubDate": "Sat, 26 Dec 2026 12:32:34 +0000",
-      "source": "Hespress FR",
-      "topic": "general",
-      "place": "Rabat-Kenitra",
-      "region": "MA-04",
-      "coords": [
-        -6.849,
-        34.021
-      ]
-    },
-    {
-      "title": "Semaine dans le rouge pour la Bourse de Casablanca",
-      "link": "https://fr.hespress.com/501942-semaine-dans-le-rouge-pour-la-bourse-de-casablanca-29.html",
-      "pubDate": "Sat, 26 Dec 2026 12:24:37 +0000",
-      "source": "Hespress FR",
-      "topic": "economy",
-      "place": "Casablanca-Settat",
-      "region": "MA-06",
-      "coords": [
-        -7.59,
-        33.573
-      ]
-    },
-    {
-      "title": "Le dirham s'apprécie de 0,3% face à l'euro du 17 au 23 décembre",
-      "link": "https://fr.hespress.com/501933-le-dirham-sapprecie-de-03-face-a-leuro-du-17-au-23-decembre.html",
-      "pubDate": "Sat, 26 Dec 2026 10:55:25 +0000",
-      "source": "Hespress FR",
-      "topic": "economy",
-      "place": null,
-      "region": null,
-      "coords": null
-    },
-    {
-      "title": "Mécanisme carbone européen : quels risques pour les exportateurs marocains ?",
-      "link": "https://fr.hespress.com/501079-mecanisme-carbone-europeen-quels-risques-pour-les-exportateurs-marocains.html",
-      "pubDate": "Sat, 26 Dec 2026 10:36:32 +0000",
-      "source": "Hespress FR",
-      "topic": "general",
-      "place": null,
-      "region": null,
-      "coords": null
     }
   ],
   "flights": [
     {
-      "icao24": "3c5ee6",
-      "callsign": "EWG6LA",
-      "origin": "Germany",
+      "icao24": "e48ba8",
+      "callsign": "TAM8071",
+      "origin": "Brazil",
       "coords": [
-        -14.006,
-        28.723
+        -14.692,
+        31.878
       ],
-      "altitude_m": 9716,
-      "velocity_ms": 225,
-      "heading": 218
-    },
-    {
-      "icao24": "4aca84",
-      "callsign": "NSZ3679",
-      "origin": "Sweden",
-      "coords": [
-        -14.46,
-        32.373
-      ],
-      "altitude_m": 10973,
-      "velocity_ms": 219,
-      "heading": 34
-    },
-    {
-      "icao24": "4aca98",
-      "callsign": "NOZ9067",
-      "origin": "Sweden",
-      "coords": [
-        -15.23,
-        28.246
-      ],
-      "altitude_m": 2888,
-      "velocity_ms": 141,
-      "heading": 29
-    },
-    {
-      "icao24": "4aca8d",
-      "callsign": "NSZ4270",
-      "origin": "Sweden",
-      "coords": [
-        -16.231,
-        28.232
-      ],
-      "altitude_m": 3353,
-      "velocity_ms": 166,
-      "heading": 7
-    },
-    {
-      "icao24": "4400b3",
-      "callsign": "EJU34GY",
-      "origin": "Austria",
-      "coords": [
-        -7.366,
-        33.026
-      ],
-      "altitude_m": 10516,
-      "velocity_ms": 221,
-      "heading": 10
-    },
-    {
-      "icao24": "47a039",
-      "callsign": "NOZ1715",
-      "origin": "Norway",
-      "coords": [
-        -14.105,
-        32.014
-      ],
-      "altitude_m": 10584,
-      "velocity_ms": 226,
-      "heading": 28
-    },
-    {
-      "icao24": "3443d2",
-      "callsign": "3443d2",
-      "origin": "Spain",
-      "coords": [
-        -10.942,
-        30.258
-      ],
-      "altitude_m": 11270,
-      "velocity_ms": 234,
-      "heading": 231
-    },
-    {
-      "icao24": "440389",
-      "callsign": "EJU15NM",
-      "origin": "Austria",
-      "coords": [
-        -11.943,
-        30.341
-      ],
-      "altitude_m": 10980,
-      "velocity_ms": 217,
-      "heading": 42
-    },
-    {
-      "icao24": "4aca46",
-      "callsign": "NSZ2CV",
-      "origin": "Sweden",
-      "coords": [
-        -14.95,
-        28.69
-      ],
-      "altitude_m": 5761,
-      "velocity_ms": 208,
-      "heading": 29
-    },
-    {
-      "icao24": "4401d1",
-      "callsign": "EJU87DN",
-      "origin": "Austria",
-      "coords": [
-        -13.503,
-        29.261
-      ],
-      "altitude_m": 11285,
-      "velocity_ms": 243,
-      "heading": 219
-    },
-    {
-      "icao24": "44003a",
-      "callsign": "AUA40L",
-      "origin": "Austria",
-      "coords": [
-        -10.46,
-        34.274
-      ],
-      "altitude_m": 10973,
-      "velocity_ms": 226,
-      "heading": 36
-    },
-    {
-      "icao24": "440051",
-      "callsign": "EJU69VZ",
-      "origin": "Austria",
-      "coords": [
-        -13.715,
-        29.03
-      ],
-      "altitude_m": 11285,
-      "velocity_ms": 237,
-      "heading": 219
-    },
-    {
-      "icao24": "471d65",
-      "callsign": "WZZ374",
-      "origin": "Hungary",
-      "coords": [
-        -4.057,
-        34.111
-      ],
-      "altitude_m": 10973,
-      "velocity_ms": 251,
-      "heading": 239
-    },
-    {
-      "icao24": "40690a",
-      "callsign": "EZY64CZ",
-      "origin": "United Kingdom",
-      "coords": [
-        -14.543,
-        29.941
-      ],
-      "altitude_m": 10706,
-      "velocity_ms": 210,
-      "heading": 20
-    },
-    {
-      "icao24": "440191",
-      "callsign": "EJU81TP",
-      "origin": "Austria",
-      "coords": [
-        -5.031,
-        35.944
-      ],
-      "altitude_m": 11278,
-      "velocity_ms": 242,
-      "heading": 220
-    },
-    {
-      "icao24": "440159",
-      "callsign": "EJU45DT",
-      "origin": "Austria",
-      "coords": [
-        -15.168,
-        31.413
-      ],
-      "altitude_m": 10973,
-      "velocity_ms": 209,
-      "heading": 33
-    },
-    {
-      "icao24": "4892c6",
-      "callsign": "ENT4DA",
-      "origin": "Poland",
-      "coords": [
-        -14.584,
-        35.227
-      ],
-      "altitude_m": 10973,
-      "velocity_ms": 215,
-      "heading": 30
-    },
-    {
-      "icao24": "34568f",
-      "callsign": "NAY7SZ",
-      "origin": "Spain",
-      "coords": [
-        -16.764,
-        28.531
-      ],
-      "altitude_m": 2446,
-      "velocity_ms": 145,
-      "heading": 266
-    },
-    {
-      "icao24": "345643",
-      "callsign": "VLG7WZ",
-      "origin": "Spain",
-      "coords": [
-        -13.22,
-        29.944
-      ],
-      "altitude_m": 10676,
-      "velocity_ms": 237,
-      "heading": 233
-    },
-    {
-      "icao24": "3451ca",
-      "callsign": "RSC7",
-      "origin": "Spain",
-      "coords": [
-        -14.547,
-        28.768
-      ],
-      "altitude_m": 3658,
-      "velocity_ms": 140,
-      "heading": 261
-    },
-    {
-      "icao24": "44cdc5",
-      "callsign": "BEL4DR",
-      "origin": "Belgium",
-      "coords": [
-        -14.457,
-        29.368
-      ],
-      "altitude_m": 9205,
-      "velocity_ms": 222,
-      "heading": 34
-    },
-    {
-      "icao24": "020122",
-      "callsign": "RAM216",
-      "origin": "Morocco",
-      "coords": [
-        -5.721,
-        34.103
-      ],
-      "altitude_m": 9647,
-      "velocity_ms": 239,
-      "heading": 50
-    },
-    {
-      "icao24": "4ab822",
-      "callsign": "NOZ4YM",
-      "origin": "Sweden",
-      "coords": [
-        -14.58,
-        29.85
-      ],
-      "altitude_m": 8710,
-      "velocity_ms": 225,
-      "heading": 19
-    },
-    {
-      "icao24": "3452ca",
-      "callsign": "RSC757",
-      "origin": "Spain",
-      "coords": [
-        -16.418,
-        28.508
-      ],
-      "altitude_m": 853,
-      "velocity_ms": 59,
-      "heading": 109
-    },
-    {
-      "icao24": "346398",
-      "callsign": "IBB20XZ",
-      "origin": "Spain",
-      "coords": [
-        -15.231,
-        28.114
-      ],
-      "altitude_m": 2987,
-      "velocity_ms": 138,
-      "heading": 50
-    },
-    {
-      "icao24": "345042",
-      "callsign": "VLG9ZH",
-      "origin": "Spain",
-      "coords": [
-        -12.852,
-        35.017
-      ],
-      "altitude_m": 10051,
-      "velocity_ms": 234,
+      "altitude_m": 10058,
+      "velocity_ms": 261,
       "heading": 222
     },
     {
-      "icao24": "345108",
-      "callsign": "VLG3110",
+      "icao24": "34440b",
+      "callsign": "VLG7125",
       "origin": "Spain",
       "coords": [
-        -7.59,
-        32.996
+        -3.284,
+        35.784
       ],
-      "altitude_m": 11278,
-      "velocity_ms": 236,
-      "heading": 211
+      "altitude_m": 10973,
+      "velocity_ms": 226,
+      "heading": 35
     },
     {
-      "icao24": "406542",
-      "callsign": "EZY98MH",
-      "origin": "United Kingdom",
+      "icao24": "4401e8",
+      "callsign": "EJU41DC",
+      "origin": "Austria",
       "coords": [
-        -14.417,
-        28.689
+        -14.287,
+        31.027
       ],
-      "altitude_m": 10660,
-      "velocity_ms": 237,
-      "heading": 227
+      "altitude_m": 10980,
+      "velocity_ms": 219,
+      "heading": 25
     },
     {
-      "icao24": "407862",
-      "callsign": "EXS6CP",
-      "origin": "United Kingdom",
+      "icao24": "345642",
+      "callsign": "VLG5KG",
+      "origin": "Spain",
       "coords": [
-        -11.803,
-        35.499
+        -8.061,
+        34.245
       ],
-      "altitude_m": 11582,
-      "velocity_ms": 216,
-      "heading": 19
-    },
-    {
-      "icao24": "44cc47",
-      "callsign": "BEL1JM",
-      "origin": "Belgium",
-      "coords": [
-        -8.492,
-        34.798
-      ],
-      "altitude_m": 11887,
-      "velocity_ms": 233,
-      "heading": 219
-    },
-    {
-      "icao24": "3c48ee",
-      "callsign": "EWG46U",
-      "origin": "Germany",
-      "coords": [
-        -14.99,
-        34.083
-      ],
-      "altitude_m": 11544,
-      "velocity_ms": 206,
+      "altitude_m": 10973,
+      "velocity_ms": 227,
       "heading": 42
     },
     {
-      "icao24": "4078f0",
-      "callsign": "EZY71UG",
-      "origin": "United Kingdom",
+      "icao24": "346690",
+      "callsign": "VLG26WB",
+      "origin": "Spain",
       "coords": [
-        -14.981,
-        31.703
+        -5.132,
+        36.178
       ],
       "altitude_m": 10363,
-      "velocity_ms": 215,
-      "heading": 34
+      "velocity_ms": 228,
+      "heading": 50
     },
     {
-      "icao24": "406670",
-      "callsign": "EZY61UW",
-      "origin": "United Kingdom",
-      "coords": [
-        -11.728,
-        34.3
-      ],
-      "altitude_m": 10973,
-      "velocity_ms": 230,
-      "heading": 21
-    },
-    {
-      "icao24": "346581",
-      "callsign": "NAY785",
-      "origin": "Spain",
-      "coords": [
-        -14.073,
-        28.745
-      ],
-      "altitude_m": 3658,
-      "velocity_ms": 147,
-      "heading": 233
-    },
-    {
-      "icao24": "406669",
-      "callsign": "EZY59ZU",
-      "origin": "United Kingdom",
-      "coords": [
-        -16.933,
-        28.426
-      ],
-      "altitude_m": 4001,
-      "velocity_ms": 194,
-      "heading": 187
-    },
-    {
-      "icao24": "345215",
-      "callsign": "AEA7029",
-      "origin": "Spain",
-      "coords": [
-        -8.902,
-        36.142
-      ],
-      "altitude_m": 11582,
-      "velocity_ms": 229,
-      "heading": 23
-    },
-    {
-      "icao24": "407959",
-      "callsign": "EZY97VT",
-      "origin": "United Kingdom",
-      "coords": [
-        -15.046,
-        34.526
-      ],
-      "altitude_m": 11285,
-      "velocity_ms": 244,
-      "heading": 212
-    },
-    {
-      "icao24": "4d00f2",
-      "callsign": "LGL2F",
-      "origin": "Luxembourg",
-      "coords": [
-        -13.673,
-        28.808
-      ],
-      "altitude_m": 4488,
-      "velocity_ms": 175,
-      "heading": 24
-    },
-    {
-      "icao24": "4d00e9",
-      "callsign": "LGL712",
-      "origin": "Luxembourg",
-      "coords": [
-        -15.458,
-        30.864
-      ],
-      "altitude_m": 11582,
-      "velocity_ms": 207,
-      "heading": 17
-    },
-    {
-      "icao24": "0201d5",
-      "callsign": "RAM931G",
+      "icao24": "0200ea",
+      "callsign": "RAM1400",
       "origin": "Morocco",
       "coords": [
-        -6.684,
-        33.913
+        -4.115,
+        34.235
       ],
-      "altitude_m": 7666,
-      "velocity_ms": 222,
-      "heading": 214
+      "altitude_m": 10363,
+      "velocity_ms": 216,
+      "heading": 73
     },
     {
-      "icao24": "406f86",
-      "callsign": "EXS3ME",
-      "origin": "United Kingdom",
+      "icao24": "020095",
+      "callsign": "RAM271",
+      "origin": "Morocco",
       "coords": [
-        -10.907,
-        36.095
+        -4.866,
+        34.09
       ],
-      "altitude_m": 10973,
-      "velocity_ms": 221,
-      "heading": 17
+      "altitude_m": 11270,
+      "velocity_ms": 244,
+      "heading": 217
     },
     {
-      "icao24": "485123",
-      "callsign": "TRA59U",
-      "origin": "Kingdom of the Netherlands",
+      "icao24": "3475da",
+      "callsign": "VLG3134",
+      "origin": "Spain",
       "coords": [
-        -11.756,
-        35.617
+        -13.914,
+        28.421
       ],
-      "altitude_m": 11582,
+      "altitude_m": 8687,
       "velocity_ms": 222,
+      "heading": 237
+    },
+    {
+      "icao24": "090151",
+      "callsign": "DTA653",
+      "origin": "Angola",
+      "coords": [
+        -8.001,
+        34.137
+      ],
+      "altitude_m": 11270,
+      "velocity_ms": 260,
+      "heading": 189
+    },
+    {
+      "icao24": "710dc1",
+      "callsign": "KNE1672",
+      "origin": "Saudi Arabia",
+      "coords": [
+        -2.527,
+        34.716
+      ],
+      "altitude_m": 10058,
+      "velocity_ms": 216,
+      "heading": 77
+    },
+    {
+      "icao24": "4952a3",
+      "callsign": "TAP3059",
+      "origin": "Portugal",
+      "coords": [
+        -16.103,
+        27.926
+      ],
+      "altitude_m": 11278,
+      "velocity_ms": 253,
+      "heading": 206
+    },
+    {
+      "icao24": "4ca8d9",
+      "callsign": "RYR3185",
+      "origin": "Ireland",
+      "coords": [
+        -6.276,
+        34.561
+      ],
+      "altitude_m": 3063,
+      "velocity_ms": 168,
+      "heading": 216
+    },
+    {
+      "icao24": "4ca801",
+      "callsign": "RYR66FY",
+      "origin": "Ireland",
+      "coords": [
+        -6.22,
+        34.589
+      ],
+      "altitude_m": 11278,
+      "velocity_ms": 244,
+      "heading": 215
+    },
+    {
+      "icao24": "3474da",
+      "callsign": "IBS1552",
+      "origin": "Spain",
+      "coords": [
+        -8.341,
+        35.976
+      ],
+      "altitude_m": 10980,
+      "velocity_ms": 227,
       "heading": 36
     },
     {
-      "icao24": "44d1a6",
-      "callsign": "JAF70G",
-      "origin": "Belgium",
+      "icao24": "347685",
+      "callsign": "GES301E",
+      "origin": "Spain",
       "coords": [
-        -6.013,
-        35.952
+        -6.837,
+        34.895
       ],
-      "altitude_m": 2134,
-      "velocity_ms": 139,
-      "heading": 6
+      "altitude_m": 12192,
+      "velocity_ms": 223,
+      "heading": 27
     },
     {
-      "icao24": "48520b",
-      "callsign": "TRA10G",
-      "origin": "Kingdom of the Netherlands",
+      "icao24": "0101bc",
+      "callsign": "MSR861",
+      "origin": "Egypt",
       "coords": [
-        -11.338,
-        36.037
+        -5.939,
+        33.587
+      ],
+      "altitude_m": 8915,
+      "velocity_ms": 233,
+      "heading": 247
+    },
+    {
+      "icao24": "4d2503",
+      "callsign": "RYR59WQ",
+      "origin": "Malta",
+      "coords": [
+        -8.632,
+        33.362
       ],
       "altitude_m": 11582,
-      "velocity_ms": 226,
-      "heading": 37
+      "velocity_ms": 217,
+      "heading": 44
     },
     {
-      "icao24": "502cc7",
-      "callsign": "ASL598",
-      "origin": "Latvia",
-      "coords": [
-        -14.806,
-        28.1
-      ],
-      "altitude_m": 11247,
-      "velocity_ms": 232,
-      "heading": 244
-    },
-    {
-      "icao24": "405d0f",
-      "callsign": "EZY81DW",
-      "origin": "United Kingdom",
-      "coords": [
-        -13.008,
-        31.425
-      ],
-      "altitude_m": 10980,
-      "velocity_ms": 223,
-      "heading": 20
-    },
-    {
-      "icao24": "407fac",
-      "callsign": "TOM87H",
-      "origin": "United Kingdom",
-      "coords": [
-        -15.838,
-        31.995
-      ],
-      "altitude_m": 11278,
-      "velocity_ms": 257,
-      "heading": 191
-    },
-    {
-      "icao24": "3424d4",
-      "callsign": "3424d4",
+      "icao24": "347247",
+      "callsign": "IBS15LN",
       "origin": "Spain",
       "coords": [
-        -16.138,
-        28.491
-      ],
-      "altitude_m": 2949,
-      "velocity_ms": 145,
-      "heading": 31
-    },
-    {
-      "icao24": "3424d5",
-      "callsign": "VLG10FL",
-      "origin": "Spain",
-      "coords": [
-        -5.958,
-        33.477
+        -8.818,
+        34.43
       ],
       "altitude_m": 11278,
-      "velocity_ms": 241,
-      "heading": 223
+      "velocity_ms": 239,
+      "heading": 219
     },
     {
-      "icao24": "4ca295",
-      "callsign": "EIN709",
+      "icao24": "4d2428",
+      "callsign": "WMT472",
+      "origin": "Malta",
+      "coords": [
+        -3.459,
+        35.644
+      ],
+      "altitude_m": 11582,
+      "velocity_ms": 213,
+      "heading": 44
+    },
+    {
+      "icao24": "4cae49",
+      "callsign": "RYR7DU",
       "origin": "Ireland",
       "coords": [
-        -7.751,
-        34.756
+        -13.293,
+        29.045
       ],
-      "altitude_m": 11262,
-      "velocity_ms": 228,
-      "heading": 355
+      "altitude_m": 3444,
+      "velocity_ms": 187,
+      "heading": 197
     },
     {
-      "icao24": "06a01c",
-      "callsign": "QAF6",
-      "origin": "Qatar",
-      "coords": [
-        -4.054,
-        34.486
-      ],
-      "altitude_m": 11582,
-      "velocity_ms": 224,
-      "heading": 26
-    },
-    {
-      "icao24": "3420ca",
-      "callsign": "IBE09GR",
+      "icao24": "3472c9",
+      "callsign": "IBS16GM",
       "origin": "Spain",
       "coords": [
-        -6.343,
-        34.462
+        -9.011,
+        33.334
       ],
-      "altitude_m": 10058,
-      "velocity_ms": 238,
-      "heading": 196
-    },
-    {
-      "icao24": "39cea8",
-      "callsign": "TVF57ET",
-      "origin": "France",
-      "coords": [
-        -4.762,
-        34.395
-      ],
-      "altitude_m": 7536,
-      "velocity_ms": 191,
+      "altitude_m": 10965,
+      "velocity_ms": 219,
       "heading": 41
     },
     {
-      "icao24": "406c72",
-      "callsign": "EZY27RP",
-      "origin": "United Kingdom",
+      "icao24": "4d2264",
+      "callsign": "RYR6DT",
+      "origin": "Malta",
       "coords": [
-        -16.085,
-        28.955
+        -6.662,
+        35.412
       ],
-      "altitude_m": 7513,
-      "velocity_ms": 204,
-      "heading": 16
+      "altitude_m": 10973,
+      "velocity_ms": 227,
+      "heading": 33
     },
     {
-      "icao24": "407f7a",
-      "callsign": "EZY51GD",
-      "origin": "United Kingdom",
+      "icao24": "4b18f1",
+      "callsign": "EDW204",
+      "origin": "Switzerland",
       "coords": [
-        -16.445,
-        31.653
+        -12.721,
+        30.112
       ],
       "altitude_m": 11278,
-      "velocity_ms": 246,
-      "heading": 201
-    },
-    {
-      "icao24": "49d034",
-      "callsign": "TVF62RG",
-      "origin": "Czech Republic",
-      "coords": [
-        -13.4,
-        29.772
-      ],
-      "altitude_m": 7269,
-      "velocity_ms": 207,
-      "heading": 7
-    },
-    {
-      "icao24": "47a097",
-      "callsign": "NOZ9YS",
-      "origin": "Norway",
-      "coords": [
-        -14.792,
-        29.005
-      ],
-      "altitude_m": 7811,
-      "velocity_ms": 215,
-      "heading": 16
-    },
-    {
-      "icao24": "408052",
-      "callsign": "EZY31XT",
-      "origin": "United Kingdom",
-      "coords": [
-        -16.965,
-        28.329
-      ],
-      "altitude_m": 2835,
-      "velocity_ms": 177,
-      "heading": 182
-    },
-    {
-      "icao24": "4951ef",
-      "callsign": "TAP035",
-      "origin": "Portugal",
-      "coords": [
-        -16.555,
-        31.195
-      ],
-      "altitude_m": 10668,
-      "velocity_ms": 257,
-      "heading": 174
-    },
-    {
-      "icao24": "408210",
-      "callsign": "EXS79Y",
-      "origin": "United Kingdom",
-      "coords": [
-        -16.916,
-        28.751
-      ],
-      "altitude_m": 5685,
-      "velocity_ms": 183,
-      "heading": 185
+      "velocity_ms": 240,
+      "heading": 219
     }
   ],
   "gdelt": [],
@@ -848,7 +401,7 @@
   "internetHealth": {
     "status": "nominal",
     "alerts24h": 0,
-    "checkedAt": "2026-12-26T18:35:41.474Z",
+    "checkedAt": "2026-12-26T23:17:44.543Z",
     "source": "IODA (Georgia Tech)"
   }
 }
