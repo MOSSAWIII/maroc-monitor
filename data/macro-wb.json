@@ -1,53 +1,7 @@
 {
-  "updatedAt": "2026-12-28T01:53:52.272Z",
+  "updatedAt": "2026-12-28T09:11:37.123Z",
   "source": "World Bank Open Data (MAR)",
   "series": {
-    "gdpGrowth": {
-      "label": "GDP Growth (%)",
-      "unit": "%",
-      "points": [
-        {
-          "year": "2016",
-          "value": 0.52
-        },
-        {
-          "year": "2017",
-          "value": 5.06
-        },
-        {
-          "year": "2018",
-          "value": 3.07
-        },
-        {
-          "year": "2019",
-          "value": 2.89
-        },
-        {
-          "year": "2020",
-          "value": -7.18
-        },
-        {
-          "year": "2021",
-          "value": 8.15
-        },
-        {
-          "year": "2022",
-          "value": 1.81
-        },
-        {
-          "year": "2023",
-          "value": 3.79
-        },
-        {
-          "year": "2024",
-          "value": 4.36
-        },
-        {
-          "year": "2025",
-          "value": 4.86
-        }
-      ]
-    },
     "inflation": {
       "label": "CPI Inflation (%)",
       "unit": "%",
