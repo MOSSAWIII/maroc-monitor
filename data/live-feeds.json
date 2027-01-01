@@ -1,6 +1,72 @@
 {
-  "generatedAt": "2026-12-31T23:02:10.592Z",
+  "generatedAt": "2027-01-01T04:56:52.019Z",
   "news": [
+    {
+      "title": "Maroc : un déficit commercial de 413,41 MMDH à fin novembre",
+      "link": "https://fr.hespress.com/502473-maroc-un-deficit-commercial-de-41341-mmdh-a-fin-novembre.html",
+      "pubDate": "Fri, 01 Jan 2027 04:22:02 +0000",
+      "source": "Hespress FR",
+      "topic": "general",
+      "place": null,
+      "region": null,
+      "coords": null
+    },
+    {
+      "title": "Semaine dans le vert pour la Bourse de Casablanca",
+      "link": "https://fr.hespress.com/502461-semaine-dans-le-vert-pour-la-bourse-de-casablanca-4.html",
+      "pubDate": "Fri, 01 Jan 2027 02:54:59 +0000",
+      "source": "Hespress FR",
+      "topic": "economy",
+      "place": "Casablanca-Settat",
+      "region": "MA-06",
+      "coords": [
+        -7.59,
+        33.573
+      ]
+    },
+    {
+      "title": "Nouvel An: le Roi échange des messages de félicitations avec des Chefs d’État et de gouvernement de pays frères et amis",
+      "link": "https://fr.hespress.com/502481-nouvel-an-le-roi-echange-des-messages-de-felicitations-avec-des-chefs-detat-et-de-gouvernement-de-pays-freres-et-amis-3.html",
+      "pubDate": "Fri, 01 Jan 2027 01:23:35 +0000",
+      "source": "Hespress FR",
+      "topic": "general",
+      "place": null,
+      "region": null,
+      "coords": null
+    },
+    {
+      "title": "Tourisme : les recettes Voyages dépassent déjà le record annuel de 2025",
+      "link": "https://fr.hespress.com/502468-tourisme-les-recettes-voyages-depassent-deja-le-record-annuel-de-2025.html",
+      "pubDate": "Fri, 01 Jan 2027 00:00:36 +0000",
+      "source": "Hespress FR",
+      "topic": "general",
+      "place": null,
+      "region": null,
+      "coords": null
+    },
+    {
+      "title": "Foot: L’AS FAR se sépare à l’amiable de son entraîneur Pedro Gonçalves",
+      "link": "https://fr.hespress.com/502470-foot-las-far-se-separe-a-lamiable-de-son-entraineur-pedro-goncalves.html",
+      "pubDate": "Thu, 31 Dec 2026 23:58:38 +0000",
+      "source": "Hespress FR",
+      "topic": "general",
+      "place": "Casablanca-Settat",
+      "region": "MA-06",
+      "coords": [
+        -7.59,
+        33.573
+      ]
+    },
+    {
+      "title": "Aéronautique : les exportations grimpent de 16,2% à fin novembre",
+      "link": "https://fr.hespress.com/502466-aeronautique-les-exportations-grimpent-de-162-a-fin-novembre.html",
+      "pubDate": "Thu, 31 Dec 2026 22:10:46 +0000",
+      "source": "Hespress FR",
+      "topic": "general",
+      "place": null,
+      "region": null,
+      "coords": null
+    },
     {
       "title": "Hespress FR vous souhaite une bonne et heureuse année 2027",
       "link": "https://fr.hespress.com/502463-hespress-fr-vous-souhaite-une-bonne-et-heureuse-annee-2027.html",
@@ -40,242 +106,128 @@
       "place": null,
       "region": null,
       "coords": null
-    },
-    {
-      "title": "Marrakech : l’aéroport Ménara franchit pour la première fois le cap des 11 millions de passagers",
-      "link": "https://fr.hespress.com/502456-marrakech-laeroport-menara-franchit-pour-la-premiere-fois-le-cap-des-11-millions-de-passagers.html",
-      "pubDate": "Thu, 31 Dec 2026 18:15:28 +0000",
-      "source": "Hespress FR",
-      "topic": "maritime",
-      "place": "Marrakech-Safi",
-      "region": "MA-07",
-      "coords": [
-        -7.981,
-        31.63
-      ]
-    },
-    {
-      "title": "Douanes : ce que la loi de finances 2027 change au Maroc",
-      "link": "https://fr.hespress.com/502435-douanes-ce-que-la-loi-de-finances-2027-change-au-maroc.html",
-      "pubDate": "Thu, 31 Dec 2026 18:07:17 +0000",
-      "source": "Hespress FR",
-      "topic": "2030",
-      "place": null,
-      "region": null,
-      "coords": null
-    },
-    {
-      "title": "Défense : la Turquie demande à Washington de lever les sanctions après l’abandon des S-400",
-      "link": "https://fr.hespress.com/502458-defense-la-turquie-demande-a-washington-de-lever-les-sanctions-apres-labandon-des-s-400.html",
-      "pubDate": "Thu, 31 Dec 2026 17:27:04 +0000",
-      "source": "Hespress FR",
-      "topic": "general",
-      "place": null,
-      "region": null,
-      "coords": null
-    },
-    {
-      "title": "La Bourse de Casablanca termine dans le vert",
-      "link": "https://fr.hespress.com/502442-la-bourse-de-casablanca-termine-dans-le-vert-44.html",
-      "pubDate": "Thu, 31 Dec 2026 16:23:56 +0000",
-      "source": "Hespress FR",
-      "topic": "economy",
-      "place": "Casablanca-Settat",
-      "region": "MA-06",
-      "coords": [
-        -7.59,
-        33.573
-      ]
-    },
-    {
-      "title": "Carburants : le gasoil et l’essence attendus en baisse",
-      "link": "https://fr.hespress.com/502430-carburants-le-gasoil-et-lessence-attendus-en-baisse.html",
-      "pubDate": "Thu, 31 Dec 2026 16:01:37 +0000",
-      "source": "Hespress FR",
-      "topic": "general",
-      "place": null,
-      "region": null,
-      "coords": null
-    },
-    {
-      "title": "Ligue Europa : L'OM et le Levski Sofia saisissent le TAS",
-      "link": "https://fr.hespress.com/502433-ligue-europa-lom-et-le-levski-sofia-saisissent-le-tas.html",
-      "pubDate": "Thu, 31 Dec 2026 15:53:09 +0000",
-      "source": "Hespress FR",
-      "topic": "general",
-      "place": null,
-      "region": null,
-      "coords": null
     }
   ],
   "flights": [
     {
-      "icao24": "440083",
-      "callsign": "EJU57VA",
-      "origin": "Austria",
+      "icao24": "e48ba8",
+      "callsign": "TAM8146",
+      "origin": "Brazil",
       "coords": [
-        -8.052,
-        33.745
+        -14.355,
+        32.195
+      ],
+      "altitude_m": 11582,
+      "velocity_ms": 241,
+      "heading": 42
+    },
+    {
+      "icao24": "e06589",
+      "callsign": "ARG1134",
+      "origin": "Argentina",
+      "coords": [
+        -6.419,
+        35.642
+      ],
+      "altitude_m": 12192,
+      "velocity_ms": 227,
+      "heading": 25
+    },
+    {
+      "icao24": "e80473",
+      "callsign": "TAM8132",
+      "origin": "Chile",
+      "coords": [
+        -16.432,
+        30.398
+      ],
+      "altitude_m": 12192,
+      "velocity_ms": 240,
+      "heading": 19
+    },
+    {
+      "icao24": "502d58",
+      "callsign": "BTI6WU",
+      "origin": "Latvia",
+      "coords": [
+        -12.889,
+        30.051
       ],
       "altitude_m": 11278,
-      "velocity_ms": 229,
-      "heading": 190
+      "velocity_ms": 222,
+      "heading": 235
     },
     {
-      "icao24": "02010e",
-      "callsign": "RAM470",
-      "origin": "Morocco",
+      "icao24": "4952c7",
+      "callsign": "TAP96AW",
+      "origin": "Portugal",
       "coords": [
-        -6.668,
-        35.054
+        -13.332,
+        35.547
       ],
-      "altitude_m": 4610,
-      "velocity_ms": 96,
-      "heading": 24
-    },
-    {
-      "icao24": "0201b6",
-      "callsign": "RAM675K",
-      "origin": "Morocco",
-      "coords": [
-        -5.083,
-        35.885
-      ],
-      "altitude_m": 3292,
-      "velocity_ms": 178,
-      "heading": 223
-    },
-    {
-      "icao24": "345212",
-      "callsign": "VLG43WM",
-      "origin": "Spain",
-      "coords": [
-        -6.122,
-        35.469
-      ],
-      "altitude_m": 10348,
-      "velocity_ms": 225,
-      "heading": 56
-    },
-    {
-      "icao24": "0201d9",
-      "callsign": "CNTMM",
-      "origin": "Morocco",
-      "coords": [
-        -6.043,
-        34.849
-      ],
-      "altitude_m": 4976,
-      "velocity_ms": 220,
-      "heading": 214
-    },
-    {
-      "icao24": "0201d6",
-      "callsign": "RAM1400",
-      "origin": "Morocco",
-      "coords": [
-        -5.349,
-        34.037
-      ],
-      "altitude_m": 10058,
-      "velocity_ms": 237,
-      "heading": 75
-    },
-    {
-      "icao24": "090150",
-      "callsign": "DTA653",
-      "origin": "Angola",
-      "coords": [
-        -7.864,
-        35.584
-      ],
-      "altitude_m": 11270,
-      "velocity_ms": 271,
-      "heading": 175
-    },
-    {
-      "icao24": "44056b",
-      "callsign": "EJU42PX",
-      "origin": "Austria",
-      "coords": [
-        -7.38,
-        33.191
-      ],
-      "altitude_m": 11278,
-      "velocity_ms": 219,
-      "heading": 213
+      "altitude_m": 10973,
+      "velocity_ms": 216,
+      "heading": 44
     },
     {
       "icao24": "495154",
-      "callsign": "TAP1549",
+      "callsign": "TAP1550",
       "origin": "Portugal",
       "coords": [
-        -15.49,
-        29.001
+        -13.989,
+        31.513
       ],
-      "altitude_m": 10660,
-      "velocity_ms": 235,
-      "heading": 206
+      "altitude_m": 10965,
+      "velocity_ms": 224,
+      "heading": 29
     },
     {
-      "icao24": "4ca8da",
-      "callsign": "RYR87VL",
-      "origin": "Ireland",
+      "icao24": "495153",
+      "callsign": "TAP44NP",
+      "origin": "Portugal",
       "coords": [
-        -5.746,
-        35.715
+        -15.339,
+        29.277
       ],
-      "altitude_m": 701,
-      "velocity_ms": 83,
-      "heading": 276
+      "altitude_m": 10859,
+      "velocity_ms": 231,
+      "heading": 26
     },
     {
-      "icao24": "4ca622",
-      "callsign": "RYR29SN",
-      "origin": "Ireland",
+      "icao24": "424771",
+      "callsign": "JAS39",
+      "origin": "United Kingdom",
       "coords": [
-        -3.781,
-        35.153
+        -7.738,
+        34.545
       ],
-      "altitude_m": 10249,
-      "velocity_ms": 226,
-      "heading": 212
+      "altitude_m": 13716,
+      "velocity_ms": 246,
+      "heading": 42
     },
     {
-      "icao24": "4d2239",
-      "callsign": "RYR8AE",
-      "origin": "Malta",
+      "icao24": "4007f4",
+      "callsign": "BAW248",
+      "origin": "United Kingdom",
       "coords": [
-        -5.864,
-        35.925
+        -14.554,
+        33.906
       ],
-      "altitude_m": 10066,
-      "velocity_ms": 237,
-      "heading": 196
+      "altitude_m": 11582,
+      "velocity_ms": 231,
+      "heading": 26
     },
     {
-      "icao24": "4d2258",
-      "callsign": "RYR67WE",
-      "origin": "Malta",
+      "icao24": "04c11c",
+      "callsign": "KQA002",
+      "origin": "Kenya",
       "coords": [
-        -4.057,
-        34.784
+        -6.67,
+        35.88
       ],
-      "altitude_m": 6972,
-      "velocity_ms": 156,
-      "heading": 212
-    },
-    {
-      "icao24": "4d2186",
-      "callsign": "WMT2PM",
-      "origin": "Malta",
-      "coords": [
-        -3.266,
-        35.802
-      ],
-      "altitude_m": 10973,
-      "velocity_ms": 237,
-      "heading": 38
+      "altitude_m": 11575,
+      "velocity_ms": 233,
+      "heading": 284
     }
   ],
   "gdelt": [],
@@ -293,7 +245,7 @@
   "internetHealth": {
     "status": "nominal",
     "alerts24h": 0,
-    "checkedAt": "2026-12-31T23:02:02.316Z",
+    "checkedAt": "2027-01-01T04:56:44.592Z",
     "source": "IODA (Georgia Tech)"
   }
 }
