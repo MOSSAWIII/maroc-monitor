@@ -91,10 +91,10 @@
     {
       "date": "2027-01-02",
       "avgDamFill": 64,
-      "peakDust": 288,
+      "peakDust": 433,
       "eurMad": 10.88,
       "usdMad": 10.3,
-      "flights": 13
+      "flights": 60
     }
   ]
 }
